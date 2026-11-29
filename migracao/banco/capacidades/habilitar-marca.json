@@ -1,0 +1,28 @@
+{
+  "contexto": "Não existe no estudo de 24/11; pedido do Leonardo em 28/11.",
+  "depende": [
+    "elegibilidade",
+    "marcas"
+  ],
+  "descricao": "Lista de marcas bloqueadas por canal (e por grupo de canais na Fase 2), aplicada pelo motor de elegibilidade.",
+  "esforco": {
+    "max": 1.5,
+    "min": 1
+  },
+  "id": "habilitar-marca",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 18,
+  "origem": "Nova · 28/11",
+  "problemas": [
+    "curadoria-sem-visibilidade"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Custo marginal baixo se feito junto com seller e categoria; pedido explícito da operação."
+  },
+  "refs": [],
+  "titulo": "Habilitar e desabilitar marca por canal"
+}

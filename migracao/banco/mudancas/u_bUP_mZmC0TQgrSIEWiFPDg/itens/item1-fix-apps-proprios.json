@@ -1,0 +1,21 @@
+{
+  "agente": {
+    "estudo": "Carga do estudo de 24/11",
+    "modelo": "claude-opus-5-5"
+  },
+  "alvo": {
+    "colecao": "capacidades",
+    "id": "apps-proprios",
+    "titulo": "Login nos apps próprios (STIX, DMCard)"
+  },
+  "area": [
+    "solucoes"
+  ],
+  "campo": "problemas",
+  "de": "receita-alem-comissao",
+  "em": "2026-11-28T21:02:00.000Z",
+  "evidencia": "Correção: a descrição é 'provedor de identidade para Shops fora do Atlas', que destrava trocar a MKPLACE app a app; não gera receita.",
+  "executor": "agente",
+  "para": "habilitador de dependencia-mkplace",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

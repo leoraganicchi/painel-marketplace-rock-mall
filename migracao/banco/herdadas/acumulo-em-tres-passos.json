@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Liberação 'por programa e por varejista' × 'por programa' no ROADMAP.",
+  "data": "",
+  "estudo": "E02",
+  "id": "acumulo-em-tres-passos",
+  "onde": "tecnico/fluxos › F21; tecnico/pedido-e-dinheiro › Acúmulo",
+  "ordem": 36,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "N por programa no backoffice (recomendação de pelo menos 7 dias). Canal com Indica Rock sempre manda Rokiz, mesmo com ganho 0, pois dela sai o crédito do indicador.",
+  "titulo": "Acúmulo em três passos: provisiona no pago, libera na entrega + N dias, estorna"
+}

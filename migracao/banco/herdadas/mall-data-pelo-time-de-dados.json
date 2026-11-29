@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "mall-data-pelo-time-de-dados",
+  "onde": "produto/visao › O que não é, Próximas fases; produto/backoffice › O que fica para depois",
+  "ordem": 5,
+  "origem": "Estudo 24/11",
+  "quem": "time de dados",
+  "texto": "O Rock Mall entrega o dado (Parquet diário); o Mall Data fica para depois do piloto.",
+  "titulo": "Conversão, funil e IA de dados são do time de dados, sobre o lake"
+}

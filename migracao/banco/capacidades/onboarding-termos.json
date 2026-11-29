@@ -1,0 +1,31 @@
+{
+  "contexto": "Textos do jurídico da Rock.",
+  "depende": [
+    "login-atlas",
+    "config-vigencia"
+  ],
+  "descricao": "No primeiro acesso ao Shop do canal: termos versionados, privacidade, uso dos dados do superapp e opt-in opcional.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "habilitador": true,
+  "id": "onboarding-termos",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 10,
+  "origem": "Estudo 24/11 · Phase 4c",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "dados-fora-da-rock"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Exigência jurídica e de LGPD para vender."
+  },
+  "refs": [],
+  "titulo": "Onboarding e aceite de termos por canal"
+}

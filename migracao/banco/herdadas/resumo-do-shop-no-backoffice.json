@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "resumo-do-shop-no-backoffice",
+  "onde": "produto/backoffice › Resumo do Shop",
+  "ordem": 23,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Vendas, clientes novos e recorrentes, top 10, cancelamento, devolução, atraso, cupons e benefícios, só agregados, atualizados a cada hora. Conversão é do lake; o canal vê só o próprio, a Rock vê todos.",
+  "titulo": "Resumo do Shop só com o banco do Rock Mall, sem conversão"
+}

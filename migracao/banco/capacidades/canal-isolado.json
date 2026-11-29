@@ -1,0 +1,32 @@
+{
+  "contexto": "Canal = dono do Shop (varejo, banco, outra estrutura), 1:1 com o Shop. Sem bandeira nem loja física.",
+  "depende": [
+    "base-tecnica"
+  ],
+  "descricao": "Tabela canal, canal_id em toda linha com RLS forçada, resolvedor do canal pela origem. Canal novo entra por configuração, sem código.",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "canal-isolado",
+  "lado": "plataforma",
+  "mercado": "Saleor e Medusa v2 modelam 'channel'/'sales channel' como entidade de primeira classe; Vendure isola por Channel. A confirmar no REA se alguém usa RLS no banco.",
+  "modulo": "Canal e configuração",
+  "ordem": 1,
+  "origem": "Estudo 24/11 · Phase 3",
+  "problemas": [
+    "operacao-canal-a-canal",
+    "personalizacao-sem-fork"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "É o que permite 100 shops com um código só; mudar depois é migração cara."
+  },
+  "refs": [
+    "saleor",
+    "medusa",
+    "vendure"
+  ],
+  "titulo": "Canal como dado e isolamento por canal"
+}

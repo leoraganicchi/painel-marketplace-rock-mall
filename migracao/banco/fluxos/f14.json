@@ -1,0 +1,21 @@
+{
+  "codigo": "F14",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "cartao-private-label; fronteira-com-o-checkout; seguranca-das-integracoes-do-ll (o transactionRefund sem autenticação usa a mesma conta Pagar.me). lacuna dois pagamentos no mesmo pedido na Pagar.me v5 é premissa; validade do Pix e da autorização, e a margem do expiraEm, sem número; campos de dados dos eventos não especificados; nenhum comando avisa o pagamento de que as reservas foram feitas antes da captura.",
+  "eventos": "Na fila pagamento-para-rock-mall: pagamento.pendente (revisão manual do antifraude ou Pix gerado), pagamento.pago, pagamento.recusado, pagamento.expirado.",
+  "gatilho": "O módulo de pagamento (pacote isolado api/src/pagamento/**) consome pagamento.solicitar. A tela de pagamento fica na vitrine.",
+  "id": "f14",
+  "ordem": 14,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Cartão: tokenizado no navegador → autorização na Pagar.me v5 com Idempotency-Key → antifraude Konduto → captura com o estoque reservado. Recusa do antifraude cancela a autorização.",
+    "Pix: antifraude leve opcional → QR com validade.",
+    "Dois meios (dois cartões, ou cartão e Pix): uma cobrança com dois pagamentos, tudo ou nada. Cartão e Pix: pré-autoriza o cartão e captura quando o Pix cai. Valor mínimo por canal, total e por meio, conferido antes de criar a cobrança.",
+    "Private Label: barramento único (autorizar, capturar, cancelar, estornar parcial, consultar), com adaptadores DMCard e RPE."
+  ],
+  "phase": "9b.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "pago, recusado ou expirado. Em revisão manual, o grupo segue em aguardando_pagamento até a validade da autorização. O front só acompanha o status; nunca confirma. Sem evento até expiraEm mais a margem, o Rock Mall consulta o status (premissa: GET /pagamentos/{grupoPedidoId}).",
+  "status": "decidido",
+  "titulo": "Pagamento (cartão, Pix, dois meios, Private Label)"
+}

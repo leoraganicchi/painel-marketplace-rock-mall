@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "2026-11-20",
+  "estudo": "E02",
+  "id": "sellers-por-canal-pela-rock",
+  "onde": "produto/backoffice › Sellers, sellers por canal e categorias bloqueadas; tecnico/fluxos › F05, F08; tecnico/pendencias › Curadoria de sellers; tecnico/pendencias › Curadoria de sellers por canal",
+  "ordem": 41,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Seller novo entra com status novo e fica fora de todos os canais até a Rock aprovar. Só a Rock inclui, tira ou pausa; o operador do canal não faz nada disso. Status global: novo, ativo ou pausado; pausar tira de todos os Shops na hora.",
+  "titulo": "Lista de sellers por canal começa vazia e só a Rock mexe"
+}

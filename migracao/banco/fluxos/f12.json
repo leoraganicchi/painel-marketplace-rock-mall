@@ -1,0 +1,21 @@
+{
+  "codigo": "F12",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "fronteira-com-o-checkout (absorvida em parte); comprador-no-ll. Selo: o Core guarda o CPF ligado ao documentRef? Onde ficam as chaves públicas? Nome, e-mail e telefone para o antifraude vêm no selo? lacuna o fluxo do resgate diz que o pagamento só é pedido com a reserva de benefício confirmada; o checkout grava resgate.reservar e pagamento.solicitar na mesma outbox. A ordem não está escrita. Grafia do documentRef: v1. no token, v1: no exemplo do selo. SQS local a decidir.",
+  "eventos": "Comandos SQS pagamento.solicitar, pedido_seller.reservar, resgate.reservar, no envelope comum (id, tipo, versao, ocorridoEm, canalId, idVarejistaAtlas, grupoPedidoId, pedidoSellerId, correlacaoId, dados).",
+  "gatilho": "O cliente finaliza o carrinho. A chamada é idempotente por carrinho; preço que mudou exige novo aceite.",
+  "id": "f12",
+  "ordem": 12,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Cotação real por seller e escolha da modalidade (F30).",
+    "Selo do documento: POST /api/partner-identities/seal (nome a confirmar) no Core do Atlas, com documentRef, canal, grupoPedidoId e destinatários ll e pagamento. O Rock Mall não abre o selo.",
+    "Numa transação: grupo, um pedido por seller, reserva do cupom, rateio por item, split_percent e recebedor congelados, e na outbox pagamento.solicitar e pedido_seller.reservar (e resgate.reservar, na Phase 11).",
+    "Resposta HTTP 202."
+  ],
+  "phase": "9 (rateio e split congelado na 9b; resgate na 11).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Grupo em aguardando_pagamento. O pedido copia o endereço salvo, no servidor.",
+  "status": "a confirmar",
+  "titulo": "Checkout e grupo de pedido"
+}

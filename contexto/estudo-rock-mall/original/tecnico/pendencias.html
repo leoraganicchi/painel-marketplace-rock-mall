@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendências · Rock Mall</title>
+<meta name="description" content="As 31 pendências abertas do Rock Mall, o que cada uma trava e as lacunas encontradas ao escrever esta documentação.">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="15" width="5" height="5" rx="1.2"/><rect x="16" y="15" width="5" height="5" rx="1.2"/><path d="M12 8v3.5M5.5 15v-1.5c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2V15"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m8 10 4 3 4-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4c0 5.3-7.5 9.7-7.5 9.7Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5v8h14v-8M10 19.5v-4.5h4v4.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 54 12"><g fill="#17161f"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/><rect x="44" y="2" width="9" height="8" rx="2"/></g></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+<!--HEADER--><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="mark" href="../"><span class="mark__glyph"><svg><use href="#i-store"/></svg></span>Rock Mall</a>
+  <nav class="nav" aria-label="Documentação"><div class="nav__group"><span class="nav__label">Produto</span><a href="../produto/visao.html">Visão</a><a href="../produto/telas.html">Telas</a><a href="../produto/backoffice.html">Backoffice</a></div><div class="nav__group"><span class="nav__label">Técnico</span><a href="../tecnico/arquitetura.html">Arquitetura</a><a href="../tecnico/api.html">API</a><a href="../tecnico/estrutura.html">Estrutura</a><a href="../tecnico/pedido-e-dinheiro.html">Pedido e dinheiro</a><a href="../tecnico/fluxos.html">Fluxos</a><a href="../tecnico/pendencias.html" aria-current="page">Pendências</a></div></nav>
+</div></header><!--/HEADER-->
+<main id="conteudo">
+  <section class="board board--deep" aria-labelledby="t">
+    <h1 class="board__title" id="t">Pendências</h1>
+    <hr class="board__rule">
+    <p class="board__lead">As 31 pendências com arquivo em <code>.rock-pilot/pendencias/</code> em 24/11/2026, o que cada uma
+      trava e as lacunas que apareceram ao escrever esta documentação. Pendência resolvida vira decisão e tem o arquivo
+      apagado; cinco arquivos seguem no diretório mesmo já respondidos, no todo ou em parte. Esta página registra; não
+      decide.</p>
+  </section>
+
+  <div class="page">
+    <aside class="toc" aria-label="Nesta página">
+      <b>Nesta página</b>
+      <ol>
+        <li><a href="#mapa">Mapa de bloqueios</a></li>
+        <li><a href="#abertas">As 31 pendências</a>
+          <ol>
+            <li><a href="#g-backoffice">Backoffice</a></li>
+            <li><a href="#g-atlas">Atlas e login</a></li>
+            <li><a href="#g-catalogo">Catálogo e LL</a></li>
+            <li><a href="#g-sellers">Sellers</a></li>
+            <li><a href="#g-pagamento">Pagamento e financeiro</a></li>
+            <li><a href="#g-beneficios">Benefícios</a></li>
+            <li><a href="#g-piloto">Piloto e MKPLACE</a></li>
+            <li><a href="#g-metodo">Método, evidência e observabilidade</a></li>
+            <li><a href="#g-proximas">Próximas fases</a></li>
+          </ol>
+        </li>
+        <li><a href="#lacunas">Lacunas encontradas</a>
+          <ol>
+            <li><a href="#l-conflitos">Conflitos entre decisões</a></li>
+            <li><a href="#l-textos">Textos desatualizados</a></li>
+            <li><a href="#l-campos">Campos e números não definidos</a></li>
+            <li><a href="#l-integracoes">Integrações sem contrato</a></li>
+          </ol>
+        </li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="mapa" style="border-top:0;margin-top:0;padding-top:0">Mapa de bloqueios</h2>
+      <p>Nenhum arquivo de pendência diz quem decide; onde esta página cita alguém, é porque o texto do arquivo nomeia. O
+        bloqueio vem do arquivo quando ele diz; quando não diz, a coluna avisa e cita a fonte da inferência (ROADMAP ou decisões).</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Pendência</th><th>Trava</th><th>Origem do bloqueio</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a></td><td>Phase 4 (login real), e com ela o piloto</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-personalizacao-dos-varejos-grandes"><code>personalizacao-dos-varejos-grandes</code></a></td><td>Phase 4b (primeiro catálogo de variantes)</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-hub-rock-no-ll"><code>hub-rock-no-ll</code></a></td><td>Phase 5 com dado real, segundo o arquivo; premissa superada</td><td>arquivo <span class="pill pill--info">respondida por decisão, arquivo ainda aberto</span></td></tr>
+            <tr><td><a href="#p-curadoria-de-sellers-por-varejista"><code>curadoria-de-sellers-por-varejista</code></a></td><td>Phase 5 (carga inicial) e primeira lista de sellers do piloto</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-onboarding-de-conector-por-api"><code>onboarding-de-conector-por-api</code></a></td><td>Phase 5b ("Pronto quando" do cadastro de seller)</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-frescor-de-preco-e-estoque-do-ll"><code>frescor-de-preco-e-estoque-do-ll</code></a></td><td>Phase 9 (revalidação no carrinho)</td><td>inferido do ROADMAP (Phase 9) <span class="pill pill--info">respondida em parte</span></td></tr>
+            <tr><td><a href="#p-fronteira-com-o-checkout"><code>fronteira-com-o-checkout</code></a></td><td>Phase 9, segundo o arquivo; absorvida em parte pela 9b</td><td>arquivo <span class="pill pill--info">respondida em parte</span></td></tr>
+            <tr><td><a href="#p-cartao-private-label"><code>cartao-private-label</code></a></td><td>Phase 9b (adaptadores de Private Label e repasse)</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-comprador-no-ll"><code>comprador-no-ll</code></a></td><td>Phase 10 (pedidos)</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a></td><td>campanhas em circulação; deeplink da régua (10); troca (14)</td><td>arquivo (campanhas); inferido do ROADMAP e da régua (10 e 14)</td></tr>
+            <tr><td><a href="#p-admin-do-shop-no-custom"><code>admin-do-shop-no-custom</code></a></td><td>Phase 12</td><td>inferido do ROADMAP (Phase 12)</td></tr>
+            <tr><td><a href="#p-backoffice-unificado"><code>backoffice-unificado</code></a></td><td>Phase 12</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-papeis-do-backoffice"><code>papeis-do-backoffice</code></a></td><td>Phase 12</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-backend-de-observabilidade"><code>backend-de-observabilidade</code></a></td><td>Phase 13 (painéis e alertas fora do CloudWatch)</td><td>arquivo e ROADMAP</td></tr>
+            <tr><td><a href="#p-metricas-do-piloto"><code>metricas-do-piloto</code></a></td><td>Phase 14 (go/no-go)</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-checklist-de-paridade-com-a-mkplace"><code>checklist-de-paridade-com-a-mkplace</code></a></td><td>Phase 14 (critério de paridade)</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-transicao-com-a-mkplace"><code>transicao-com-a-mkplace</code></a></td><td>Phase 14</td><td>inferido do ROADMAP (Phase 14)</td></tr>
+            <tr><td><a href="#p-seguranca-das-integracoes-do-ll"><code>seguranca-das-integracoes-do-ll</code></a></td><td>não diz a phase; precisa de dono antes de o Rock Mall consumir as APIs do LL</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-sellers-do-encantech-shop"><code>sellers-do-encantech-shop</code></a></td><td>não dito no arquivo</td><td>—</td></tr>
+            <tr><td><a href="#p-giftback-por-baixo"><code>giftback-por-baixo</code></a></td><td>não dito no arquivo</td><td>—</td></tr>
+            <tr><td><a href="#p-login-dos-apps-proprios"><code>login-dos-apps-proprios</code></a></td><td>nada no piloto; trava a migração de STIX e DMCard</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-matching-de-produto-entre-sellers"><code>matching-de-produto-entre-sellers</code></a></td><td>nada no piloto</td><td><span class="pill pill--info">respondida por decisão, arquivo ainda aberto</span></td></tr>
+            <tr><td><a href="#p-modelo-de-consumo-do-ll"><code>modelo-de-consumo-do-ll</code></a></td><td>nada no piloto</td><td><span class="pill pill--info">respondida por decisão, arquivo ainda aberto</span></td></tr>
+            <tr><td><a href="#p-agentes-de-revisao"><code>agentes-de-revisao</code></a></td><td>nada no piloto (método)</td><td>—</td></tr>
+            <tr><td><a href="#p-contexto-original-do-rock-mall"><code>contexto-original-do-rock-mall</code></a></td><td>nada no piloto (evidência)</td><td>—</td></tr>
+            <tr><td><a href="#p-motivo-dos-grandes-desligarem-o-shop"><code>motivo-dos-grandes-desligarem-o-shop</code></a></td><td>nada no piloto</td><td>—</td></tr>
+            <tr><td><a href="#p-bugs-do-split-no-ll"><code>bugs-do-split-no-ll</code></a></td><td>nada no Rock Mall; afeta o Shop da MKPLACE hoje</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-cbs-e-split-payment-tributario"><code>cbs-e-split-payment-tributario</code></a></td><td>nada no piloto</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-nota-de-servico-da-comissao"><code>nota-de-servico-da-comissao</code></a></td><td>nada no Rock Mall</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-varejistas-com-ecommerce-proprio"><code>varejistas-com-ecommerce-proprio</code></a></td><td>Próximas fases e porta de catálogo</td><td>arquivo</td></tr>
+            <tr><td><a href="#p-receita-e-recusa-de-midia-pelo-canal"><code>receita-e-recusa-de-midia-pelo-canal</code></a></td><td>Próximas fases (desenho comercial do Rock Ads)</td><td>arquivo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="diagram">
+<svg class="dg" viewBox="0 0 1200 620" role="img" aria-labelledby="mapaT mapaD" style="min-width:760px">
+<title id="mapaT">Pendências que travam phases do piloto</title>
+<desc id="mapaD">Phases na horizontal (4, 4b, 5, 5b, 9, 9b, 10, 12, 13 e 14). Cada linha é uma pendência ligada à phase que ela trava: ponto cheio quando o arquivo da pendência diz o bloqueio, ponto vazado e linha tracejada quando o bloqueio é inferido ou a pendência já foi respondida no todo ou em parte.</desc>
+<line class="life" x1="420" y1="72" x2="420" y2="610"/>
+<line class="life" x1="501" y1="72" x2="501" y2="610"/>
+<line class="life" x1="582" y1="72" x2="582" y2="610"/>
+<line class="life" x1="663" y1="72" x2="663" y2="610"/>
+<line class="life" x1="744" y1="72" x2="744" y2="610"/>
+<line class="life" x1="825" y1="72" x2="825" y2="610"/>
+<line class="life" x1="906" y1="72" x2="906" y2="610"/>
+<line class="life" x1="987" y1="72" x2="987" y2="610"/>
+<line class="life" x1="1068" y1="72" x2="1068" y2="610"/>
+<line class="life" x1="1149" y1="72" x2="1149" y2="610"/>
+<rect class="box" x="383" y="18" width="74" height="54" rx="8"/><text class="t" x="420" y="41" text-anchor="middle">4</text><text class="s" x="420" y="60" text-anchor="middle">Login</text>
+<rect class="box" x="464" y="18" width="74" height="54" rx="8"/><text class="t" x="501" y="41" text-anchor="middle">4b</text><text class="s" x="501" y="60" text-anchor="middle">Vitrine</text>
+<rect class="box" x="545" y="18" width="74" height="54" rx="8"/><text class="t" x="582" y="41" text-anchor="middle">5</text><text class="s" x="582" y="60" text-anchor="middle">Catálogo</text>
+<rect class="box" x="626" y="18" width="74" height="54" rx="8"/><text class="t" x="663" y="41" text-anchor="middle">5b</text><text class="s" x="663" y="60" text-anchor="middle">Hub LL</text>
+<rect class="box" x="707" y="18" width="74" height="54" rx="8"/><text class="t" x="744" y="41" text-anchor="middle">9</text><text class="s" x="744" y="60" text-anchor="middle">Pedido</text>
+<rect class="box" x="788" y="18" width="74" height="54" rx="8"/><text class="t" x="825" y="41" text-anchor="middle">9b</text><text class="s" x="825" y="60" text-anchor="middle">Pagamento</text>
+<rect class="box" x="869" y="18" width="74" height="54" rx="8"/><text class="t" x="906" y="41" text-anchor="middle">10</text><text class="s" x="906" y="60" text-anchor="middle">Eventos</text>
+<rect class="box" x="950" y="18" width="74" height="54" rx="8"/><text class="t" x="987" y="41" text-anchor="middle">12</text><text class="s" x="987" y="60" text-anchor="middle">Backoffice</text>
+<rect class="box" x="1031" y="18" width="74" height="54" rx="8"/><text class="t" x="1068" y="41" text-anchor="middle">13</text><text class="s" x="1068" y="60" text-anchor="middle">Operação</text>
+<rect class="box" x="1112" y="18" width="74" height="54" rx="8"/><text class="t" x="1149" y="41" text-anchor="middle">14</text><text class="s" x="1149" y="60" text-anchor="middle">Troca</text>
+<text class="zone" x="20" y="60">PENDÊNCIA</text>
+<a href="#p-alvo-shop-no-atlas"><text class="m" x="20" y="114">alvo-shop-no-atlas</text></a>
+<line class="ln" x1="290" y1="110" x2="420" y2="110"/>
+<circle cx="420" cy="110" r="6" style="fill:var(--brand)"/>
+<a href="#p-personalizacao-dos-varejos-grandes"><text class="m" x="20" y="144">personalizacao-dos-varejos-grandes</text></a>
+<line class="ln" x1="290" y1="140" x2="501" y2="140"/>
+<circle cx="501" cy="140" r="6" style="fill:var(--brand)"/>
+<a href="#p-hub-rock-no-ll"><text class="m" x="20" y="174">hub-rock-no-ll</text></a>
+<line class="lnd" x1="290" y1="170" x2="582" y2="170"/>
+<circle class="core" cx="582" cy="170" r="6"/>
+<a href="#p-curadoria-de-sellers-por-varejista"><text class="m" x="20" y="204">curadoria-de-sellers-por-varejista</text></a>
+<line class="ln" x1="290" y1="200" x2="582" y2="200"/>
+<circle cx="582" cy="200" r="6" style="fill:var(--brand)"/>
+<a href="#p-onboarding-de-conector-por-api"><text class="m" x="20" y="234">onboarding-de-conector-por-api</text></a>
+<line class="ln" x1="290" y1="230" x2="663" y2="230"/>
+<circle cx="663" cy="230" r="6" style="fill:var(--brand)"/>
+<a href="#p-frescor-de-preco-e-estoque-do-ll"><text class="m" x="20" y="264">frescor-de-preco-e-estoque-do-ll</text></a>
+<line class="lnd" x1="290" y1="260" x2="744" y2="260"/>
+<circle class="core" cx="744" cy="260" r="6"/>
+<a href="#p-fronteira-com-o-checkout"><text class="m" x="20" y="294">fronteira-com-o-checkout</text></a>
+<line class="lnd" x1="290" y1="290" x2="744" y2="290"/>
+<circle class="core" cx="744" cy="290" r="6"/>
+<a href="#p-cartao-private-label"><text class="m" x="20" y="324">cartao-private-label</text></a>
+<line class="ln" x1="290" y1="320" x2="825" y2="320"/>
+<circle cx="825" cy="320" r="6" style="fill:var(--brand)"/>
+<a href="#p-comprador-no-ll"><text class="m" x="20" y="354">comprador-no-ll</text></a>
+<line class="ln" x1="290" y1="350" x2="906" y2="350"/>
+<circle cx="906" cy="350" r="6" style="fill:var(--brand)"/>
+<a href="#p-rotas-do-push-sem-navigate"><text class="m" x="20" y="384">rotas-do-push-sem-navigate</text></a>
+<line class="lnd" x1="290" y1="380" x2="1149" y2="380"/>
+<circle class="core" cx="906" cy="380" r="6"/>
+<circle class="core" cx="1149" cy="380" r="6"/>
+<a href="#p-admin-do-shop-no-custom"><text class="m" x="20" y="414">admin-do-shop-no-custom</text></a>
+<line class="lnd" x1="290" y1="410" x2="987" y2="410"/>
+<circle class="core" cx="987" cy="410" r="6"/>
+<a href="#p-backoffice-unificado"><text class="m" x="20" y="444">backoffice-unificado</text></a>
+<line class="ln" x1="290" y1="440" x2="987" y2="440"/>
+<circle cx="987" cy="440" r="6" style="fill:var(--brand)"/>
+<a href="#p-papeis-do-backoffice"><text class="m" x="20" y="474">papeis-do-backoffice</text></a>
+<line class="ln" x1="290" y1="470" x2="987" y2="470"/>
+<circle cx="987" cy="470" r="6" style="fill:var(--brand)"/>
+<a href="#p-backend-de-observabilidade"><text class="m" x="20" y="504">backend-de-observabilidade</text></a>
+<line class="ln" x1="290" y1="500" x2="1068" y2="500"/>
+<circle cx="1068" cy="500" r="6" style="fill:var(--brand)"/>
+<a href="#p-metricas-do-piloto"><text class="m" x="20" y="534">metricas-do-piloto</text></a>
+<line class="ln" x1="290" y1="530" x2="1149" y2="530"/>
+<circle cx="1149" cy="530" r="6" style="fill:var(--brand)"/>
+<a href="#p-checklist-de-paridade-com-a-mkplace"><text class="m" x="20" y="564">checklist-de-paridade-com-a-mkplace</text></a>
+<line class="ln" x1="290" y1="560" x2="1149" y2="560"/>
+<circle cx="1149" cy="560" r="6" style="fill:var(--brand)"/>
+<a href="#p-transicao-com-a-mkplace"><text class="m" x="20" y="594">transicao-com-a-mkplace</text></a>
+<line class="lnd" x1="290" y1="590" x2="1149" y2="590"/>
+<circle class="core" cx="1149" cy="590" r="6"/>
+</svg>
+        <figcaption>As phases que alguma pendência trava, na ordem do ROADMAP. Ponto cheio e linha contínua: o arquivo da
+          pendência diz o bloqueio. Ponto vazado e linha tracejada: bloqueio inferido, ou pendência já respondida no todo
+          ou em parte. Ficam fora do desenho as pendências que não dizem a phase ou não travam nada no piloto.</figcaption>
+      </figure>
+
+      <h2 id="abertas">As 31 pendências</h2>
+      <p>Cada uma com a pergunta do arquivo, a recomendação só quando o arquivo traz uma, quem decide só quando o arquivo
+        diz, e o que ela trava. Os fluxos afetados estão em <a href="fluxos.html">Fluxos F01 a F33</a>.</p>
+
+      <!-- ================= BACKOFFICE ================= -->
+      <h3 id="g-backoffice">Backoffice</h3>
+
+      <section class="pend" id="p-backoffice-unificado">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 12</span><span class="pill pill--mute">11/11/2026</span></div>
+        <h3>Backoffice unificado</h3>
+        <p class="pend__q">Qual é a casa do backoffice único: o Custom do Atlas, um backoffice novo da Rock, ou o do Rock Mall
+          absorvendo os outros? Quem usa (equipe interna, varejista, seller), o que entra no primeiro corte e em que ordem
+          migram os admins atuais (Custom do Atlas, backoffice do Indica Rock, admin do LL no <code>ll_app</code>, admin da
+          MKPLACE)?</p>
+        <div class="pend__rec"><b>No arquivo: unificar as funcionalidades num único backoffice.</b>
+          <p>Matheus Gomes, em 11/11/2026, não quer um backoffice do Rock Mall separado no padrão do Indica Rock, porque a
+            equipe teria vários admins. "Quem usa" foi respondido em parte por
+            <code>acesso-ao-backoffice-por-alcance-e-papel</code> (Rock e canais; seller fora).</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>A Phase 12. Coloca em revisão <code>backoffice-pelo-custom</code> e a parte de backoffice de <code>repos-no-padrao-do-atlas</code>.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f05">F05</a>, <a href="fluxos.html#f08">F08</a>, <a href="fluxos.html#f26">F26</a></dd>
+          <dt>Tema</dt><dd><code>backoffice-unificado</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-papeis-do-backoffice">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 12</span><span class="pill pill--mute">16/11/2026</span></div>
+        <h3>Papéis do backoffice</h3>
+        <p class="pend__q">Quais papéis o backoffice tem e o que cada um pode fazer? Em estudo: quais ações o canal nunca
+          faz, mesmo como <code>administrador</code> (por exemplo, cupom com desconto pago pela Rock, mexer em seller,
+          propagar).</p>
+        <div class="pend__rec"><b>No arquivo: uma proposta inicial, ainda não aprovada.</b>
+          <p><code>administrador</code> (tudo no alcance, inclusive cadastrar usuários do alcance); <code>conteudo</code>
+            (feed, vitrines, banners, composição); <code>comercial</code> (ofertas e cupons); <code>atendimento</code>
+            (pedidos; cancelar pedido de seller?); <code>leitura</code> (consulta e relatórios). Já decidido:
+            vínculo cadastrado no backoffice, um usuário com vínculo em vários canais, papel por vínculo
+            (<code>vinculo-de-usuario-por-varejista</code>).</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>O arquivo diz que a parte das ações vetadas ao canal está "em estudo pelo Matheus".</dd>
+          <dt>Bloqueia</dt><dd>A Phase 12, junto com <code>backoffice-unificado</code>. Também quem edita categorias bloqueadas e quem cria promoções.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f08">F08</a>, <a href="fluxos.html#f09">F09</a>, <a href="fluxos.html#f22">F22</a></dd>
+          <dt>Tema</dt><dd><code>papeis-do-backoffice</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-admin-do-shop-no-custom">
+        <div class="pend__top"><span class="pill pill--mute">bloqueio não dito no arquivo</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Admin do Shop no Custom</h3>
+        <p class="pend__q">Tema, textos, liga/desliga e propagar ficam no Custom do Atlas ou no backoffice do Rock Mall? O
+          "propagar entre varejistas" existe no Custom?</p>
+        <p>Sem recomendação no arquivo. O motivo registrado é evitar dois painéis do canal para a mesma coisa.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não dito. Toca a fronteira de <code>backoffice-pelo-custom</code>, hoje em revisão, e por isso a Phase 12 (inferência a partir do ROADMAP).</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f05">F05</a></dd>
+          <dt>Tema</dt><dd><code>admin-do-shop-no-custom</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= ATLAS E LOGIN ================= -->
+      <h3 id="g-atlas">Atlas e login</h3>
+
+      <section class="pend" id="p-alvo-shop-no-atlas">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 4</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Alvo <code>shop</code> no Atlas</h3>
+        <p class="pend__q">O Atlas registra o Rock Mall como parceiro do alvo <code>shop</code> (<code>x-partner-key</code>
+          própria, partner-config, allowlist de host) no lugar da MKPLACE, por varejista?</p>
+        <p>Sem recomendação no arquivo.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O login real da Phase 4. Sem login real, a troca da aba (Phase 14) não acontece.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f04">F04</a>, <a href="fluxos.html#f33">F33</a></dd>
+          <dt>Tema</dt><dd><code>alvo-shop-no-atlas</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-rotas-do-push-sem-navigate">
+        <div class="pend__top"><span class="pill pill--warn">afeta campanhas, 10 e 14</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Rotas do push sem <code>navigate</code></h3>
+        <p class="pend__q">Push e CRM abrem <code>/coupons</code>, <code>/my-profile/orders</code> e <code>/&lt;slug&gt;</code>
+          pelo formato <code>!!shop&gt;&gt;/path!!</code>. A ponte v1 do Atlas não tem <code>navigate</code> e o superapp não
+          tem deeplink (US #59368). Como o Atlas leva a pessoa a uma rota da vitrine?</p>
+        <p>Sem recomendação no arquivo. O motivo: quebrar essas rotas quebra campanhas em circulação.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O arquivo cita as campanhas. A decisão da régua liga também o deeplink da régua (<code>destinatario-e-variaveis-da-regua</code>, Phase 10) e a lista de pendências da troca (Phase 14). Está fora da Phase 4 por escopo.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f23">F23</a>, <a href="fluxos.html#f26">F26</a>, <a href="fluxos.html#f27">F27</a>, <a href="fluxos.html#f33">F33</a></dd>
+          <dt>Tema</dt><dd><code>rotas-do-push-sem-navigate</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-login-dos-apps-proprios">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">11/11/2026</span></div>
+        <h3>Login dos apps próprios</h3>
+        <p class="pend__q">Como o Rock Mall autentica o cliente nos Shops em app próprio (STIX e DMCard)? Na MKPLACE, um
+          token no endpoint identifica o varejo e o app expõe um webhook <code>GetCustomerProfile</code>. Falta saber como o
+          token chega à vitrine hoje (se vai na URL, precisa mudar), o contrato do <code>GetCustomerProfile</code> (método,
+          autenticação, campos; CPF, se vier, não é guardado), se o Atlas já expõe esse endpoint ou se o partner handoff
+          cobre, e se STIX e DMCard aceitam trocar o formato.</p>
+        <div class="pend__rec"><b>No arquivo: proposta em <code>contexto/contratos/perfil-do-cliente.md</code>.</b>
+          <p>O contrato prefere um código de uso único trocado servidor a servidor, com o token fora da URL. Nada está
+            confirmado com STIX, DMCard, Atlas ou MKPLACE.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não bloqueia o piloto (o primeiro provedor é o partner handoff do Atlas). Bloqueia a migração desses apps.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f04">F04</a></dd>
+          <dt>Tema</dt><dd><code>login-dos-apps-proprios</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= CATÁLOGO E LL ================= -->
+      <h3 id="g-catalogo">Catálogo e LL</h3>
+
+      <section class="pend" id="p-frescor-de-preco-e-estoque-do-ll">
+        <div class="pend__top"><span class="pill pill--warn">afeta 9</span><span class="pill pill--info">respondida em parte por decisão, arquivo ainda aberto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Frescor de preço e estoque do LL</h3>
+        <p class="pend__q">Preço e estoque chegam uma vez por dia. Existe consulta em tempo real no LL ou nos sellers para
+          revalidar no carrinho? Qual a idade máxima aceitável?</p>
+        <p>Sem recomendação no arquivo. O motivo é o card da pipoqueira sem preço: sem reserva na origem, a oferta é só
+          promessa.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não dito no arquivo. Pelo ROADMAP, a revalidação no carrinho da Phase 9.</dd>
+          <dt>Situação</dt><dd><code>preco-e-estoque-pelo-hub-do-ll</code> (11/11) trouxe preço e estoque a cada 3 min, e o texto "uma vez por dia" ficou para trás. Como o carrinho revalida na origem e qual a idade máxima seguem abertos.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f07">F07</a>, <a href="fluxos.html#f11">F11</a></dd>
+          <dt>Tema</dt><dd><code>frescor-de-preco-e-estoque-do-ll</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-hub-rock-no-ll">
+        <div class="pend__top"><span class="pill pill--info">respondida por decisão, arquivo ainda aberto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Hub Rock no LL</h3>
+        <p class="pend__q">Quem mexe no <code>ll_produtos</code> para abrir o novo destino do envio diário? Formato,
+          frequência, volume e se há envio parcial (delta)?</p>
+        <p>Sem recomendação no arquivo.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O arquivo diz: a Phase 5 com dado real.</dd>
+          <dt>Situação</dt><dd>A premissa do envio diário caiu com <code>catalogo-lido-do-banco-do-ll</code> e <code>preco-e-estoque-pelo-hub-do-ll</code>. Quem mexe no LL: o próprio time, com aprovação, por <code>ll-e-a-rock</code>. O arquivo não foi apagado e ainda diz que bloqueia a Phase 5.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f06">F06</a>, <a href="fluxos.html#f07">F07</a></dd>
+          <dt>Tema</dt><dd><code>hub-rock-no-ll</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-matching-de-produto-entre-sellers">
+        <div class="pend__top"><span class="pill pill--info">respondida por decisão, arquivo ainda aberto</span><span class="pill pill--mute">10/11/2026</span></div>
+        <h3>Matching de produto entre sellers</h3>
+        <p class="pend__q">No LL cada SKU pertence a um seller só, sem produto com várias ofertas, e o EAN é opcional. Como
+          o Rock Mall agrupa SKUs de sellers diferentes no mesmo produto: por EAN quando houver, por revisão manual no
+          backoffice, ou com o LL expondo um id de grupo e EAN obrigatório?</p>
+        <div class="pend__rec"><b>No arquivo: até decidir, cada SKU do LL vira um produto com uma oferta só.</b>
+          <p>Caminho seguro e reversível, pelo guardrail "produto não é oferta".</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não dito no arquivo.</dd>
+          <dt>Situação</dt><dd>Respondida por <code>matching-por-ean-na-v1</code> (11/11/2026).</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f06">F06</a></dd>
+          <dt>Tema</dt><dd><code>matching-de-produto-entre-sellers</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-modelo-de-consumo-do-ll">
+        <div class="pend__top"><span class="pill pill--info">respondida por decisão, arquivo ainda aberto</span><span class="pill pill--mute">10/11/2026</span></div>
+        <h3>Modelo de consumo do LL</h3>
+        <p class="pend__q">O Rock Mall recebe o catálogo por pull, num hub no padrão Esfera
+          (<code>GET /v1/produto/{channel}/getCatalogProducts</code> e <code>stock-price</code>), ou pelo mesmo push da
+          MKPLACE (<code>/sellerhub/suggestion</code> e <code>/sellerhub/offer/update</code>)? O pedido vai por
+          <code>buildOrder</code> no formato MKPLACE? Qual o volume real de SKUs ativos e a taxa de mudança diária?</p>
+        <p>Sem recomendação explícita. O motivo diz que o pull resolve frescor e reconciliação.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O arquivo diz que afeta <code>catalogo-pelo-hub-do-ll</code>, <code>feed-pelo-rock-infinite-feed</code> e a Phase 5.</dd>
+          <dt>Situação</dt><dd>Respondida por <code>catalogo-lido-do-banco-do-ll</code> (nem push nem só pull: leitura do banco) e <code>preco-e-estoque-pelo-hub-do-ll</code>; o pedido foi para <code>pedido-do-seller-por-endpoint-novo-e-sqs</code>. A taxa de mudança diária segue sem registro.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f06">F06</a>, <a href="fluxos.html#f07">F07</a></dd>
+          <dt>Tema</dt><dd><code>modelo-de-consumo-do-ll</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-comprador-no-ll">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 10</span><span class="pill pill--mute">10/11/2026</span></div>
+        <h3>Comprador no LL</h3>
+        <p class="pend__q">Como o comprador do Rock Mall (pessoa = <code>document_ref</code> v1 do Atlas, sem CPF guardado)
+          vira cliente no LL, cujo <code>customer_uuid</code> é próprio? Quem cria o cliente no LL (o <code>buildOrder</code>
+          já cadastra cliente por canal), quem envia o CPF ao LL, e o Rock Mall precisa guardar o <code>customer_uuid</code>
+          ou só o <code>document_ref</code>?</p>
+        <p>Sem recomendação no arquivo. O arquivo pergunta se o CPF vai pelo checkout "do time de Checkout e Transação";
+          hoje o documento chega ao LL selado pelo Atlas (<code>documento-selado-pelo-atlas</code>, 13/11), mas o arquivo não
+          foi revisto.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Pedidos (Phase 10) e <code>fronteira-com-o-checkout</code>.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f12">F12</a>, <a href="fluxos.html#f13">F13</a></dd>
+          <dt>Tema</dt><dd><code>comprador-no-ll</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-seguranca-das-integracoes-do-ll">
+        <div class="pend__top"><span class="pill pill--warn">antes de consumir as APIs do LL</span><span class="pill pill--mute">10/11/2026, com achados de 16/11 e 17/11</span></div>
+        <h3>Segurança das integrações do LL</h3>
+        <p class="pend__q">O que protege hoje (gateway, VPC) as rotas do LL achadas sem autenticação? A lista do arquivo:
+          grupo <code>api</code> do <code>ll_integracoes</code> (inclui <code>POST /v1/pedido</code>,
+          <code>GET /v1/integracao/decrypt/{token}</code> e <code>POST /v1/payment/{gateway}/transactionRefund</code>, que
+          estorna na mesma conta Pagar.me que o Rock Mall vai usar), <code>cancelOrderReservation</code>,
+          <code>updatePartnerOrderStatus</code>, <code>shippingQuote</code> no <code>ll_logisticas</code>, <code>hub/*</code> e
+          webhooks do <code>ll_produtos</code>, webhook do C6Pay; auth Esfera/LTM em cache de 60 min sem conferir a senha;
+          TLS não verificado no cliente da MKPLACE e no <code>ll_app</code>; credenciais escritas em código ou exemplo; no
+          admin Meu Tim, permissão que sempre passa e SQL interpolado; no <code>ll_pedidos</code>, carrinho com IDOR e logger
+          que grava o request inteiro; no <code>ll_clientes</code>, CPF e telefone em texto puro; no Atlas, o
+          <code>partner-token</code> legado com CPF em claro.</p>
+        <div class="pend__rec"><b>No arquivo: o Rock Mall vai exigir OAuth client_credentials por canal e webhook assinado.</b>
+          <p>Os valores das credenciais não foram copiados. Credencial real em repositório pode exigir rotação.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito. Mudança no <code>ll_itau_shop</code> ou no <code>ll_app</code> precisa de aprovação, e rotação de credencial real precisa de aprovação humana.</dd>
+          <dt>Bloqueia</dt><dd>O arquivo não diz a phase; diz que os achados precisam de dono antes de o Rock Mall consumir essas APIs.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f07">F07</a>, <a href="fluxos.html#f13">F13</a>, <a href="fluxos.html#f14">F14</a></dd>
+          <dt>Tema</dt><dd><code>seguranca-das-integracoes-do-ll</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= SELLERS ================= -->
+      <h3 id="g-sellers">Sellers</h3>
+
+      <section class="pend" id="p-sellers-do-encantech-shop">
+        <div class="pend__top"><span class="pill pill--mute">bloqueio não dito no arquivo</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Sellers do Encantech Shop</h3>
+        <p class="pend__q">Quem são os sellers do Encantech Shop e qual o contrato com eles?</p>
+        <p>Sem recomendação no arquivo. Origem: questão 6 da ideação.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não dito no arquivo.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f08">F08</a>, <a href="fluxos.html#f33">F33</a></dd>
+          <dt>Tema</dt><dd><code>sellers-do-encantech-shop</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-curadoria-de-sellers-por-varejista">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 5</span><span class="pill pill--mute">10/11/2026, reescrita em 20/11</span></div>
+        <h3>Curadoria de sellers por canal</h3>
+        <p class="pend__q">Qual a lista real de sellers e lojas ativos em produção, e por qual conector cada um entra
+          (Polishop e Webcontinental não têm adapter próprio)?</p>
+        <div class="pend__rec"><b>No arquivo: cabe na rodada 2 de <code>evidence/2026-11-11-leitura-do-catalogo/</code>.</b>
+          <p>Onde mora a curadoria e quem mexe já foram respondidos por <code>curadoria-de-sellers-no-rock-mall</code> e
+            <code>sellers-por-canal-pela-rock</code>.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>O arquivo diz que só o banco de produção responde.</dd>
+          <dt>Bloqueia</dt><dd>A carga inicial da Phase 5 e a primeira lista de sellers do piloto.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f06">F06</a>, <a href="fluxos.html#f08">F08</a></dd>
+          <dt>Tema</dt><dd><code>curadoria-de-sellers-por-varejista</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-onboarding-de-conector-por-api">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 5b</span><span class="pill pill--mute">23/11/2026</span></div>
+        <h3>Onboarding de conector por API</h3>
+        <p class="pend__q">Como cada conector aceita o onboarding pelo endpoint de cadastro de seller? Hoje a VTEX entra por
+          conta com app key e token na tela <code>/admin/vtex-contas</code> do admin RVMvp; a AnyMarket por webhook de
+          onboarding (<code>notificacao/saveAccount</code>); Plugg.to, Netshoes, Magalu, Via Varejo e DShop não têm caminho
+          levantado. Falta, por conector: quais campos o cadastro pede, se a conexão é síncrona ou fica
+          <code>pendente</code> até o integrador confirmar, e quais entram no piloto.</p>
+        <p>Sem recomendação no arquivo. Registro de Matheus Gomes em 23/11/2026: "Marcar como pendente".</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O "Pronto quando" de cadastro de seller da Phase 5b.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f08">F08</a></dd>
+          <dt>Tema</dt><dd><code>onboarding-de-conector-por-api</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= PAGAMENTO ================= -->
+      <h3 id="g-pagamento">Pagamento e financeiro</h3>
+
+      <section class="pend" id="p-fronteira-com-o-checkout">
+        <div class="pend__top"><span class="pill pill--warn">bloqueia 9, segundo o arquivo</span><span class="pill pill--info">respondida em parte por decisão, arquivo ainda aberto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Fronteira com o checkout</h3>
+        <p class="pend__q">O que o Rock Mall entrega ao checkout (grupo de pedido, pedido por seller, frete) e o que recebe
+          de volta (pagamento, status)? Comissão e repasse por seller ficam no checkout?</p>
+        <p>Sem recomendação no arquivo. Nota do próprio arquivo: saldo de benefícios e cupom saíram desta pendência em
+          16/11/2026 (<code>resgate-orquestrado-pelo-rock-mall</code>).</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito. O arquivo cita a primeira conversa com o time de pagamento.</dd>
+          <dt>Bloqueia</dt><dd>O arquivo diz: a Phase 9.</dd>
+          <dt>Situação</dt><dd>Boa parte foi absorvida por <code>pagamento-proprio-ate-o-time-de-pagamento</code>, pelo contrato <code>checkout-handoff.md</code> e por <code>split-e-livro-do-pedido-de-seller</code>. Seguem abertas as perguntas 3, 4 e 5 do contrato (estorno parcial com split, validade do Pix e da autorização, consulta de status).</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f12">F12</a>, <a href="fluxos.html#f14">F14</a></dd>
+          <dt>Tema</dt><dd><code>fronteira-com-o-checkout</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-cartao-private-label">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 9b</span><span class="pill pill--mute">16/11/2026</span></div>
+        <h3>Cartão Private Label</h3>
+        <p class="pend__q">O barramento único com adaptadores DMCard e RPE está decidido. Falta: o cartão vale em outros
+          canais do Rock Mall ou só no dono? DMCard e RPE expõem API de autorização, captura e estorno parcial, ou o cartão
+          passa por bandeira e Pagar.me? Quem liquida e como fica o repasse aos sellers quando o dinheiro vem do emissor (o
+          split da Pagar.me não se aplica)? Parcelamento e antifraude seguem o emissor? Dá para combinar Private Label com
+          outro meio no mesmo pedido?</p>
+        <p>Sem recomendação no arquivo.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Os adaptadores da Phase 9b e o repasse ao seller.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f14">F14</a></dd>
+          <dt>Tema</dt><dd><code>cartao-private-label</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-bugs-do-split-no-ll">
+        <div class="pend__top"><span class="pill pill--mute">nada no Rock Mall</span><span class="pill pill--mute">24/11/2026</span></div>
+        <h3>Bugs do split no LL</h3>
+        <p class="pend__q">Conferir no LL: (1) <code>ll_pedidos/app/Services/PaymentService.php:111-113</code> calcula o
+          valor do seller sobre o total em reais e envia como centavos, e o seller receberia 1/100 (inferido); (2) o
+          estorno parcial (<code>PartialRefundSplitCalculator.php</code>) usa o <code>split_percent</code> atual da loja, não
+          o do pedido; (3) pedido misto (pontos e cartão) sai sem split quando a parte do seller passa do valor no cartão, e
+          tudo vai para a Rock.</p>
+        <div class="pend__rec"><b>No arquivo: conferir uma transação real com split no painel da Pagar.me.</b>
+          <p>Vale para o item 1, que é inferido.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Nada no desenho do Rock Mall; afeta o Shop da MKPLACE hoje.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f20">F20</a>, <a href="fluxos.html#f29">F29</a></dd>
+          <dt>Tema</dt><dd><code>bugs-do-split-no-ll</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-cbs-e-split-payment-tributario">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">24/11/2026</span></div>
+        <h3>CBS e split payment tributário</h3>
+        <p class="pend__q">Como o Rock Mall atende a CBS/IBS e o split payment tributário a partir de 2027, quando o
+          marketplace passa a responder pelo tributo do seller? Falta: a responsabilidade do marketplace em cada caso, os
+          dados fiscais do seller (CNPJ, regime, inscrição, que o LL não tem; entram no cadastro de seller?), NCM confiável
+          por item (o catálogo do LL não tem) e como o recolhimento entra no split.</p>
+        <div class="pend__rec"><b>No arquivo: fora do piloto; o livro do pedido de seller já guarda seller, valor e NCM por item.</b>
+          <p>Para não travar depois.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>O fiscal e o jurídico da Rock.</dd>
+          <dt>Bloqueia</dt><dd>Nada no piloto. É ponto da proposta ao comitê.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f29">F29</a></dd>
+          <dt>Tema</dt><dd><code>cbs-e-split-payment-tributario</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-nota-de-servico-da-comissao">
+        <div class="pend__top"><span class="pill pill--mute">nada no Rock Mall</span><span class="pill pill--mute">24/11/2026</span></div>
+        <h3>Nota de serviço da comissão</h3>
+        <p class="pend__q">Quem emite a nota de serviço da comissão contra o seller, com que periodicidade e a partir de qual
+          relatório? Hoje não há nota de comissão no LL.</p>
+        <div class="pend__rec"><b>No arquivo: fica com o financeiro e o fiscal da Rock, fora do Rock Mall.</b>
+          <p>O livro do pedido de seller (<code>split-e-livro-do-pedido-de-seller</code>) fornece a base.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>O financeiro e o fiscal da Rock.</dd>
+          <dt>Bloqueia</dt><dd>Nada no Rock Mall.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f29">F29</a></dd>
+          <dt>Tema</dt><dd><code>nota-de-servico-da-comissao</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= BENEFÍCIOS ================= -->
+      <h3 id="g-beneficios">Benefícios</h3>
+
+      <section class="pend" id="p-giftback-por-baixo">
+        <div class="pend__top"><span class="pill pill--mute">bloqueio não dito no arquivo</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Giftback por baixo</h3>
+        <p class="pend__q">Como o Giftback funciona por baixo: onde vive o saldo e como abate no checkout?</p>
+        <p>Sem recomendação no arquivo. Origem: questão 6 da ideação e pergunta 1 do Indica Rock à MKPLACE. As decisões de
+          16/11 sobre resgate pelo hub de carteiras não citam o Giftback.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não dito no arquivo.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f15">F15</a></dd>
+          <dt>Tema</dt><dd><code>giftback-por-baixo</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= PILOTO E MKPLACE ================= -->
+      <h3 id="g-piloto">Piloto e MKPLACE</h3>
+
+      <section class="pend" id="p-metricas-do-piloto">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 14</span><span class="pill pill--mute">06/11/2026, atualizada em 24/11</span></div>
+        <h3>Métricas do piloto</h3>
+        <p class="pend__q">Quais métricas decidem ligar o segundo canal (taxa de 404, erro de sessão, conversão feed →
+          carrinho → pedido, tempo para detectar)? Qual a linha de base da MKPLACE?</p>
+        <div class="pend__rec"><b>Atualização no arquivo (24/11): o painel é do time de dados, sobre o data lake, com a linha de base da MKPLACE vinda do LL (<code>report_backend_ll</code>).</b>
+          <p>Metas da proposta ao comitê, só como referência: conversão igual ou maior que na MKPLACE, 95% das entregas no
+            prazo, busca medida contra a MKPLACE. Falta escolher as métricas e os limites.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito. O time de dados monta o painel; a escolha das métricas não tem dono no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O go/no-go da Phase 14.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f32">F32</a>, <a href="fluxos.html#f33">F33</a></dd>
+          <dt>Tema</dt><dd><code>metricas-do-piloto</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-checklist-de-paridade-com-a-mkplace">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 14</span><span class="pill pill--mute">23/11/2026</span></div>
+        <h3>Checklist de paridade com a MKPLACE</h3>
+        <p class="pend__q">O que o Shop da MKPLACE faz hoje no Encantech Shop que o Rock Mall precisa fazer antes da troca da
+          aba?</p>
+        <p>Sem recomendação no arquivo. Registro de Matheus Gomes em 23/11/2026: "A ser decidido ainda".</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O critério de paridade da Phase 14; junto com <code>metricas-do-piloto</code>, o go/no-go.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f33">F33</a></dd>
+          <dt>Tema</dt><dd><code>checklist-de-paridade-com-a-mkplace</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-transicao-com-a-mkplace">
+        <div class="pend__top"><span class="pill pill--warn">afeta 14 (inferido)</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Transição com a MKPLACE</h3>
+        <p class="pend__q">Custo atual, cláusulas de saída, e se os dados de navegação (Clarity, Contentsquare, GA) podem ser
+          exportados.</p>
+        <p>Sem recomendação no arquivo. Origem: questões 5 e 6 da ideação.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Não dito no arquivo. O ROADMAP a lista entre as pendências da troca (Phase 14).</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f33">F33</a></dd>
+          <dt>Tema</dt><dd><code>transicao-com-a-mkplace</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-personalizacao-dos-varejos-grandes">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 4b</span><span class="pill pill--mute">11/11/2026</span></div>
+        <h3>Personalização dos varejos grandes</h3>
+        <p class="pend__q">Quais personalizações os varejos maiores têm hoje na MKPLACE (tela inicial, componentes próprios,
+          fluxos)? Dois ou três exemplos reais definem o primeiro catálogo de variantes de componente.</p>
+        <p>Sem recomendação no arquivo.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O primeiro catálogo de variantes da Phase 4b (camada 2 de <code>vitrine-unica-por-configuracao</code>).</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f01">F01</a></dd>
+          <dt>Tema</dt><dd><code>personalizacao-dos-varejos-grandes</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-motivo-dos-grandes-desligarem-o-shop">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Motivo dos grandes desligarem o Shop</h3>
+        <p class="pend__q">Por que Mart Minas, Dom, Mundial Mix, Preceiro e Roldão desligaram o Shop (18 vezes o uso dos 11
+          que mantêm)?</p>
+        <p>Sem recomendação no arquivo. O motivo: é a primeira lição que a ideação aponta para o Rock Mall chegar onde está o
+          volume.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Nada explícito.</dd>
+          <dt>Tema</dt><dd><code>motivo-dos-grandes-desligarem-o-shop</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= MÉTODO ================= -->
+      <h3 id="g-metodo">Método, evidência e observabilidade</h3>
+
+      <section class="pend" id="p-backend-de-observabilidade">
+        <div class="pend__top"><span class="pill pill--bad">bloqueia 13</span><span class="pill pill--mute">20/11/2026</span></div>
+        <h3>Backend de observabilidade</h3>
+        <p class="pend__q">Para onde vão rastros, métricas e logs (CloudWatch e X-Ray, Grafana, Datadog ou outro) e quem
+          escolhe? O time de infra ainda não tem padrão, e o Atlas está instrumentado com OpenTelemetry sem backend.</p>
+        <div class="pend__rec"><b>No arquivo: decidir uma vez para Atlas, Indica Rock e Rock Mall, com o time de infra.</b>
+          <p>Até lá, o Rock Mall manda logs ao CloudWatch e deixa o exportador OTLP configurável
+            (<code>telemetria-com-opentelemetry</code>).</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito com nome; o arquivo pede a decisão com o time de infra.</dd>
+          <dt>Bloqueia</dt><dd>Os alertas da Phase 13 precisam de onde medir; o ROADMAP diz que painéis e alertas fora do CloudWatch dependem desta pendência.</dd>
+          <dt>Fluxos</dt><dd><a href="fluxos.html#f31">F31</a></dd>
+          <dt>Tema</dt><dd><code>backend-de-observabilidade</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-agentes-de-revisao">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Agentes de revisão</h3>
+        <p class="pend__q">Quais agentes de revisão do blueprint (tenancy-security-reviewer, qa-adversarial,
+          api-contract-reviewer) voltam para <code>.claude/agents/</code>, reescritos para o Rock Mall?</p>
+        <p>Sem recomendação no arquivo. Foram arquivados com o blueprint em <code>referencia/maas-blueprint/.claude/</code>.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Nenhuma phase nominalmente. O "gate com revisor" de <code>rock-pilot-como-metodo</code> segue sem agentes do Rock Mall.</dd>
+          <dt>Tema</dt><dd><code>agentes-de-revisao</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-contexto-original-do-rock-mall">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Contexto original do Rock Mall</h3>
+        <p class="pend__q">Onde estão os levantamentos da ideação (tema, proposta, decisão de escala, domínio do LL,
+          capacidades da MKPLACE, open source, base de clientes) com a evidência de cada afirmação? A ideação aponta
+          <code>.rock-pilot/contexto/</code>, que não existia no repositório em 06/11/2026.</p>
+        <div class="pend__rec"><b>No arquivo: as fontes detalhadas precisam entrar em <code>.rock-pilot/contexto/</code>.</b>
+          <p>O contexto atual é a ideação publicada.</p></div>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Nenhuma phase. Sem as fontes, os números da visão não têm evidência no repositório.</dd>
+          <dt>Tema</dt><dd><code>contexto-original-do-rock-mall</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= PRÓXIMAS FASES ================= -->
+      <h3 id="g-proximas">Próximas fases</h3>
+
+      <section class="pend" id="p-varejistas-com-ecommerce-proprio">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">06/11/2026</span></div>
+        <h3>Canais com e-commerce próprio</h3>
+        <p class="pend__q">Para os 57 varejistas que já mandam o cliente para o site próprio (Instabuy, VTEX e outros):
+          substituir, complementar ou integrar o catálogo?</p>
+        <p>Sem recomendação no arquivo.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>Afeta as Próximas fases e a porta de catálogo.</dd>
+          <dt>Tema</dt><dd><code>varejistas-com-ecommerce-proprio</code></dd>
+        </dl>
+      </section>
+
+      <section class="pend" id="p-receita-e-recusa-de-midia-pelo-canal">
+        <div class="pend__top"><span class="pill pill--mute">nada no piloto</span><span class="pill pill--mute">24/11/2026</span></div>
+        <h3>Receita e recusa de mídia pelo canal</h3>
+        <p class="pend__q">O canal fica com parte da receita de mídia vendida no Shop dele? Em que percentual e como é
+          repassada? O canal pode recusar anúncios no próprio Shop (todos, por formato, por seller ou por categoria)?</p>
+        <p>Sem recomendação no arquivo. A proposta do Rock Ads, ainda sem aceite, está em
+          <code>contexto/proposta-de-rock-ads.md</code>.</p>
+        <dl>
+          <dt>Quem decide</dt><dd>Não dito no arquivo.</dd>
+          <dt>Bloqueia</dt><dd>O desenho comercial do Rock Ads (Próximas fases).</dd>
+          <dt>Tema</dt><dd><code>receita-e-recusa-de-midia-pelo-canal</code></dd>
+        </dl>
+      </section>
+
+      <!-- ================= LACUNAS ================= -->
+      <h2 id="lacunas">Lacunas encontradas ao escrever esta documentação</h2>
+      <p>Não têm arquivo de pendência. Vêm da leitura cruzada de decisões, contratos, ROADMAP e contexto em 24/11/2026.
+        Cada item diz onde está e o que falta decidir; a decisão fica com quem decide no projeto.</p>
+
+      <h3 id="l-conflitos">Conflitos entre decisões</h3>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Onde</th><th>O conflito</th><th>O que falta decidir</th></tr></thead>
+          <tbody>
+            <tr><td><code>cotacao-de-frete-direto-nos-integradores</code> × <code>seller-cadastrado-no-ll</code></td><td>16/11: credenciais dos sellers migram para o Rock Mall, que cota direto. 20/11: o Rock Mall não guarda credencial nem fala com o integrador. Nenhuma cita a outra; Phase 6b e <code>contratos/README.md</code> seguem a de 16/11. <code>escopo-vitrine-e-catalogo</code> também diz "não integra seller direto no começo".</td><td>Como o motor de frete cota sem credencial do seller.</td></tr>
+            <tr><td>Phase 6 × <code>motor-de-frete-no-rock-mall</code></td><td>"CEP fora da área tira a oferta" × "CEP sem cobertura mostra frete calculado no checkout". O índice da busca prevê "regiões atendidas", que o LL não fornece.</td><td>Qual regra vale e de onde vem a área de atendimento.</td></tr>
+            <tr><td><code>produto-e-oferta-separados</code>, <code>escopo-vitrine-e-catalogo</code> × <code>preco-por-canal-so-por-promocao</code>, <code>shop-so-de-sellers</code></td><td>Preço por loja, canal, região e grupo × sem ajuste de preço por canal e sem preço por loja.</td><td>Revisão explícita dos trechos antigos.</td></tr>
+            <tr><td><code>split-e-livro-do-pedido-de-seller</code>, <code>nota-do-seller-pelo-preco-cheio</code>, <code>motor-de-promocoes-no-rock-mall</code>, <code>quem-cria-promocoes</code> × <code>desconto-do-seller-so-pelo-de-por</code></td><td>Em 17/11 o seller deixou de bancar promoção. A decisão de 24/11 volta a falar em "desconto que o seller banca". <code>offer-center-nas-proximas-fases</code> aceita seller pagador, mas só depois do piloto.</td><td>Se "desconto que o seller banca" é só o de/por; nota de que o piloto não tem seller pagador.</td></tr>
+            <tr><td>Guardrail "Checkout não é nosso" × <code>pagamento-proprio-ate-o-time-de-pagamento</code></td><td>O guardrail e o <code>CLAUDE.md</code> dão pagamento, Pix, cartão e liquidação ao time de Checkout e Transação; a Phase 9b faz Pagar.me, Konduto, split e conciliação no Rock Mall até o time assumir.</td><td>Reescrita do guardrail.</td></tr>
+            <tr><td>Guardrail "Rokis e carteira são do Indica Rock", <code>rokis-pela-api-do-indica-rock</code> × <code>rokiz-no-hub-de-carteiras</code></td><td>O Rock Mall não consome mais a API do Indica Rock; fala com todas as carteiras pelo hub do LL. A grafia oscila entre Rokis e Rokiz.</td><td>Reescrita do guardrail e grafia única.</td></tr>
+            <tr><td>Guardrail "tema, extensão e painel do varejista são do Custom", Phase 12 × <code>backoffice-unificado</code></td><td>A Phase 12 ainda diz "login pelo Custom do Atlas" e <code>backoffice-pelo-custom</code> está em revisão.</td><td>Depende de <a href="#p-backoffice-unificado"><code>backoffice-unificado</code></a>.</td></tr>
+            <tr><td><code>cadastro-do-varejista</code> × <code>canal-e-o-dono-do-shop</code></td><td>Mesmo dia (19/11): uma diz que app, web e feed seguem como dado de configuração; a outra tira os três do modelo.</td><td>Qual texto vale (o sentido do renome sugere a segunda).</td></tr>
+            <tr><td><code>feed-pelo-rock-infinite-feed</code> × Phase 8, <code>api-de-ofertas-para-o-feed</code></td><td>O feed parte do <code>rock-infinite-feed</code> (código não encontrado) × "o feed em si segue com a MKPLACE".</td><td>Quem renderiza o feed no piloto.</td></tr>
+            <tr><td><code>alertas-no-teams-com-plantao-da-infra</code> × ROADMAP</td><td>Lista fechada de 9 alertas, alerta novo só por decisão; o ROADMAP prevê alertas fora dela: divergência da conciliação (9b), tarefa de cancelamento manual (10c), pedido sem entregar (10), falha da cotação de frete.</td><td>Registrar por decisão ou ajustar a lista.</td></tr>
+            <tr><td><code>atlas-perfil-e-loja-para-o-shop.md</code> × <code>destinatario-e-variaveis-da-regua</code></td><td>O contrato grava o perfil no cadastro do cliente; a decisão diz que o e-mail vem do Atlas na hora e não é guardado.</td><td>Quais campos do perfil o Rock Mall persiste.</td></tr>
+            <tr><td><code>resgate-orquestrado-pelo-rock-mall</code>, <code>carteira-de-beneficios.md</code> × fluxo do checkout</td><td>O resgate diz que o pagamento só é solicitado com a reserva de benefício confirmada; o checkout grava <code>resgate.reservar</code> e <code>pagamento.solicitar</code> na mesma outbox.</td><td>A ordem entre os dois comandos.</td></tr>
+            <tr><td><code>ll-cadastro-de-seller.md</code> × <code>seller-manual-fora-do-piloto</code></td><td>O contrato aceita conector <code>manual</code>; a decisão tira o seller manual do piloto.</td><td>Se o backoffice permite cadastrar <code>manual</code>.</td></tr>
+            <tr><td>Phase 4 × <code>ponte-do-atlas-v1</code></td><td>A Phase 4 lista "voltar" entre as capacidades da ponte; a ponte v1 não tem <code>back</code>, só <code>nav.closeWebview</code>.</td><td>Se "voltar" é fechar a WebView.</td></tr>
+            <tr><td><code>destinatario-e-variaveis-da-regua</code> × <a href="#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a></td><td>A régua manda deeplink ao Atlas; o superapp não tem deeplink e a pendência segue aberta.</td><td>Depende da pendência.</td></tr>
+            <tr><td>Proposta ao comitê × <code>troca-por-app-com-volta</code></td><td>Piloto "ao lado da MKPLACE" × troca da aba por app. A própria decisão diz "a esclarecer".</td><td>Como o piloto convive com a MKPLACE.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="l-textos">Textos desatualizados no repositório</h3>
+      <div class="callout callout--warn">
+        <svg><use href="#i-alert"/></svg>
+        <div><p>Pelo método, decisão nova não edita a antiga. Quem lê só o arquivo antigo, porém, encontra a regra velha.
+          Os itens abaixo são os que um leitor pode tomar como vigentes.</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Arquivo</th><th>O que ficou para trás</th><th>O que falta</th></tr></thead>
+          <tbody>
+            <tr><td><code>README.md</code></td><td>"Estado" diz que a próxima phase é o spike com Mercur (a Phase 1 foi dispensada em 11/11; a próxima livre é a 2). O escopo não tem a Phase 9b nem o hub de carteiras, diz que checkout e Rokis são de outros times e usa "varejista".</td><td>Atualizar o texto.</td></tr>
+            <tr><td><code>CLAUDE.md</code> e ROADMAP "Como trabalhamos"</td><td>Citam "Mercur/Medusa só se a Phase 1 decidir" e listam o LL entre os outros times; <code>ll-e-a-rock</code> (10/11) pede o ajuste. Mudança no <code>ll_itau_shop</code> segue exigindo aprovação, por ser produção. Também repetem "checkout e Rokis não são nossos".</td><td>Ajuste do texto; a regra de aprovação continua.</td></tr>
+            <tr><td><code>contexto/rock-mall-contexto-ia.md</code></td><td>Diz "última atualização 06/11" com trechos de 19/11; duas entradas "Canal" contraditórias; listing "por loja e canal" e jornada "pela loja"; pagamento e status "por webhook" e <code>Order</code> ao Indica Rock; "LL envia o catálogo todo dia"; seller "no futuro, a própria loja"; checkout e carteira "fora do escopo"; cita como abertas <code>spike-mercur-vs-esqueleto</code> e <code>varejista-piloto</code>, já respondidas.</td><td>Reescrita das seções afetadas.</td></tr>
+            <tr><td><code>handoff/main.md</code></td><td>Título "checkpoint de 19/11" com entradas até 24/11; fala em 22 decisões e 18 pendências (hoje 147 decisões e 31 pendências); manda abrir <code>fronteira-com-o-checkout</code> com o time de pagamento antes da primeira phase. O diretório ainda não é repositório git.</td><td>Novo checkpoint.</td></tr>
+            <tr><td>ROADMAP (phases)</td><td>"varejista", <code>varejista_id</code>, <code>app.varejista</code> e <code>comVarejista</code> nas Phases 3, 4, 4b, 4c e 9; SmartNX "por varejista"; 10c vem antes de 10b e 11c antes de 11b.</td><td>Troca de nomes para canal.</td></tr>
+            <tr><td><code>contexto/rebaseline-2026-11-06.md</code>, <code>contexto/rock-mall-foco-2026-11.md</code>, <code>contexto/fluxo-de-varejista-e-loja-hoje.md</code></td><td>Ainda falam em bandeira, loja e "várias bandeiras sob o mesmo tenant", e em usos da loja física que <code>um-shop-por-varejista</code> e <code>bandeira-fora-do-modelo</code> retiraram.</td><td>Nota de superado ou revisão.</td></tr>
+            <tr><td><code>contexto/possibilidades-sellers-e-catalogo.md</code>, <code>contexto/fluxo-de-seller-center-hoje.md</code></td><td>C3 (ler o banco) como "último recurso" e S3 (frete pelo <code>shippingQuote</code>), ambos invertidos; <code>varejista_id</code>; o segundo não tem a revisão de 23/11 do cadastro de seller.</td><td>Nota de superado.</td></tr>
+            <tr><td><code>contratos/ll-envio-diario.md</code></td><td>Cabeçalho "a confirmar"; só o <code>README.md</code> diz que foi substituído.</td><td>Marcar como substituído no próprio arquivo.</td></tr>
+            <tr><td><code>contratos/atlas-perfil-e-loja-para-o-shop.md</code></td><td>Nome ainda diz "e-loja" e cita <code>idlojacliente</code>; a parte da loja saiu em 19/11.</td><td>Renomear e limpar.</td></tr>
+            <tr><td><code>contratos/ll-pedido-do-seller.md</code></td><td>Diz que o Rock Mall monta <code>shipments[].items[]</code> do <code>Order</code>, revogado por <code>indicacao-pelo-acumulo-do-hub</code>. <code>rastreio-por-pacote-e-item</code> também cita o <code>Order</code>.</td><td>Tirar o trecho.</td></tr>
+            <tr><td><code>contratos/checkout-handoff.md</code></td><td>"Quem faz o quê" dá antifraude, autorização e split ao time de pagamento; as decisões de base não citam <code>pagamento-proprio-ate-o-time-de-pagamento</code>; o envelope listado não tem <code>idVarejistaAtlas</code> nem <code>pedidoSellerId</code> e não fala de assinatura, embora diga ser igual ao do LL.</td><td>Alinhar com a 9b e com o envelope do LL.</td></tr>
+            <tr><td><code>contratos/carteira-de-beneficios.md</code></td><td>A pergunta 6 (o <code>Order</code> ainda vai ao Indica Rock?) aparece aberta; já foi respondida.</td><td>Marcar como respondida.</td></tr>
+            <tr><td><code>contratos/carrinho-abandonado.md</code></td><td>O corpo ainda descreve os destinos <code>atlas</code> e <code>crm</code> e a escolha por canal, superados pela seção "Resolvido em 24/11/2026"; perguntas 1, 3, 4 e 5 não foram remarcadas.</td><td>Reescrever o corpo.</td></tr>
+            <tr><td><code>contratos/README.md</code></td><td>Cadastro de seller no <code>ll_itau_shop</code> (a decisão fixa o <code>ll_produtos</code>, parte do mesmo monorepo); retorno do <code>ll_logisticas</code> com eventos <code>faturado</code>, <code>enviado</code>, <code>entregue</code> (hoje <code>pacote.*</code>); carrinho abandonado "Atlas ou CRM".</td><td>Atualizar a tabela.</td></tr>
+            <tr><td>Decisões revistas sem nota</td><td><code>infra-pelo-time-de-infra</code> e <code>motor-de-busca-typesense</code> dizem EKS (vale ECS, <code>infra-em-ecs</code>); <code>stack-da-casa</code> ainda tem Mercur como alternativa (<code>esqueleto-proprio</code>); <code>pagamento-por-eventos-no-sqs</code> diz <code>pagamento.solicitado</code> e chave "id do grupo" (vale <code>pagamento.solicitar</code> e <code>grupoPedidoId</code> + operação); a decisão de 13/11 lista eventos do LL por pedido (vale <code>pacote.*</code>); <code>meios-de-pagamento-do-shop</code> trata dois meios como pendência (decidido no mesmo dia); <code>curadoria-de-sellers-no-rock-mall</code> e <code>id-varejista-e-a-chave-com-o-ll</code> usam <code>varejista_id</code>; <code>loja-como-referencia-do-atlas</code>; <code>repos-no-padrao-do-atlas</code> lista 4 repositórios em 06/11 e confirma 2 em 11/11.</td><td>Nada a decidir; cuidado na leitura. Os repositórios do backoffice seguem sem confirmação.</td></tr>
+            <tr><td>Pendências já respondidas</td><td><a href="#p-matching-de-produto-entre-sellers"><code>matching-de-produto-entre-sellers</code></a>, <a href="#p-modelo-de-consumo-do-ll"><code>modelo-de-consumo-do-ll</code></a>, <a href="#p-hub-rock-no-ll"><code>hub-rock-no-ll</code></a>; em parte, <a href="#p-frescor-de-preco-e-estoque-do-ll"><code>frescor-de-preco-e-estoque-do-ll</code></a> e <a href="#p-fronteira-com-o-checkout"><code>fronteira-com-o-checkout</code></a>.</td><td>Apagar ou reescrever os arquivos.</td></tr>
+            <tr><td><code>referencia/layouts/emails/</code></td><td>Os HTMLs de exemplo trazem "Parceiro Stix", a unidade "stix" e contato fixos, e variáveis fora do catálogo.</td><td>Ajuste ao colar, por canal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="l-campos">Campos, números e regras não definidos</h3>
+      <p><b>Catálogo, busca e frete.</b></p>
+      <ul>
+        <li><code>todo-produto-vendavel-no-hub-rock-mall</code>: "vendável" (produto ativo de loja ativa) é proposta, não confirmada no LL.</li>
+        <li><code>ll-hub-rock-mall.md</code>: lote de 500 itens é premissa; se <code>ERROR</code> volta a <code>PENDING</code>; URL e segredo por ambiente; se o <code>hub_syncs</code> já aplica <code>brand.price</code>.</li>
+        <li><code>ll-cadastro-de-seller.md</code>: nome do cabeçalho de data da assinatura; corpo e resposta do <code>PATCH</code>.</li>
+        <li><code>categorias-marcas-e-sellers-no-rock-mall</code>: status da loja separado do seller citado e não modelado.</li>
+        <li>Regras portadas do LL sem valor: preço mínimo por seller e inativar sem preço; limite por compra da oferta sem origem no LL.</li>
+        <li><code>oferta-eleita-por-menor-preco-final</code>: qual é a "ordem fixa" de seller no desempate.</li>
+        <li><code>motor-de-frete-no-rock-mall</code>, <code>fallback-da-cotacao-de-frete</code>, <code>tabela-de-frete-aprendida</code>: "tempo limite curto", "divergência alta" e validade da cotação congelada sem número.</li>
+        <li><code>categorias-bloqueadas-por-canal</code>: bloquear as filhas é proposta; o que a página de produto de categoria bloqueada responde não está dito, e a regra "nada de 404 seco" exige algo.</li>
+        <li><code>motor-de-busca-typesense</code>: meta de p95 só depois do spike. <code>modelo-de-consumo-do-ll</code>: taxa de mudança diária do catálogo sem registro.</li>
+      </ul>
+      <p><b>Vitrine, login e carrinho.</b></p>
+      <ul>
+        <li><code>login-pelo-partner-handoff-do-atlas</code>: duração da sessão própria.</li>
+        <li><code>onboarding-com-aceite-no-primeiro-acesso</code>: formato de <code>cadastro_pendente</code> e de "mudou"; payload de <code>cliente.cadastrado</code>; prazo legal de retenção depois de "Sair do Shop".</li>
+        <li><code>vitrine-unica-por-configuracao</code>: schema de <code>GET /vitrine/config</code>; meta de primeira tela da Phase 4b sem decisão.</li>
+        <li><code>carrinho-no-servidor</code>: valores padrão dos limites de itens e de valor por pedido; <code>carrinho-abandonado-por-acao-no-superapp-ou-crm</code>: N horas do abandono; limite de 1 a cada 24 h é proposta.</li>
+        <li><code>atlas-selo-do-documento.md</code>: grafia do <code>documentRef</code> (<code>v1.</code> no token, <code>v1:</code> no exemplo); a claim <code>varejista</code> do selo não está explicada.</li>
+      </ul>
+      <p><b>Pedido, pagamento e estorno.</b></p>
+      <ul>
+        <li><code>checkout-handoff.md</code>: <code>pagamento.estornar</code> não traz <code>solicitacaoId</code> nos <code>dados</code>, mas a chave de negócio exige; <code>dados</code> dos eventos de pagamento não especificados; nomes das filas a definir com a infra.</li>
+        <li><code>idempotencia-e-ordem-das-mensagens-sqs</code>: sem chave de negócio para <code>pedido_seller.cancelamento_confirmado_manualmente</code>.</li>
+        <li><code>cartao-autoriza-antifraude-captura</code>: nenhum comando avisa o pagamento de que as reservas foram feitas; recusa de um só seller antes do <code>pago</code> não tem tratamento além de "estorno parcial".</li>
+        <li>Prazos sem valor: validade do Pix, da autorização do cartão e da reserva por conector; margem do <code>expiraEm</code>; <code>maxReceiveCount</code>; atraso crescente da reentrega.</li>
+        <li><code>conciliacao-automatica-com-a-pagarme</code>: tratamento do chargeback (quem, estado, efeito no livro).</li>
+        <li><code>dois-meios-de-pagamento</code>: dois pagamentos no mesmo pedido na Pagar.me v5 é premissa; estorno parcial com split só da parte de um seller também.</li>
+        <li><code>split-e-livro-do-pedido-de-seller</code>, <code>complemento-de-beneficios-ao-seller</code>: regra de arredondamento só existe para o rateio entre meios; falta para o split por seller e para o complemento.</li>
+        <li><code>cancelamento-e-devolucao-por-solicitacao</code>: nomes dos eventos internos de cancelamento e estorno para a notificação; limite entre cancelamento parcial do seller e <code>cancelado_pelo_seller</code> com itens.</li>
+        <li><code>frete-no-cancelamento-e-devolucao</code>: a regra de arrependimento e defeito aguarda o jurídico, sem pendência registrada.</li>
+      </ul>
+      <p><b>Benefícios, promoções e régua.</b></p>
+      <ul>
+        <li><code>regua-transacional-envio-e-conteudo</code>: mapeamento fluxo → evento (só "pontos recebidos" ≈ <code>acumulo.liberado</code>, por inferência); se os fluxos além do carrinho abandonado exigem opt-in; validade do item na caixa do app (<code>ttl</code>/<code>endtime</code>) por fluxo; e-mail <code>pedido_pix</code> sem fluxo; variáveis dos exemplos fora do catálogo; valores de CSS que colidem com nomes de variável além de <code>:center</code>, <code>:none</code> e <code>:collapse</code> (<code>:break</code>, <code>:separate</code>, <code>:Consolas</code>).</li>
+        <li><code>cupom-de-boas-vindas</code>, <code>meus-cupons-no-rock-mall</code>: canal do push; diferença entre "atribuído" e "resgatado".</li>
+        <li><code>motor-de-promocoes-no-rock-mall</code>: em que passo da ordem entra o desconto por meio de pagamento.</li>
+        <li><code>liberacao-do-acumulo-configuravel</code>: granularidade ("por programa e por varejista" × "por programa").</li>
+        <li><code>carteira-de-beneficios.md</code>: se a cotação do resgate segue a cascata; comportamento com capacidade desligada.</li>
+        <li><code>favoritos-avise-me-e-vistos-no-piloto</code>: nome do evento de volta do estoque e quem envia o aviso.</li>
+      </ul>
+      <p><b>Operação.</b></p>
+      <ul>
+        <li><code>alertas-no-teams-com-plantao-da-infra</code>: limiares por canal.</li>
+        <li><a href="#p-metricas-do-piloto"><code>metricas-do-piloto</code></a>: nenhuma métrica, limite ou linha de base escolhida.</li>
+        <li><code>telemetria-com-opentelemetry</code>: rota dos erros de JavaScript da vitrine.</li>
+      </ul>
+
+      <h3 id="l-integracoes">Integrações sem contrato</h3>
+      <p>Toda integração com outro lado precisa de contrato "a confirmar" em <code>.rock-pilot/contexto/contratos/</code>,
+        com simulador local e teste de contrato. Estas não têm arquivo:</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Integração</th><th>Decisão</th><th>O que falta</th></tr></thead>
+          <tbody>
+            <tr><td>API de ofertas para o feed e a Home do Atlas</td><td><code>api-de-ofertas-para-o-feed</code></td><td>Rota, campos, cache, autenticação por canal.</td></tr>
+            <tr><td>Endpoint novo do Atlas para o push da régua</td><td><code>destinatario-e-variaveis-da-regua</code></td><td>Só descrito dentro de <code>carrinho-abandonado.md</code>; formato, dedup pelo id do envio, validade.</td></tr>
+            <tr><td>E-mail pelo <code>ll_emails</code> (<code>/sent-emails/send</code>, <code>/email-template/create</code> e <code>/update</code>)</td><td><code>regua-transacional-envio-e-conteudo</code></td><td>Arquivo de contrato; autenticação; formato do <code>callback</code>.</td></tr>
+            <tr><td>Cotação de frete nas APIs dos integradores</td><td><code>cotacao-de-frete-direto-nos-integradores</code></td><td>Contrato por integrador, depois de resolver o conflito de credenciais.</td></tr>
+            <tr><td>Leitura do banco do <code>ll_produtos</code></td><td><code>catalogo-lido-do-banco-do-ll</code></td><td>Arquivo que descreva acesso (réplica, credencial) e tabelas lidas; <code>ll-envio-diario.md</code> foi substituído sem sucessor.</td></tr>
+            <tr><td>Canal do LL (<code>generateNewChannel</code>, <code>GET /v1/channels/idVarejista/{id}</code>)</td><td><code>cadastro-do-varejista</code></td><td>Existe no LL; só citado no <code>README.md</code>.</td></tr>
+            <tr><td>Coletor de eventos do Atlas</td><td><code>tagueamento-igual-ao-atlas</code></td><td>Desenho decidido, o Atlas constrói primeiro; sem arquivo.</td></tr>
+            <tr><td>Troca de CPF por <code>documentRef</code> no Atlas (atendimento)</td><td><code>cpf-em-memoria-na-api-de-atendimento</code></td><td>Endpoint e credencial; candidato <code>partner-identities/resolve</code>.</td></tr>
+            <tr><td>Registro do alvo <code>shop</code> no Atlas</td><td><code>login-pelo-partner-handoff-do-atlas</code></td><td>Depende de <a href="#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a>.</td></tr>
+            <tr><td>Meio da troca da aba Shop</td><td><code>troca-da-aba-pelo-time-atlas</code></td><td>Fica com o Atlas; sem registro de como.</td></tr>
+            <tr><td>Giftback</td><td>nenhuma</td><td>Onde vive o saldo; depende de <a href="#p-giftback-por-baixo"><code>giftback-por-baixo</code></a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+
+</main>
+<!--FOOTER--><footer class="foot"><div class="foot__in"><span>Documentação gerada a partir de <code>.rock-pilot/</code> e <code>ROADMAP.md</code>, estado de 24/11/2026 (decisão mais recente lida).</span><span>Fonte de verdade: o repositório. Se este HTML divergir, vale o <code>.rock-pilot/</code>.</span></div></footer><!--/FOOTER-->
+</body>
+</html>

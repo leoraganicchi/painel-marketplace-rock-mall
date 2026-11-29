@@ -1,0 +1,19 @@
+{
+  "codigo": "F10",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna o \"Pronto quando\" da Phase 6 diz que CEP fora da área tira a oferta do seller; motor-de-frete-no-rock-mall diz que mostra \"frete calculado no checkout\". Qual é a \"ordem fixa\" do desempate. Preço por loja, canal e região em produto-e-oferta-separados e escopo-vitrine-e-catalogo × preco-por-canal-so-por-promocao.",
+  "eventos": "O motivo da escolha fica registrado com a versão da regra.",
+  "gatilho": "Card, página de produto ou carrinho, com o CEP do livro de endereços, o CEP digitado ou nenhum.",
+  "id": "f10",
+  "ordem": 10,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Consulta à tabela aprendida (seller × faixa de CEP × faixa de peso × modalidade), sem chamar o integrador. SKU com dimensão padrao ou suspeita não estima.",
+    "Oferta eleita: menor preço final (preço com promoção + frete estimado). Sem CEP, menor preço com promoção. Desempate por menor prazo e depois por seller em ordem fixa."
+  ],
+  "phase": "6 (oferta), 6b (motor de frete).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "A página de produto mostra a oferta eleita e \"outros vendedores\". Sem cobertura ou com seller instável: \"frete calculado no checkout\", e o item não sai.",
+  "status": "decidido",
+  "titulo": "Oferta eleita e estimativa de frete"
+}

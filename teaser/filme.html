@@ -1,0 +1,247 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rock Mall 2027 · filme (fonte do render)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@600;700&display=block">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<script>
+// Filme determinístico: quadro(t) desenha o instante t; trilha(ctx, t0) agenda o som.
+const W = 1920, H = 1080, DUR = 20;
+const cv = document.getElementById("tela"), cx = cv.getContext("2d");
+const AMBAR = [255, 138, 36];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const suave = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+// exposição de um plano: sobe em `ent`, desce em `sai`
+const expo = (t, a, b, ent = 0.45, sai = 0.4) => suave(a, a + ent, t) * (1 - suave(b - sai, b, t));
+const amb = (a) => `rgba(${AMBAR[0]},${AMBAR[1]},${AMBAR[2]},${a})`;
+
+// ---------- frases ----------
+const FRASES = [
+  [0.15, 1.75, "APRESENTANDO"],
+  [4.7, 6.25, "UM NOVO MEMBRO"],
+  [9.7, 10.95, "DA FAMÍLIA ROCK"],
+];
+function frase(t, a, b, txt, y = H / 2) {
+  const e = suave(a, a + 0.35, t) * (1 - suave(b - 0.3, b, t));
+  if (e <= 0) return;
+  cx.save();
+  cx.font = "700 78px Saira"; cx.textAlign = "center"; cx.textBaseline = "middle";
+  if ("letterSpacing" in cx) cx.letterSpacing = "5px";
+  const v = Math.round(110 + 145 * e); // entra cinza e chega ao branco, como na referência
+  cx.fillStyle = `rgba(${v},${v},${v},${e})`;
+  cx.fillText(txt, W / 2 + 2.5, y);
+  cx.restore();
+}
+
+// ---------- plano A: mostrador com anel de LEDs (contagem) ----------
+const brushed = (() => {
+  const c = document.createElement("canvas"); c.width = 1400; c.height = 600; const g = c.getContext("2d"), r = rnd(9);
+  const gr = g.createLinearGradient(0, 0, 0, 600); gr.addColorStop(0, "#202326"); gr.addColorStop(1, "#0b0c0d");
+  g.fillStyle = gr; g.fillRect(0, 0, 1400, 600);
+  for (let i = 0; i < 2600; i++) { const y = r() * 600; g.fillStyle = `rgba(255,255,255,${r() * 0.035})`; g.fillRect(r() * 1400, y, 80 + r() * 500, 1); }
+  return c;
+})();
+function planoA(t) {
+  const e = expo(t, 1.75, 4.55, 0.6, 0.35); if (e <= 0) return;
+  const k = clamp((t - 1.75) / 2.8);
+  cx.save(); cx.globalAlpha = e;
+  cx.translate(W / 2, H / 2 + 40); cx.scale(1.0 + 0.06 * k, 1.0 + 0.06 * k); cx.rotate(-0.06);
+  // chapa
+  cx.save(); cx.beginPath(); cx.roundRect(-700, -300, 1400, 600, 22); cx.clip();
+  cx.drawImage(brushed, -700, -300);
+  const luz = cx.createRadialGradient(-520, -320, 20, -520, -320, 900); luz.addColorStop(0, "rgba(220,235,240,.16)"); luz.addColorStop(1, "rgba(0,0,0,0)");
+  cx.fillStyle = luz; cx.fillRect(-700, -300, 1400, 600);
+  cx.restore();
+  cx.strokeStyle = "rgba(200,215,220,.14)"; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(-700, -300, 1400, 600, 22); cx.stroke();
+  // parafusos
+  [[-650, -250], [650, -250], [-650, 250], [650, 250]].forEach(([x, y]) => { const g = cx.createRadialGradient(x - 4, y - 4, 1, x, y, 16); g.addColorStop(0, "#3a3e42"); g.addColorStop(1, "#08090a"); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 15, 0, 6.283); cx.fill(); });
+  // gravação
+  cx.font = "600 22px Saira"; cx.textAlign = "center"; if ("letterSpacing" in cx) cx.letterSpacing = "10px";
+  cx.fillStyle = "rgba(190,200,205,.22)"; cx.fillText("ABERTURA", 5, -232);
+  // botão
+  const kg = cx.createRadialGradient(-40, -50, 10, 0, 0, 150); kg.addColorStop(0, "#2c3034"); kg.addColorStop(1, "#060707");
+  cx.fillStyle = kg; cx.beginPath(); cx.arc(0, 0, 142, 0, 6.283); cx.fill();
+  cx.strokeStyle = "rgba(210,225,230,.22)"; cx.lineWidth = 3; cx.beginPath(); cx.arc(0, 0, 142, Math.PI * 1.05, Math.PI * 1.6); cx.stroke();
+  cx.fillStyle = "#050606"; cx.beginPath(); cx.arc(0, 0, 96, 0, 6.283); cx.fill();
+  // anel de 32 LEDs: acendem em sentido horário, como contagem
+  const N = 32, acesos = 32 * suave(1.9, 4.3, t);
+  for (let i = 0; i < N; i++) {
+    const ang = -Math.PI / 2 + (i / N) * Math.PI * 2, x = Math.cos(ang) * 200, y = Math.sin(ang) * 200;
+    const on = clamp(acesos - i);
+    cx.save();
+    if (on > 0) { cx.shadowColor = amb(0.9 * on); cx.shadowBlur = 22; }
+    cx.fillStyle = on > 0 ? amb(0.25 + 0.75 * on) : "rgba(70,74,78,.55)";
+    cx.beginPath(); cx.arc(x, y, 7, 0, 6.283); cx.fill(); cx.restore();
+  }
+  cx.restore();
+}
+
+// ---------- plano B: porta de enrolar, luz por baixo ----------
+function planoB(t) {
+  const e = expo(t, 6.45, 9.45, 0.7, 0.4); if (e <= 0) return;
+  const k = clamp((t - 6.45) / 3);
+  cx.save(); cx.globalAlpha = e;
+  cx.translate(W / 2, H / 2); cx.scale(1.12 - 0.07 * k, 1.12 - 0.07 * k); cx.translate(-W / 2, -H / 2);
+  const x0 = 260, x1 = 1660, top = 210, chao = 860, sobe = 46 * suave(7.2, 9.3, t);
+  // luz vazando por baixo
+  const fenda = chao - 8 - sobe;
+  const g = cx.createLinearGradient(0, fenda, 0, chao + 160);
+  g.addColorStop(0, "rgba(215,232,238,.75)"); g.addColorStop(0.15, "rgba(150,175,185,.25)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  cx.fillStyle = g; cx.fillRect(x0 - 200, fenda, x1 - x0 + 400, 300);
+  cx.fillStyle = "rgba(230,242,246,.9)"; cx.fillRect(x0, fenda, x1 - x0, 8 + sobe);
+  // lâminas
+  for (let y = top; y < fenda; y += 30) {
+    const lg = cx.createLinearGradient(0, y, 0, y + 30);
+    const base = 18 + 26 * Math.pow((y - top) / (chao - top), 3);
+    lg.addColorStop(0, `rgb(${base + 14},${base + 17},${base + 19})`); lg.addColorStop(0.5, `rgb(${base},${base + 2},${base + 4})`); lg.addColorStop(1, `rgb(${base * 0.4},${base * 0.45},${base * 0.5})`);
+    cx.fillStyle = lg; cx.fillRect(x0, y, x1 - x0, Math.min(30, fenda - y));
+  }
+  // verga com o fio de luz no topo, como o contorno da referência
+  cx.fillStyle = "#0a0b0c"; cx.fillRect(x0 - 60, top - 90, x1 - x0 + 120, 90);
+  const fio = cx.createLinearGradient(x0, 0, x1, 0); fio.addColorStop(0, "rgba(220,235,240,0)"); fio.addColorStop(0.5, "rgba(220,235,240,.8)"); fio.addColorStop(1, "rgba(220,235,240,0)");
+  cx.fillStyle = fio; cx.fillRect(x0 - 60, top - 92, x1 - x0 + 120, 3);
+  // trava com LED âmbar
+  const pisca = Math.floor(t * 2) % 2 ? 1 : 0.35;
+  cx.save(); cx.shadowColor = amb(0.9); cx.shadowBlur = 18; cx.fillStyle = amb(pisca); cx.beginPath(); cx.arc(W / 2, fenda - 40, 6, 0, 6.283); cx.fill(); cx.restore();
+  cx.restore();
+}
+
+// ---------- plano C: a fachada acende loja por loja ----------
+function planoC(t) {
+  const e = expo(t, 11.0, 15.35, 0.8, 0.35); if (e <= 0) return;
+  const k = clamp((t - 11) / 4.3);
+  cx.save(); cx.globalAlpha = e;
+  cx.translate(W / 2, H / 2); const s = 0.94 + 0.07 * k; cx.scale(s, s); cx.translate(-W / 2, -H / 2);
+  const chao = 820, cols = 7, lw = 220, gap = 26, total = cols * lw + (cols - 1) * gap, xa = (W - total) / 2;
+  const andares = [[300, 230], [570, 250]];
+  // quanta luz cada loja tem: do centro para fora, a partir de 12,6 s
+  const luzLoja = (c, r) => { const d = Math.abs(c - 3) + r * 0.5; return suave(12.55 + d * 0.32, 12.75 + d * 0.32, t) * (0.85 + 0.15 * Math.sin(t * 40 + c * 3 + r)); };
+  const fachada = (refl) => {
+    andares.forEach(([y, h], r) => {
+      for (let c = 0; c < cols; c++) {
+        const x = xa + c * (lw + gap), L = luzLoja(c, r);
+        // interior
+        const gi = cx.createLinearGradient(0, y, 0, y + h);
+        gi.addColorStop(0, `rgba(${22 + 118 * L},${25 + 134 * L},${28 + 140 * L},1)`); gi.addColorStop(0.6, `rgba(${12 + 52 * L},${14 + 60 * L},${16 + 66 * L},1)`); gi.addColorStop(1, `rgba(${6 + 18 * L},${7 + 21 * L},${8 + 24 * L},1)`);
+        cx.fillStyle = gi; cx.fillRect(x, y, lw, h);
+        // porta meio levantada: lâminas escuras com frestas
+        const aberta = h * (0.35 + 0.25 * L);
+        for (let yy = y; yy < y + h - aberta; yy += 16) { cx.fillStyle = "rgba(10,11,12,.92)"; cx.fillRect(x, yy, lw, 13); }
+        // letreiro (sem texto) aceso em âmbar na loja do centro
+        cx.fillStyle = c === 3 && r === 0 ? amb(0.15 + 0.85 * L) : `rgba(70,78,82,${0.25 + 0.35 * L})`;
+        cx.fillRect(x + 30, y - 34, lw - 60, 8);
+      }
+      // laje
+      cx.fillStyle = "#0b0c0d"; cx.fillRect(xa - 80, y + h, total + 160, 24);
+      cx.fillStyle = "rgba(200,220,226,.18)"; cx.fillRect(xa - 80, y + h, total + 160, 2);
+    });
+  };
+  fachada();
+  // reflexo no piso
+  cx.save(); cx.translate(0, 2 * chao); cx.scale(1, -1); cx.globalAlpha = e * 0.18; fachada(); cx.restore();
+  const piso = cx.createLinearGradient(0, chao, 0, H); piso.addColorStop(0, "rgba(0,0,0,.2)"); piso.addColorStop(1, "rgba(0,0,0,1)");
+  cx.fillStyle = piso; cx.fillRect(0, chao, W, H - chao);
+  cx.restore();
+}
+
+// ---------- fim ----------
+function fim(t) {
+  // EM BREVE + reticências âmbar uma a uma
+  const eb = suave(15.7, 16.0, t) * (1 - suave(17.15, 17.4, t));
+  if (eb > 0) {
+    cx.save(); cx.font = "700 78px Saira"; cx.textBaseline = "middle"; if ("letterSpacing" in cx) cx.letterSpacing = "5px";
+    const txt = "EM BREVE", w = cx.measureText(txt).width, x = W / 2 - (w + 60) / 2;
+    const v = Math.round(110 + 145 * eb); cx.fillStyle = `rgba(${v},${v},${v},${eb})`; cx.fillText(txt, x, H / 2);
+    for (let i = 0; i < 3; i++) { const p = suave(16.15 + i * 0.32, 16.25 + i * 0.32, t); if (p > 0) { cx.fillStyle = amb(p * eb); cx.fillRect(x + w + 4 + i * 22, H / 2 + 22, 11, 11); } }
+    cx.restore();
+  }
+  // ROCK MALL e 2027
+  const m = suave(17.55, 18.05, t) * (1 - suave(19.55, 19.95, t));
+  if (m > 0) {
+    cx.save(); cx.textAlign = "center"; cx.textBaseline = "middle";
+    cx.font = "700 118px Saira"; if ("letterSpacing" in cx) cx.letterSpacing = "14px";
+    cx.fillStyle = `rgba(245,247,248,${m})`; cx.fillText("ROCK MALL", W / 2 + 7, H / 2 - 30);
+    const a = suave(18.15, 18.5, t) * (1 - suave(19.55, 19.95, t));
+    cx.font = "600 40px Saira"; if ("letterSpacing" in cx) cx.letterSpacing = "22px";
+    cx.fillStyle = amb(a); cx.fillText("2027", W / 2 + 11, H / 2 + 70);
+    cx.restore();
+  }
+}
+
+const graos = [...Array(6)].map((_, k) => {
+  const c = document.createElement("canvas"); c.width = 480; c.height = 270;
+  const g = c.getContext("2d"), im = g.createImageData(480, 270), r = rnd(77 + k);
+  for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); return c;
+});
+
+function quadro(t) {
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+  cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+  planoA(t); planoB(t); planoC(t);
+  FRASES.forEach(([a, b, s]) => frase(t, a, b, s));
+  fim(t);
+  const v = cx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.85)"); cx.fillStyle = v; cx.fillRect(0, 0, W, H);
+  cx.save(); cx.globalAlpha = 0.06; cx.globalCompositeOperation = "overlay"; cx.drawImage(graos[Math.floor(t * 24) % 6], 0, 0, W, H); cx.restore();
+}
+
+// ---------- som ----------
+function trilha(ctx, t0 = ctx.currentTime + 0.08) {
+  const rs = rnd(4242), ruido = (seg) => { const b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seg), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rs() * 2 - 1; return b; };
+  const master = ctx.createGain(); master.gain.setValueAtTime(0.9, t0); master.gain.setValueAtTime(0.9, t0 + 18.4); master.gain.linearRampToValueAtTime(0.0001, t0 + 19.9);
+  const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+  const salaB = ctx.createBuffer(2, ctx.sampleRate * 3.5, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = salaB.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (rs() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
+  const sala = ctx.createConvolver(); sala.buffer = salaB; const sg = ctx.createGain(); sg.gain.value = 0.4; sala.connect(sg); sg.connect(master);
+  const nota = (f, ts, dur, vol, tipo = "sine", fc = 1200) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = tipo; o.frequency.value = f; lp.type = "lowpass"; lp.frequency.value = fc;
+    g.gain.setValueAtTime(0.0001, t0 + ts); g.gain.exponentialRampToValueAtTime(vol, t0 + ts + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + ts + dur);
+    o.connect(lp); lp.connect(g); g.connect(master); g.connect(sala); o.start(t0 + ts); o.stop(t0 + ts + dur + 0.05);
+  };
+  // pulso contínuo em colcheias (110 bpm), lá menor, abre o filtro aos poucos
+  const BPM = 110, col = 60 / BPM / 2, padrao = [55, 55, 82.4, 55, 65.4, 55, 98, 82.4];
+  for (let i = 0, ts = 0.15; ts < 19.6; i++, ts += col) {
+    const fc = 300 + 1600 * suave(0, 15, ts) - 900 * suave(15.3, 15.8, ts) + 700 * suave(17.4, 17.6, ts);
+    nota(padrao[i % 8] * 2, ts, col * 0.9, 0.11 * (ts > 15.35 && ts < 15.7 ? 0.2 : 1), "sawtooth", fc);
+  }
+  // tapete grave
+  const pad = ctx.createGain(); pad.gain.setValueAtTime(0.0001, t0); pad.gain.linearRampToValueAtTime(0.12, t0 + 3); pad.gain.setValueAtTime(0.12, t0 + 17.3); pad.gain.linearRampToValueAtTime(0.18, t0 + 17.6);
+  const plp = ctx.createBiquadFilter(); plp.type = "lowpass"; plp.frequency.value = 420; plp.connect(pad); pad.connect(master);
+  [[55, "sawtooth"], [55.3, "sawtooth"], [110, "triangle"], [130.8, "triangle"], [164.8, "triangle"]].forEach(([f, ty]) => { const o = ctx.createOscillator(); o.type = ty; o.frequency.value = f; o.connect(plp); o.start(t0); o.stop(t0 + 20); });
+  // relógio: tique nos planos de detalhe
+  for (let ts = 1.8; ts < 15.3; ts += 60 / BPM) {
+    if ((ts > 4.6 && ts < 6.3) || (ts > 9.6 && ts < 11)) continue;
+    const n = ctx.createBufferSource(); n.buffer = ruido(0.05); const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 9;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0 + ts); g.gain.exponentialRampToValueAtTime(0.35, t0 + ts + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t0 + ts + 0.04);
+    n.connect(bp); bp.connect(g); g.connect(master); g.connect(sala); n.start(t0 + ts);
+  }
+  // golpe grave em cada frase e no nome
+  const golpe = (ts, v) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(70, t0 + ts); o.frequency.exponentialRampToValueAtTime(30, t0 + ts + 1.2);
+    g.gain.setValueAtTime(0.0001, t0 + ts); g.gain.exponentialRampToValueAtTime(v, t0 + ts + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + ts + 1.8);
+    o.connect(g); g.connect(master); o.start(t0 + ts); o.stop(t0 + ts + 1.9);
+  };
+  [[0.15, 0.6], [4.7, 0.6], [9.7, 0.6], [12.6, 0.8], [15.7, 0.5], [17.55, 1]].forEach(([a, v]) => golpe(a, v));
+  // subida para a fachada
+  const sb = ctx.createBufferSource(); sb.buffer = ruido(2.2); const sf = ctx.createBiquadFilter(); sf.type = "bandpass"; sf.Q.value = 2;
+  sf.frequency.setValueAtTime(300, t0 + 10.4); sf.frequency.exponentialRampToValueAtTime(5000, t0 + 12.55);
+  const sgn = ctx.createGain(); sgn.gain.setValueAtTime(0.0001, t0 + 10.4); sgn.gain.exponentialRampToValueAtTime(0.18, t0 + 12.5); sgn.gain.exponentialRampToValueAtTime(0.0001, t0 + 12.6);
+  sb.connect(sf); sf.connect(sgn); sgn.connect(master); sb.start(t0 + 10.4);
+  // pontinhos de EM BREVE e o 2027
+  [16.15, 16.47, 16.79].forEach((ts) => nota(1760, ts, 0.25, 0.05));
+  nota(880, 18.15, 1.6, 0.06); nota(1318.5, 18.15, 1.6, 0.035);
+  return t0;
+}
+
+// render de áudio offline: devolve WAV em base64
+async function wav() {
+  const sr = 48000, ctx = new OfflineAudioContext(2, sr * DUR, sr); trilha(ctx, 0); const b = await ctx.startRendering();
+  const n = b.length, buf = new ArrayBuffer(44 + n * 4), v = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 4, true);
+  const L = b.getChannelData(0), R = b.getChannelData(1); for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, clamp(L[i], -1, 1) * 32767, true); v.setInt16(46 + i * 4, clamp(R[i], -1, 1) * 32767, true); }
+  let s = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s);
+}
+window.pronto = document.fonts.load("700 78px Saira").then(() => document.fonts.load("600 40px Saira")).then(() => (quadro(1.0), true));
+</script>

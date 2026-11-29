@@ -1,0 +1,81 @@
+{
+  "sobre": "Benchmarks: referências de mercado avaliadas numa rubrica fixa. nivel: forte, parcial, nao-tem, a-estudar. Notas marcadas como hipótese vêm de conhecimento prévio do Claude e só viram fato com evidência (repositório, caminho e commit, ou URL da documentação) num estudo.",
+  "temas": [
+    { "id": "canal", "nome": "Canal e catálogo por canal", "pergunta": "Como o mesmo catálogo aparece diferente em cada canal (publicação, preço, estoque)?" },
+    { "id": "multiseller", "nome": "Multi-seller e oferta", "pergunta": "Seller, oferta × produto, buy box, comissão e repasse." },
+    { "id": "curadoria", "nome": "Curadoria e habilitação", "pergunta": "Como habilitar e desabilitar seller, categoria, marca e produto por canal?" },
+    { "id": "escopo-config", "nome": "Escopo de configuração", "pergunta": "Configuração por global, grupo e canal, com herança e exceção." },
+    { "id": "massa", "nome": "Operação em massa", "pergunta": "Ações por filtro ou regra, com prévia, job e relatório." },
+    { "id": "vitrine", "nome": "Vitrine configurável", "pergunta": "Composição de página, temas e conteúdo sem deploy." },
+    { "id": "pedido", "nome": "Pedido por seller", "pergunta": "Grupo de pedido, pedido por seller, cancelamento e devolução parcial." },
+    { "id": "busca", "nome": "Busca", "pergunta": "Motor, facetas, filtros por canal, curadoria de resultados." },
+    { "id": "promocoes", "nome": "Promoções", "pergunta": "Motor de regras, cupons, quem paga, acúmulo." },
+    { "id": "admin-acesso", "nome": "Acesso ao admin", "pergunta": "Papéis e permissões por canal; usuário em vários canais." }
+  ],
+  "itens": [
+    { "id": "saleor", "nome": "Saleor", "tipo": "open source", "url": "https://github.com/saleor/saleor", "rodada": 1,
+      "resumo": "Headless em Python/GraphQL, multi-canal nativo.",
+      "notas": {
+        "canal": { "nivel": "forte", "texto": "Channel como entidade; ProductChannelListing por produto e canal (publicado, disponível para compra, visível em listagens) e preço por canal.", "hipotese": true },
+        "curadoria": { "nivel": "parcial", "texto": "Publicação por produto e canal; não há bloqueio por categoria ou marca por canal pronto.", "hipotese": true },
+        "multiseller": { "nivel": "nao-tem", "texto": "Não é marketplace multi-seller nativo.", "hipotese": true },
+        "admin-acesso": { "nivel": "parcial", "texto": "Grupos de permissão com restrição por canal.", "hipotese": true }
+      } },
+    { "id": "medusa", "nome": "Medusa v2", "tipo": "open source", "url": "https://github.com/medusajs/medusa", "rodada": 1,
+      "resumo": "Commerce modular em Node/TypeScript; base do Mercur.",
+      "notas": {
+        "canal": { "nivel": "forte", "texto": "Sales channels com publishable API keys; produto e estoque ligados a sales channels.", "hipotese": true },
+        "promocoes": { "nivel": "forte", "texto": "Módulo de promoções com regras e campanhas.", "hipotese": true },
+        "busca": { "nivel": "parcial", "texto": "Busca por integração (Meilisearch, Algolia).", "hipotese": true }
+      } },
+    { "id": "mercur", "nome": "Mercur", "tipo": "open source", "url": "https://github.com/mercurjs/mercur", "rodada": 1,
+      "resumo": "Marketplace multi-vendor sobre Medusa v2.",
+      "notas": {
+        "multiseller": { "nivel": "forte", "texto": "Seller como módulo, oferta por seller, comissão e payout.", "hipotese": true },
+        "pedido": { "nivel": "forte", "texto": "Order set: um checkout gera um pedido por seller.", "hipotese": true },
+        "curadoria": { "nivel": "parcial", "texto": "Aprovação de seller e de produto pelo operador.", "hipotese": true }
+      } },
+    { "id": "vendure", "nome": "Vendure", "tipo": "open source", "url": "https://github.com/vendure-ecommerce/vendure", "rodada": 1,
+      "resumo": "Headless em Node/TypeScript com Channels e exemplo multivendor.",
+      "notas": {
+        "canal": { "nivel": "forte", "texto": "Channels com produtos, variantes e preços atribuídos por canal.", "hipotese": true },
+        "multiseller": { "nivel": "parcial", "texto": "Plugin de exemplo multivendor: Seller + Channel por vendedor, pedido dividido.", "hipotese": true },
+        "admin-acesso": { "nivel": "forte", "texto": "Roles com permissões por canal.", "hipotese": true }
+      } },
+    { "id": "shopware", "nome": "Shopware 6", "tipo": "open source", "url": "https://github.com/shopware/shopware", "rodada": 1,
+      "resumo": "Plataforma PHP com Sales Channels, Rule Builder e Shopping Experiences.",
+      "notas": {
+        "canal": { "nivel": "forte", "texto": "Sales channels com visibilidade de produto por canal.", "hipotese": true },
+        "vitrine": { "nivel": "forte", "texto": "Shopping Experiences: páginas montadas por blocos no admin.", "hipotese": true },
+        "massa": { "nivel": "parcial", "texto": "Edição em massa e Rule Builder para condições.", "hipotese": true }
+      } },
+    { "id": "magento", "nome": "Magento / Adobe Commerce", "tipo": "open source", "url": "https://github.com/magento/magento2", "rodada": 2,
+      "resumo": "Referência em escopo de configuração.",
+      "notas": {
+        "escopo-config": { "nivel": "forte", "texto": "Escopos global, website, store e store view, com 'usar padrão' herdando do escopo acima.", "hipotese": true }
+      } },
+    { "id": "sylius", "nome": "Sylius", "tipo": "open source", "url": "https://github.com/Sylius/Sylius", "rodada": 2,
+      "resumo": "Symfony, canais e preço por canal.",
+      "notas": { "canal": { "nivel": "forte", "texto": "Produto habilitado por canal e channel pricing.", "hipotese": true } } },
+    { "id": "akeneo", "nome": "Akeneo PIM", "tipo": "open source", "url": "https://github.com/akeneo/pim-community-dev", "rodada": 2,
+      "resumo": "PIM: qualidade de catálogo e operação em massa.",
+      "notas": {
+        "massa": { "nivel": "forte", "texto": "Mass edit e rules engine assíncronos, com relatório de execução.", "hipotese": true },
+        "curadoria": { "nivel": "parcial", "texto": "Completude por canal (o que falta para publicar).", "hipotese": true }
+      } },
+    { "id": "mkplace", "nome": "MKPLACE (fornecedor atual)", "tipo": "fornecedor", "url": "", "rodada": 1,
+      "resumo": "Shop atual em 11 apps e no Encantech Shop. Base da paridade.",
+      "notas": {
+        "vitrine": { "nivel": "forte", "texto": "Feed com cinco tipos de card e preço na hora.", "hipotese": false },
+        "escopo-config": { "nivel": "parcial", "texto": "Admin bem avaliado, com 'propagar'.", "hipotese": false },
+        "busca": { "nivel": "forte", "texto": "Busca rápida em catálogo grande (314 mil itens na demo).", "hipotese": false }
+      } }
+  ],
+  "boasPraticas": [
+    { "id": "bp-produto-oferta-publicacao", "texto": "Separar produto (catálogo), oferta (seller, preço, estoque) e publicação por canal.", "refs": ["saleor", "mercur", "vendure"], "status": "hipotese", "aplica": "Já decidido no estudo (produto-e-oferta-separados)." },
+    { "id": "bp-escopo-heranca", "texto": "Configuração por escopo com herança explícita ('usar o padrão do grupo') em vez de cópia.", "refs": ["magento"], "status": "hipotese", "aplica": "Diverge do 'propagar' por cópia do estudo; ver capacidade grupos-de-canais." },
+    { "id": "bp-massa-assincrona", "texto": "Ação em massa roda como job assíncrono com prévia, relatório e desfazer.", "refs": ["akeneo"], "status": "hipotese", "aplica": "Capacidade acoes-em-massa." },
+    { "id": "bp-blocos-vitrine", "texto": "Vitrine montada por blocos configuráveis no admin, com catálogo fechado de componentes.", "refs": ["shopware"], "status": "hipotese", "aplica": "Alinhado com vitrine-unica-por-configuracao do estudo." },
+    { "id": "bp-pedido-por-seller", "texto": "Um checkout, vários pedidos (um por seller), com status e estorno por pedido de seller.", "refs": ["mercur"], "status": "hipotese", "aplica": "Já decidido no estudo." }
+  ]
+}

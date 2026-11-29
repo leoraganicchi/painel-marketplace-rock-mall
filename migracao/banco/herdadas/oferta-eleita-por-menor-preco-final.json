@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "A ordem fixa de sellers no desempate ainda não está definida.; 'Ordem fixa' não definida; Phase 6 diz que CEP fora da área tira a oferta, motor-de-frete mostra 'frete calculado no checkout'.",
+  "data": "",
+  "estudo": "E02",
+  "id": "oferta-eleita-por-menor-preco-final",
+  "onde": "produto/telas › Página de produto; tecnico/arquitetura › Produto, oferta e oferta eleita; tecnico/fluxos › F10",
+  "ordem": 18,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Preço final = preço com promoção + frete estimado pela tabela; sem CEP, menor preço com promoção. Desempate por menor prazo e depois seller por ordem fixa. Os outros vendedores ficam em \"outros vendedores\" e o motivo da escolha é registrado com a versão da regra.",
+  "titulo": "Aparece a oferta de menor preço final para o CEP"
+}

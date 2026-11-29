@@ -1,0 +1,33 @@
+{
+  "contexto": "Consolida as decisões sellers-por-canal-pela-rock e categorias-bloqueadas-por-canal e as capacidades novas de marca e produto.",
+  "depende": [
+    "canal-isolado",
+    "matching-ean"
+  ],
+  "descricao": "Uma regra só decide se um item aparece no canal: seller ativo → seller no canal → categoria → marca → produto → oferta com estoque e entrega no CEP. Aplicada igual em busca, feed, vitrine, página de produto e carrinho.",
+  "esforco": {
+    "max": 4,
+    "min": 2
+  },
+  "id": "elegibilidade",
+  "lado": "plataforma",
+  "mercado": "Saleor: ProductChannelListing (publicado, disponível para compra, visível na listagem). Medusa: produto ligado a sales channel. A confirmar no REA.",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 15,
+  "origem": "Nova · 28/11",
+  "problemas": [
+    "curadoria-sem-visibilidade",
+    "card-sem-preco",
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Sem uma regra única, cada tela decide diferente e volta o card sem preço; é o alicerce de todo liga/desliga."
+  },
+  "refs": [
+    "saleor",
+    "medusa"
+  ],
+  "titulo": "Motor único de elegibilidade por canal"
+}

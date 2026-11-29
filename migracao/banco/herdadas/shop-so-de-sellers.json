@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Corrige a ideação, que falava de preço e estoque por loja e de sortimento próprio.; Conflito com produto-e-oferta-separados e escopo-vitrine-e-catalogo, que falam em preço por loja, canal e região.",
+  "data": "2026-11-10",
+  "estudo": "E02",
+  "id": "shop-so-de-sellers",
+  "onde": "produto/visao › O que as decisões corrigiram na ideação; Glossário (Shop × Mercado); tecnico/pendencias › Conflitos entre decisões",
+  "ordem": 15,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O Shop de cada canal vende apenas produtos de sellers. Sortimento próprio do varejista e produto pesável ficam fora dos planos. O Mercado 1P (loja física, delivery, retirada) é outro produto, fora do escopo agora.",
+  "titulo": "O Shop vende só produtos de sellers (marketplace 3P)"
+}

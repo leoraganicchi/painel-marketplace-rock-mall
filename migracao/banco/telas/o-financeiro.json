@@ -1,0 +1,119 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F29"
+  ],
+  "id": "o-financeiro",
+  "notas": {
+    "Comportamento": [
+      "Exportação diária do livro e das divergências, além do CSV de cada tela.",
+      "Split e percentual do seller vêm do admin do LL e ficam congelados no pedido; estorno usa o congelado."
+    ],
+    "Regra de negócio": [
+      "Livro de valores por pedido de seller, só cresce, em centavos: valor cheio, descontos por quem paga, benefícios por programa, frete, comissão, split, taxa, estornos, chargeback, complemento devido (split-e-livro-do-pedido-de-seller).",
+      "Com parte paga em benefícios, o que o split não cobre vira complemento devido. No piloto o financeiro paga a partir deste relatório e marca o pagamento (complemento-de-beneficios-ao-seller).",
+      "A conciliação diária confere os recebíveis da Pagar.me com o livro; divergência vira item na fila e alerta ao financeiro. Nada é corrigido à mão sem registro (conciliacao-automatica-com-a-pagarme)."
+    ],
+    "Risco": [
+      "O alerta de divergência da conciliação não está na lista fechada de alertas (lacuna). O tratamento do chargeback (\"abre tratamento\") não está definido (lacuna).",
+      "A regra de arredondamento do split por seller dentro de cada meio e do complemento não está escrita (lacuna). Nota de serviço da comissão fica fora do Rock Mall (nota-de-servico-da-comissao)."
+    ]
+  },
+  "ordem": 107,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 9b · fluxo F29 · detalhe em Pedido e dinheiro.",
+  "telas": [
+    {
+      "barra": "Backoffice · Financeiro (plataforma)",
+      "elementos": [
+        {
+          "texto": "Livro · pedido de seller [id]",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Lançamento",
+            "Centavos"
+          ],
+          "linhas": [
+            [
+              "valor cheio",
+              "[n]"
+            ],
+            [
+              "desconto · pago por [quem]",
+              "[n]"
+            ],
+            [
+              "comissão",
+              "[n]"
+            ],
+            [
+              "split enviado",
+              "[n]"
+            ],
+            [
+              "complemento devido",
+              "[n]"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "texto": "Complemento a pagar",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Seller",
+            "Pedido",
+            "Devido",
+            ""
+          ],
+          "linhas": [
+            [
+              "Loja A",
+              "[id]",
+              "[n]",
+              "Marcar como pago"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": true,
+              "texto": "Exportar CSV"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "Ajuste é lançamento novo, com quem e por quê.",
+      "menu": [
+        {
+          "on": false,
+          "texto": "Livro por pedido"
+        },
+        {
+          "on": true,
+          "texto": "Complemento a pagar"
+        },
+        {
+          "on": false,
+          "texto": "Divergências"
+        },
+        {
+          "on": false,
+          "texto": "Exportação diária"
+        }
+      ],
+      "titulo": "O livro só cresce."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Financeiro"
+}

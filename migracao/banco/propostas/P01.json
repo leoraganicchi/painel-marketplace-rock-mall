@@ -1,0 +1,13 @@
+{
+  "id": "P01",
+  "motivo": "Depende do hub de carteiras do LL e de contrato não confirmado; somaria 5 a 7 semanas-dev ao MVP.",
+  "opcoes": [
+    "Sim, no MVP, mesmo atrasando o piloto",
+    "Não, Fase 2; o MVP prova a compra multi-seller",
+    "Só resgate de saldo no MVP, acúmulo na Fase 2"
+  ],
+  "ordem": 0,
+  "pergunta": "O MVP precisa provar pontos e cashback (o diferencial que 'só a Rock tem')?",
+  "recomendacao": 1,
+  "status": "aberta"
+}

@@ -1,0 +1,55 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F26"
+  ],
+  "id": "b-regua",
+  "notas": {
+    "Comportamento": [
+      "Todo valor vai escapado em HTML (o ll_emails troca por str_replace, sem escape; nome de produto vem do seller).",
+      "Nome de variável não pode ser prefixo de outro nem coincidir com valor de CSS do HTML (:center, :none, :collapse).",
+      "Sem o endpoint novo do Atlas, o push da régua fica desligado e o e-mail segue. Fora de produção nada é enviado de verdade."
+    ],
+    "Regra de negócio": [
+      "Oito fluxos fixos no piloto: pedido criado, aprovado, saiu para entrega, entregue, pontos recebidos, cancelado, estorno feito e carrinho abandonado (regua-transacional-envio-e-conteudo).",
+      "Fluxo ativo envia push e e-mail; inativo não envia nada. Um envio por fluxo, evento e cliente (regua-transacional-do-shop-no-backoffice).",
+      "Catálogo fixo de variáveis por fluxo: client_name, order_id, order_date, items (product_name, product_brand, product_count, product_total), delivery_value, delivery_days, total_with_shipping, payment_method, points_earned, sac_email (destinatario-e-variaveis-da-regua).",
+      "Push pelo Atlas com documentRef; e-mail pelo ll_emails com o endereço buscado no perfil do Atlas na hora, sem guardar."
+    ]
+  },
+  "ordem": 9,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Ainda sem layout Phase 10 · fluxo F26. Conteúdo e variáveis tirados dos exemplos em referencia/layouts/emails/. A operação da Rock cola um HTML por fluxo e por canal; o ll_emails preenche os marcadores :variavel. Em amarelo, cada variável.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "",
+      "elementos": [
+        {
+          "texto": ":product_name",
+          "tipo": "row"
+        }
+      ],
+      "legenda": "pedido_pendente. O mesmo corpo serve a vários fluxos de pedido, mudando o título e a frase de status."
+    },
+    {
+      "abas": [],
+      "barra": "",
+      "elementos": [
+        {
+          "texto": ":product_name",
+          "tipo": "row"
+        }
+      ],
+      "legenda": "pedido_pix. O exemplo não traz o código Pix nem a validade."
+    },
+    {
+      "abas": [],
+      "barra": "",
+      "elementos": [],
+      "legenda": "pontos_confirmados. Usa nomes fora do catálogo; a decisão manda ajustar ao colar."
+    }
+  ],
+  "titulo": "E-mails da régua transacional"
+}

@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [
+    "base-tecnica"
+  ],
+  "descricao": "Toda mudança de configuração e curadoria com quem, quando e o quê; CSV com os filtros da tela.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "trilha-auditoria",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Backoffice e acesso",
+  "ordem": 49,
+  "origem": "Estudo 24/11 · Phase 12",
+  "problemas": [
+    "jornada-sem-dono"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Operar 1 ou 100 shops sem saber quem mudou o quê é inviável."
+  },
+  "refs": [],
+  "titulo": "Trilha de auditoria e exportação em todas as telas"
+}

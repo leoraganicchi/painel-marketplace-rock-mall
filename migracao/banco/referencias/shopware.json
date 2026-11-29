@@ -1,0 +1,26 @@
+{
+  "id": "shopware",
+  "nome": "Shopware 6",
+  "notas": {
+    "canal": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Sales channels com visibilidade de produto por canal."
+    },
+    "massa": {
+      "hipotese": true,
+      "nivel": "parcial",
+      "texto": "Edição em massa e Rule Builder para condições."
+    },
+    "vitrine": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Shopping Experiences: páginas montadas por blocos no admin."
+    }
+  },
+  "ordem": 4,
+  "resumo": "Plataforma PHP com Sales Channels, Rule Builder e Shopping Experiences.",
+  "rodada": 1,
+  "tipo": "open source",
+  "url": "https://github.com/shopware/shopware"
+}

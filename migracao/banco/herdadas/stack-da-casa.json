@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "2026-11-06",
+  "estudo": "E02",
+  "id": "stack-da-casa",
+  "onde": "tecnico/estrutura › Stack",
+  "ordem": 85,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "pnpm e vitest, Azure DevOps. Perguntar antes de instalar dependência.",
+  "titulo": "Stack da casa: Node 22, TypeScript, Fastify, Postgres com pg-boss, React e Vite"
+}

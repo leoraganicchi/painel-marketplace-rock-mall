@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Schema do /vitrine/config e meta de primeira tela não definidos (lacuna).",
+  "data": "",
+  "estudo": "E02",
+  "id": "vitrine-unica-por-configuracao",
+  "onde": "produto/visao › O que muda por canal; tecnico/estrutura › Configuração por canal; tecnico/fluxos › F01; tecnico/api › Vitrine, carrinho e checkout",
+  "ordem": 71,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Tema em tokens, variantes de um catálogo fechado e composição da página vêm da configuração do canal, com vigência e sem deploy (GET /vitrine/config em cache no CDN). Tema padrão rock-encantech. A vitrine abre com ?origem=<idvarejista> e busca GET /vitrine/config (tema, variantes, módulos, provedor de login, versão), em cache no CDN. Canal desconhecido ou inativo responde 403. Falta só o primeiro catálogo de variantes (pendência).",
+  "titulo": "Um só código e build para todos os canais; muda por configuração"
+}

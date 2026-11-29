@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "taxonomia-propria-do-rock-mall",
+  "onde": "produto/backoffice › Catálogo; tecnico/estrutura › Catálogo e taxonomia; tecnico/fluxos › F06",
+  "ordem": 20,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Categoria em árvore sem número fixo de níveis, com id e slug estáveis; cada uma define eixos, facetas e campos obrigatórios. Produto sem classificação vai para a fila \"a classificar\" e fica fora da vitrine. Classifica por de-para da categoria de origem, herança pelo EAN e fila 'a classificar'; marca nova vai para fila de marcas. Produto sem classificação não aparece na vitrine. Dimensões são normalizadas na ingestão.",
+  "titulo": "Taxonomia própria, independente da árvore do LL"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "Arredondamento do complemento não definido.",
+  "data": "",
+  "estudo": "E02",
+  "id": "complemento-de-beneficios-ao-seller",
+  "onde": "tecnico/fluxos › F29; tecnico/pedido-e-dinheiro › Complemento",
+  "ordem": 13,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Em pedido misto o split vai até o cobrado; complemento = valor cheio − comissão − recebido no split. Transferência automática só depois do piloto. Seller fatura pelo preço cheio.",
+  "titulo": "Complemento ao seller por relatório, pago pelo financeiro no piloto"
+}

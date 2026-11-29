@@ -1,0 +1,28 @@
+{
+  "contexto": "Stack da casa (Node 22, Fastify, Postgres, pg-boss, React/Vite), padrão Atlas e Indica Rock.",
+  "depende": [],
+  "descricao": "Repositórios, API e worker, Postgres com migrations imutáveis, audit_log, /health, pipeline de qualidade e OpenTelemetry.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 5,
+    "min": 3
+  },
+  "habilitador": true,
+  "id": "base-tecnica",
+  "lado": "plataforma",
+  "mercado": "Todas as referências entregam isso pronto; no esqueleto próprio é custo inicial inevitável.",
+  "modulo": "Plataforma",
+  "ordem": 0,
+  "origem": "Estudo 24/11 · Phase 2",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "dependencia-mkplace"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Tudo depende dela."
+  },
+  "refs": [],
+  "titulo": "Base técnica"
+}

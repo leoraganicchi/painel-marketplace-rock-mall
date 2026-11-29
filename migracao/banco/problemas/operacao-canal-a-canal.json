@@ -1,0 +1,12 @@
+{
+  "descricao": "A Rock opera todos os shops. Habilitar seller, categoria, marca ou produto e configurar cada shop um a um multiplica o trabalho por 100 e gera divergência.",
+  "evidencia": "Relato do Leonardo em 28/11/2026. Falta medir quanto tempo a operação gasta hoje por shop na MKPLACE.",
+  "id": "operacao-canal-a-canal",
+  "impacto": 5,
+  "lado": "admin",
+  "ordem": 4,
+  "origem": "Nova · 28/11",
+  "status": "hipotese",
+  "titulo": "Operar 100 shops canal a canal não escala",
+  "urgencia": 3
+}

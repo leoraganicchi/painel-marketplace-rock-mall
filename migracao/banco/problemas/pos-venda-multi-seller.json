@@ -1,0 +1,12 @@
+{
+  "descricao": "Cancelar e devolver parte do pedido, com estorno correto por componente e seller, sem virar chamado.",
+  "evidencia": "Desenho do estudo; falta volume real de cancelamento no Shop atual.",
+  "id": "pos-venda-multi-seller",
+  "impacto": 4,
+  "lado": "ambos",
+  "ordem": 15,
+  "origem": "Estudo 24/11 · Telas",
+  "status": "hipotese",
+  "titulo": "Pós-venda com vários sellers no mesmo pedido",
+  "urgencia": 4
+}

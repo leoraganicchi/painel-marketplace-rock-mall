@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "produto-e-oferta-separados e escopo-vitrine-e-catalogo ainda falam em preço por loja, canal, região e grupo (pendencias › Conflitos).",
+  "data": "",
+  "estudo": "E02",
+  "id": "preco-por-canal-so-por-promocao",
+  "onde": "produto/visao › O que muda por canal; tecnico/arquitetura › Produto, oferta e oferta eleita; tecnico/fluxos › F07, F10",
+  "ordem": 3,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O preço da oferta é o que o seller manda pelo hub. Mudança por canal só por promoção.",
+  "titulo": "Preço é o do seller; só promoção muda preço por canal"
+}

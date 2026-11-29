@@ -1,0 +1,30 @@
+{
+  "contexto": "Pedido do Leonardo em 28/11: operar 100 shops canal a canal não escala.",
+  "depende": [
+    "config-vigencia"
+  ],
+  "descricao": "Configurar e curar por grupo (ex.: 'bancos: sem bebida alcoólica', 'supermercados padrão'), com o canal herdando e podendo ter exceção. Substitui o 'propagar' por cópia.",
+  "esforco": {
+    "max": 5,
+    "min": 3
+  },
+  "id": "grupos-de-canais",
+  "lado": "admin",
+  "mercado": "Magento: herança 'usar padrão' entre escopos. Akeneo: regras aplicadas por canal. A confirmar no REA rodada 2.",
+  "modulo": "Canal e configuração",
+  "ordem": 3,
+  "origem": "Nova · 28/11",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "No piloto há um canal só. Vira essencial antes do 2º ao 11º canal; o escopo já nasce modelado no MVP."
+  },
+  "refs": [
+    "magento",
+    "akeneo"
+  ],
+  "titulo": "Grupos de canais com herança e exceção"
+}

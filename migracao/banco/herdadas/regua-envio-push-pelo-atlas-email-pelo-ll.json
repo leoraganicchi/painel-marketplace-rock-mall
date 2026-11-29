@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Endpoint do Atlas e ll_emails sem contrato; deeplink depende de rotas-do-push-sem-navigate.",
+  "data": "2026-11-24",
+  "estudo": "E02",
+  "id": "regua-envio-push-pelo-atlas-email-pelo-ll",
+  "onde": "tecnico/fluxos › F26; tecnico/api › E-mail da régua",
+  "ordem": 101,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Push: Atlas acha o CPF e chama o CRM; o Rock Mall nunca vê CPF nem token. Sem o endpoint, o push fica desligado e o e-mail segue. E-mail: template guardado no ll_emails, endereço vindo do Atlas na hora e não guardado, valores escapados em HTML. Um envio por (fluxo, evento, cliente).",
+  "titulo": "Push via endpoint novo do Atlas e e-mail via ll_emails, com dedup do Rock Mall"
+}

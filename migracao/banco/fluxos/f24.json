@@ -1,0 +1,19 @@
+{
+  "codigo": "F24",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna rota exata do POST e nome da fila SQS.",
+  "eventos": "indicacao.vinculada. O indicador ganha pela mensagem de acúmulo do hub (F21).",
+  "gatilho": "Link de convite (o Indica Rock vincula) ou código digitado no carrinho.",
+  "id": "f24",
+  "ordem": 24,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Link: o Indica Rock publica indicacao.vinculada (SQS) com varejistaId, indicacaoId, documentRef e quando. O motor cria o cupom do indicado no Meus Cupons, idempotente por indicacaoId, e manda push.",
+    "Digitado: o código não é cupom do motor → POST servidor a servidor no Indica Rock com canal, código e pessoa (idempotente por canal + pessoa + código). vinculado aplica o desconto; proprio_codigo, ja_indicado, rocker_na_lista, codigo_invalido e programa_desligado recusam com mensagem. Indica Rock fora do ar: o código não é aceito naquele momento e o resto do carrinho segue."
+  ],
+  "phase": "11c, com simulador local do Indica Rock.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Desconto só na primeira compra no canal. Cliente novo da indicação é o do superapp, não o do Shop.",
+  "status": "a confirmar",
+  "titulo": "Cupom de indicação"
+}

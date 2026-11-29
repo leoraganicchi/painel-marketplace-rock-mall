@@ -1,0 +1,123 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [],
+  "id": "o-alcance",
+  "notas": {
+    "Comportamento": [
+      "Vínculo de canal vive isolado por canal; vínculo de plataforma só é criado e visto no alcance plataforma.",
+      "A plataforma cadastra qualquer vínculo. O canal cadastra os seus só se o papel permitir (lacuna).",
+      "Toda criação, mudança e remoção de vínculo vai para a trilha. Nenhuma rota de admin existe na API pública."
+    ],
+    "Regra de negócio": [
+      "Dois alcances: plataforma (a Rock, todos os canais) e varejista (um ou mais canais). Não existe alcance por loja (acesso-ao-backoffice-por-alcance-e-papel).",
+      "Só a plataforma cadastra canal, cuida dos sellers, cadastra seller, propaga configuração e edita a régua.",
+      "Quem acessa é cadastrado no próprio backoffice, não vem dos grupos do Custom. O login só diz quem é a pessoa (vinculo-de-usuario-por-varejista).",
+      "O papel é por vínculo: com papéis diferentes em A e B, a pessoa só faz em cada canal o que o papel dele permite.",
+      "O seller fica fora do backoffice no piloto."
+    ],
+    "Risco": [
+      "A casa do backoffice está em aberto: Custom do Atlas, backoffice novo da Rock ou o do Rock Mall absorvendo os outros (backoffice-unificado, bloqueia a Phase 12). backoffice-pelo-custom está em revisão, e a fronteira com o Custom (tema, textos, liga/desliga, propagar) é admin-do-shop-no-custom. Os repositórios do backoffice não estão confirmados.",
+      "Os papéis não foram decididos (papeis-do-backoffice, bloqueia a Phase 12). Proposta não aprovada: administrador, conteudo, comercial, atendimento, leitura; em estudo, ações que o canal nunca faz nem como administrador."
+    ]
+  },
+  "ordem": 100,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 12. Quem entra no backoffice, em quais canais e com que papel.",
+  "telas": [
+    {
+      "barra": "Backoffice · Usuários",
+      "elementos": [
+        {
+          "texto": "Usuário: [nome]",
+          "tipo": "h4"
+        },
+        {
+          "itens": [
+            "Vínculos",
+            "Trilha"
+          ],
+          "on": 0,
+          "tipo": "abas"
+        },
+        {
+          "cab": [
+            "Alcance",
+            "Canal",
+            "Papel",
+            ""
+          ],
+          "linhas": [
+            [
+              "varejista",
+              "[Canal A]",
+              "[papel]",
+              "remover"
+            ],
+            [
+              "varejista",
+              "[Canal B]",
+              "[papel]",
+              "remover"
+            ],
+            [
+              "plataforma",
+              "todos",
+              "[papel]",
+              "só visto em plataforma"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Adicionar vínculo"
+            },
+            {
+              "linha": true,
+              "texto": "Exportar CSV"
+            }
+          ],
+          "tipo": "acoes"
+        },
+        {
+          "texto": "Papéis ainda não definidos: a lista proposta não foi aprovada.",
+          "tipo": "aviso"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "Cada vínculo é um alcance com um papel. Quem trabalha em mais de um canal escolhe em qual está.",
+      "menu": [
+        {
+          "on": false,
+          "texto": "Canal: [Canal A] ▾"
+        },
+        {
+          "on": false,
+          "texto": "Resumo do Shop"
+        },
+        {
+          "on": false,
+          "texto": "Pedidos"
+        },
+        {
+          "on": false,
+          "texto": "Promoções"
+        },
+        {
+          "on": false,
+          "texto": "Configuração"
+        },
+        {
+          "on": true,
+          "texto": "Usuários"
+        }
+      ],
+      "titulo": "Um usuário, vários vínculos."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Alcance, papéis e vínculos"
+}

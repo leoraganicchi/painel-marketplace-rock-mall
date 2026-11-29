@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "Corrige a ideação, que previa piloto num varejista que já usa o Shop (Rede Sol ou Clube Reilar).; Proposta ao comitê fala em piloto 'ao lado da MKPLACE'; troca-por-app-com-volta troca a aba (F33).",
+  "data": "2026-11-11",
+  "estudo": "E02",
+  "id": "piloto-encantech-shop-no-atlas",
+  "onde": "produto/visao › A jornada do piloto; tecnico/fluxos › F01, F33",
+  "ordem": 2,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O primeiro canal e piloto é o Encantech Shop no superapp Atlas. O primeiro host é a ponte v1 do Atlas e o primeiro login é o partner handoff com alvo shop.",
+  "titulo": "Piloto é o Encantech Shop dentro do Atlas"
+}

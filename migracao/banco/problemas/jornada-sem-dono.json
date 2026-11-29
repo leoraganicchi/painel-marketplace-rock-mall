@@ -1,0 +1,12 @@
+{
+  "descricao": "A compra tem três donos (LL, login da Rock, MKPLACE) e zero alertas quando o Shop quebra; o erro chega ao app e é descartado.",
+  "evidencia": "Caso do Encantech Shop em 21/10/2026 (Galaxy A57: card sem preço, 404, sessão expirada) e '0 alertas' da ideação.",
+  "id": "jornada-sem-dono",
+  "impacto": 5,
+  "lado": "ambos",
+  "ordem": 0,
+  "origem": "Estudo 24/11 · Visão",
+  "status": "validado",
+  "titulo": "Quando a jornada quebra, ninguém enxerga ela inteira",
+  "urgencia": 5
+}

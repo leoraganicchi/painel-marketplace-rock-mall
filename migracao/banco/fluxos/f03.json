@@ -1,0 +1,22 @@
+{
+  "codigo": "F03",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Texto dos termos, com o jurídico da Rock. Se o Atlas exige consentimento próprio para entregar o perfil (pergunta 1 do contrato). lacuna formato de cadastro_pendente e de \"mudou\"; payload de cliente.cadastrado; prazo legal de retenção depois de \"Sair do Shop\"; quais campos do perfil o Rock Mall guarda (o contrato diz que grava no cadastro; destinatario-e-variaveis-da-regua diz que o e-mail não é guardado).",
+  "eventos": "cliente.cadastrado, que dispara o cupom de boas-vindas (F23).",
+  "gatilho": "Sessão identificada de quem ainda não é cliente do Shop naquele canal, ou documento com versão nova marcada \"exige aceite\".",
+  "id": "f03",
+  "ordem": 3,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Toda rota identificada fora do onboarding responde cadastro_pendente, com o que mostrar.",
+    "A vitrine mostra a parte obrigatória (apresentação, regras, termos de uso, política de privacidade, autorização de uso dos dados do superapp) e o opt-in de comunicações, separado e opcional.",
+    "O app envia o aceite com a versão que mostrou. Versão diferente da vigente responde \"mudou\" e reabre a tela.",
+    "A API grava o histórico, cria o cliente do Shop e grava cliente.cadastrado na outbox, na mesma operação. Aceitar duas vezes não cria dois clientes nem dois eventos.",
+    "Depois do aceite, POST /partner-profiles/resolve (nome a combinar) no Core do Atlas preenche o livro de endereços e o contato. Sem esse contrato, a pessoa digita."
+  ],
+  "phase": "4c. Os documentos são cadastrados no backoffice na Phase 12.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Cliente do Shop no canal. Histórico de aceite que só cresce (documentRef, canal, documento, versão, hash, quando, versão do app), sem CPF. Opt-in alterável no perfil; \"Sair do Shop\" revoga o aceite e os pedidos em andamento seguem.",
+  "status": "decidido",
+  "titulo": "Onboarding e aceite"
+}

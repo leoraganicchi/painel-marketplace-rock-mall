@@ -1,0 +1,29 @@
+{
+  "contexto": "No estudo é só cópia por CLI (Phase 3) e tela na Phase 12.",
+  "depende": [
+    "config-vigencia"
+  ],
+  "descricao": "Copiar configuração de um canal para outros, mostrando a diferença antes e registrando quem, quando e o quê.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "propagar",
+  "lado": "admin",
+  "mercado": "O admin da MKPLACE é elogiado pelo 'propagar' (ideação).",
+  "modulo": "Canal e configuração",
+  "ordem": 4,
+  "origem": "Estudo 24/11 · Phases 3 e 12",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Útil quando houver mais de um canal; com grupos de canais, vira o caso simples de aplicar a um grupo."
+  },
+  "refs": [
+    "mkplace"
+  ],
+  "titulo": "Propagar configuração com prévia da diferença"
+}

@@ -1,0 +1,20 @@
+{
+  "codigo": "F05",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "A tela depende da Phase 12, bloqueada por backoffice-unificado e papeis-do-backoffice; admin-do-shop-no-custom discute onde ficam tema e textos. lacuna cadastro-do-varejista ainda diz que app, web e feed são dado de configuração; canal-e-o-dono-do-shop, do mesmo dia, tira os três do modelo.",
+  "eventos": "Nenhum definido. A mudança fica no audit_log.",
+  "gatilho": "A operação da Rock, com alcance plataforma, abre um Shop para um canal.",
+  "id": "f05",
+  "ordem": 5,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Uma CLI cria o canal com slug, nome e id_atlas. Depois, pelo backoffice (Phase 12).",
+    "O canal do LL é achado pelo mesmo valor: GET /v1/channels/idVarejista/{id}, sem de-para.",
+    "A configuração por canal tem vigência. copiar --de --para copia configuração sem levar dado de um canal para outro."
+  ],
+  "phase": "3 (CLI), 12 (tela).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Um canal é um Shop, sem tabela de lojas. Trocar o id_atlas de um canal já vinculado é recusado. A lista de sellers do canal começa vazia (F08).",
+  "status": "decidido",
+  "titulo": "Cadastro do canal"
+}

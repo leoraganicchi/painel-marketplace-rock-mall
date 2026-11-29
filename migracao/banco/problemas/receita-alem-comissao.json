@@ -1,0 +1,14 @@
+{
+  "descricao": "O Rock Mall só ganha na comissão do seller; mídia, ofertas patrocinadas, marca própria e 1P ficam de fora.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "evidencia": "Criado para dar problema às soluções sem ligação; decisão D09.",
+  "id": "receita-alem-comissao",
+  "impacto": 4,
+  "lado": "ambos",
+  "ordem": 101,
+  "origem": "Agente · refino do painel (D09)",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "status": "hipotese",
+  "titulo": "Não temos receita além da comissão",
+  "urgencia": 2
+}

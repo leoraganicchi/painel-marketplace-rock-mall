@@ -1,0 +1,85 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F10"
+  ],
+  "id": "b-pdp",
+  "notas": {
+    "Comportamento": [
+      "CEP vem do endereço principal, ou do CEP digitado; sem nenhum, a página pede o CEP. Nunca usa CEP padrão (cep-pelo-endereco-do-cliente).",
+      "CEP sem cobertura na tabela, seller instável ou SKU sem dimensão real: \"frete calculado no checkout\", sem tirar o item.",
+      "Descrição em HTML sanitizado. Sem avaliações de produto no piloto (favoritos-avise-me-e-vistos-no-piloto)."
+    ],
+    "Regra de negócio": [
+      "Produto sem oferta disponível, ou que sumiu do LL, vira \"indisponível\" com alternativas e avise-me (nada-de-404-seco, catalogo-lido-do-banco-do-ll).",
+      "\"Vendido e entregue por\" mostra o nome da loja (brand.label), não o da empresa (seller-cadastrado-no-ll).",
+      "Desconto do seller só pelo de/por que ele manda; promoção do canal ou da Rock aparece por cima (desconto-do-seller-so-pelo-de-por, preco-por-canal-so-por-promocao).",
+      "Frete e prazo na PDP são estimativa da tabela aprendida, sem chamar o integrador (motor-de-frete-no-rock-mall, tabela-de-frete-aprendida)."
+    ]
+  },
+  "ordem": 2,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 6, 6b e 8 · fluxo F10. Slug estável do produto, variação como parâmetro. Um produto, várias ofertas: aparece a eleita e as outras ficam em \"outros vendedores\".",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "",
+      "elementos": [
+        {
+          "texto": "galeria",
+          "tipo": "img"
+        },
+        {
+          "texto": "Fone X sem fio",
+          "tipo": "h2"
+        },
+        {
+          "texto": "Preto",
+          "tipo": "chips"
+        },
+        {
+          "texto": "CEP 30130-000",
+          "tipo": "card"
+        },
+        {
+          "texto": "Outros vendedores (2)",
+          "tipo": "row"
+        },
+        {
+          "texto": "Adicionar ao carrinho",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Oferta eleita. Menor preço final para o CEP; desempate por prazo e depois por seller."
+    },
+    {
+      "abas": [],
+      "barra": "",
+      "elementos": [
+        {
+          "texto": "galeria",
+          "tipo": "img"
+        },
+        {
+          "texto": "Fone X sem fio",
+          "tipo": "h2"
+        },
+        {
+          "texto": "Indisponível no momento. Nenhum vendedor tem este produto agora.",
+          "tipo": "warn"
+        },
+        {
+          "texto": "Avise-me quando chegar",
+          "tipo": "btn"
+        },
+        {
+          "texto": "Parecidos que você pode comprar",
+          "tipo": "h2"
+        }
+      ],
+      "legenda": "Indisponível, nunca 404. Produto que existiu continua com página, sem preço clicável."
+    }
+  ],
+  "titulo": "Página de produto"
+}

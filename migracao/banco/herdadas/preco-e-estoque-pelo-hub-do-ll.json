@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Contrato ll-hub-rock-mall.md só proposta; revalidação no carrinho segue aberta.",
+  "data": "2026-11-11",
+  "estudo": "E02",
+  "id": "preco-e-estoque-pelo-hub-do-ll",
+  "onde": "produto/visao › O que as decisões corrigiram; tecnico/arquitetura › SQS ou HTTP, Quando algo falha; tecnico/fluxos › F07; tecnico/api › Entradas do LL; tecnico/pendencias › Frescor",
+  "ordem": 66,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O LL manda lotes assinados (HMAC) por HTTP ao hub rock-mall; entram no índice só os itens que mudaram. Lote recusado é marcado ERROR e a busca diária corrige. O LL empurra lotes ao Rock Mall (POST assinado com HMAC, idempotente por syncId, ignora mais antigos e sellers fora da curadoria); a busca diária corrige falhas. Mudança no LL exige aprovação.",
+  "titulo": "Preço e estoque chegam pelo hub rock-mall do LL a cada ~3 min"
+}

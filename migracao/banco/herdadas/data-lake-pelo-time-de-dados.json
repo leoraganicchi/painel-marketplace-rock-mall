@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "5 perguntas ao time de dados em aberto; contrato a confirmar.",
+  "data": "",
+  "estudo": "E02",
+  "id": "data-lake-pelo-time-de-dados",
+  "onde": "tecnico/fluxos › F32; tecnico/api › Data lake",
+  "ordem": 103,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Particionada por dt e canal_id, uma pasta por entidade, com manifesto; reexportar o dia substitui a partição. Só documentRef e CEP truncado em 5 dígitos. Schema versionado, com versões em paralelo.",
+  "titulo": "Exportação diária em Parquet ao data lake, sem dado pessoal; time de dados não lê o banco"
+}

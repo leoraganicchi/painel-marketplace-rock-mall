@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [],
+  "descricao": "Sortimento próprio da loja, preço e estoque por loja, pesável, entrega por janela.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 30,
+    "min": 20
+  },
+  "id": "mercado-1p",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Produto e oferta",
+  "ordem": 59,
+  "origem": "Estudo 24/11 · decisão de 19/11",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "receita-alem-comissao"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "fora",
+    "motivo": "Decidido fora do escopo (shop-so-de-sellers, mercado-1p-fora-do-escopo)."
+  },
+  "refs": [],
+  "titulo": "Mercado 1P do varejista (loja física, pesável, retirada)"
+}

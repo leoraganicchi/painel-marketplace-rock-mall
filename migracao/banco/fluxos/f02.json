@@ -1,0 +1,18 @@
+{
+  "codigo": "F02",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Quem renderiza o feed no piloto: feed-pelo-rock-infinite-feed parte do rock-infinite-feed, cujo código não foi encontrado, e a Phase 8 diz que o feed segue com a MKPLACE. Hoje o rock-infinite-feed guarda preço fixo no post (ProductInfo.price).",
+  "eventos": "Nenhum definido. Clique e conversão com origem e UTM vão pelo coletor do Atlas.",
+  "gatilho": "O serviço do feed (hoje a MKPLACE, depois o rock-infinite-feed) ou a Home do Atlas pede ofertas; a vitrine mostra um card de oferta.",
+  "id": "f02",
+  "ordem": 2,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "API de ofertas, servidor a servidor, por canal, sem dado pessoal, com cache curto: ofertas por id em lote (preço, de/por, disponibilidade, imagem, link da PDP, deeplink de compra) e itens de coleção (oferta relâmpago, vitrines). Rota e formato não definidos."
+  ],
+  "phase": "8. O feed infinito em si segue com a MKPLACE.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "O card mostra o preço consultado na hora. Card sem oferta some ou avisa antes do clique; nunca leva a 404.",
+  "status": "a confirmar",
+  "titulo": "Feed e API de ofertas"
+}

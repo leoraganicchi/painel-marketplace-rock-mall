@@ -1,0 +1,12 @@
+{
+  "descricao": "Vitrine estática converte menos; a operação precisa mexer em vitrines, coleções e destaques sem depender de release.",
+  "evidencia": "Pedido do Leonardo em 28/11/2026. Falta linha de base de conversão da MKPLACE (report_backend_ll).",
+  "id": "front-pouco-atrativo",
+  "impacto": 4,
+  "lado": "cliente",
+  "ordem": 9,
+  "origem": "Nova · 28/11",
+  "status": "hipotese",
+  "titulo": "Experiência do front pouco dinâmica e atrativa",
+  "urgencia": 3
+}

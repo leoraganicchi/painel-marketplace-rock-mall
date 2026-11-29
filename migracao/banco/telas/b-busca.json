@@ -1,0 +1,81 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F09"
+  ],
+  "id": "b-busca",
+  "notas": {
+    "Comportamento": [
+      "Tolera erro de digitação; sinônimos e curadoria (fixar e esconder) são editados no backoffice.",
+      "Preço e estoque chegam pelo hub a cada ~3 min e entram no índice só no que mudou (action=update).",
+      "Busca sem resultado é medida."
+    ],
+    "Regra de negócio": [
+      "Nunca aparece: seller fora da lista do canal, seller novo ou pausado, seller manual, categoria bloqueada no canal, produto sem classificação, oferta não publicada (sellers-por-canal-pela-rock, categorias-bloqueadas-por-canal, categorias-marcas-e-sellers-no-rock-mall).",
+      "Facetas: categoria, marca, preço, seller, frete grátis, promoção e atributos da categoria. Ordenação: relevância, preço, desconto, mais vendidos, novidades.",
+      "Preço no card: sem CEP, o menor preço com promoção; com CEP, o menor preço final com frete estimado (oferta-eleita-por-menor-preco-final).",
+      "Busca e feed nunca autorizam preço nem estoque: o carrinho revalida na origem (produto-e-oferta-separados)."
+    ]
+  },
+  "ordem": 1,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 7 · fluxo F09. Typesense atrás da porta MotorDeBusca; o filtro do canal é aplicado no adaptador, antes do ranking.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "\"fone bluetooth\"",
+      "elementos": [
+        {
+          "texto": "248 resultados",
+          "tipo": "row"
+        },
+        {
+          "texto": "Filtrar",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Frete grátis",
+          "tipo": "chips"
+        }
+      ],
+      "legenda": "Resultado. Um card por produto agrupado por EAN, com o preço da oferta eleita."
+    },
+    {
+      "abas": [],
+      "barra": "Filtrar",
+      "elementos": [
+        {
+          "texto": "Áudio",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Marca A (40)",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Até R$ 100",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Loja 1",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Frete grátis",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Sem fio",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Ver 248 resultados",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Facetas. As contagens contam só o que o canal pode ver."
+    }
+  ],
+  "titulo": "Busca e filtros"
+}

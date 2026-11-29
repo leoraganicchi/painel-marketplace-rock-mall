@@ -1,0 +1,22 @@
+{
+  "agente": {
+    "estudo": "E04 · REA · Medusa v2",
+    "modelo": "sonnet"
+  },
+  "alvo": {
+    "colecao": "referencias",
+    "id": "medusa",
+    "titulo": "Medusa v2 · Canal e catálogo por canal"
+  },
+  "area": [
+    "benchmark"
+  ],
+  "campo": "nota",
+  "de": "forte (hipótese)",
+  "em": "2026-11-28T21:48:00Z",
+  "evidencia": "https://docs.medusajs.com/resources/commerce-modules/sales-channel",
+  "executor": "agente",
+  "id": "e04-medusa-canal",
+  "para": "parcial",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

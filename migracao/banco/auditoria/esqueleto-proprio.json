@@ -1,0 +1,13 @@
+{
+  "data": "2026-11-11",
+  "id": "esqueleto-proprio",
+  "ordem": 0,
+  "pergunta": "O custo de reconstruir catálogo, promoções, pedido e admin compensa contra adotar Medusa v2 + Mercur? Quanto do MVP já viria pronto?",
+  "refs": [
+    "medusa",
+    "mercur"
+  ],
+  "tema": "esqueleto-proprio",
+  "texto": "Esqueleto próprio no padrão do Indica Rock, sem Mercur nem Medusa; só copiar ideias de modelo.",
+  "veredito": "a-auditar"
+}

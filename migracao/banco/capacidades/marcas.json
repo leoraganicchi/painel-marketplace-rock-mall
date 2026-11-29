@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [
+    "ingestao-catalogo"
+  ],
+  "descricao": "Marca (fabricante) como entidade, com nome canônico, apelidos e fila de juntar ou criar.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "marcas",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 13,
+  "origem": "Estudo 24/11 · Phase 5",
+  "problemas": [
+    "catalogo-qualidade"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Pré-requisito para habilitar e desabilitar marca por canal e para facetas."
+  },
+  "refs": [],
+  "titulo": "Marcas canônicas com apelidos"
+}

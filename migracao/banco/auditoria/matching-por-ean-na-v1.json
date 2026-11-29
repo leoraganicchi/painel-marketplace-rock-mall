@@ -1,0 +1,12 @@
+{
+  "data": "2026-11-11",
+  "id": "matching-por-ean-na-v1",
+  "ordem": 7,
+  "pergunta": "",
+  "refs": [
+    "mercur"
+  ],
+  "tema": "matching-por-ean-na-v1",
+  "texto": "SKUs de sellers diferentes se agrupam pelo EAN.",
+  "veredito": "a-auditar"
+}

@@ -1,0 +1,22 @@
+{
+  "agente": {
+    "estudo": "Telas do backoffice",
+    "modelo": "opus"
+  },
+  "alvo": {
+    "colecao": "telas",
+    "id": "o-sellers",
+    "titulo": "Sellers, sellers por canal e categorias bloqueadas"
+  },
+  "area": [
+    "produto"
+  ],
+  "campo": "tela criada",
+  "de": "—",
+  "em": "2026-11-29T16:17:56.000Z",
+  "evidencia": "Estudo 24/11 · produto/backoffice.html",
+  "executor": "agente",
+  "lote": "bo-telas-2026-11-29",
+  "para": "backoffice (wireframe do estudo)",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

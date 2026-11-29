@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Tarefa manual com prazo não está na lista fechada de alertas.",
+  "data": "",
+  "estudo": "E02",
+  "id": "cancelamento-manual-pelo-atendimento",
+  "onde": "tecnico/fluxos › F18",
+  "ordem": 60,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O LL responde cancelamento_manual_necessario e o atendimento cancela no seller e confirma no backoffice. Hoje cancelam sozinhos VTEX e AnyMarket; PluggTo e Manual respondem 'manual', nunca sucesso.",
+  "titulo": "Conector sem cancelamento vira tarefa manual do atendimento, prazo de 2 dias úteis"
+}

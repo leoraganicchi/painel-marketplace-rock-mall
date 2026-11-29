@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "monitor-sintetico-sem-compra",
+  "onde": "tecnico/estrutura › Observabilidade e alertas",
+  "ordem": 50,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Roda por canal a cada poucos minutos; falha por 2 ciclos vira alerta. O checkout é provado no ensaio da Phase 14.",
+  "titulo": "Monitor sintético anônimo percorre feed, produto e carrinho em produção, sem comprar"
+}

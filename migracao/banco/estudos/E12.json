@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/referencias.json → boasPraticas; estudos/E12-front.md",
+  "id": "E12",
+  "modelo": "sonnet",
+  "objetivo": "Boas práticas de vitrine dinâmica e conversão em marketplaces dentro de app (Mercado Livre, Magalu, iFood Shop, Rappi, superapps de banco).",
+  "ordem": 11,
+  "resultado": "",
+  "status": "ideia",
+  "titulo": "Benchmark de front: marketplaces em superapp"
+}

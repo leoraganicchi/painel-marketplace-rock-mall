@@ -1,0 +1,28 @@
+{
+  "contexto": "Pendência personalizacao-dos-varejos-grandes.",
+  "depende": [
+    "tema-por-canal"
+  ],
+  "descricao": "Cabeçalho, card de produto e filtros escolhidos num catálogo fechado por canal. Personalização que não cabe vira variante para todos.",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "variantes-componente",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 9,
+  "origem": "Estudo 24/11 · Phase 4b",
+  "problemas": [
+    "personalizacao-sem-fork",
+    "grandes-desligaram"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Os varejos grandes pedem personalização; o primeiro catálogo depende de exemplos reais deles (pendência)."
+  },
+  "refs": [],
+  "titulo": "Catálogo fechado de variantes de componente"
+}

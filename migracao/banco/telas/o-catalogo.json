@@ -1,0 +1,137 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F06",
+    "F09"
+  ],
+  "id": "o-catalogo",
+  "notas": {
+    "Comportamento": [
+      "O relatório da busca diária mostra lidos, criados, alterados, indisponíveis e rejeitados (Phase 5).",
+      "O relatório de SKUs sem dimensão real, por seller, mostra o que pesa na estimativa de frete; estimativa só é confiável com dimensão real (fallback-da-cotacao-de-frete).",
+      "Coleções e gôndolas por canal ficam por cima da taxonomia."
+    ],
+    "Regra de negócio": [
+      "Taxonomia própria, independente da árvore do LL. Cada categoria define eixos de variação, facetas e campos obrigatórios (taxonomia-propria-do-rock-mall, categorias-marcas-e-sellers-no-rock-mall).",
+      "A primeira árvore parte da taxonomia de produtos do Google em pt-BR, podada, com uma camada de departamentos por cima; o de-para inicial do LL sai de script e é revisado pelo time de operações (primeira-arvore-de-categorias).",
+      "Classificação pelo de-para da categoria de origem; mesmo EAN herda a classificação; ajuste por produto.",
+      "Marca é entidade com nome canônico e apelidos; marca desconhecida vai para a fila de juntar ou criar.",
+      "Sinônimos e curadoria de busca (fixar, esconder) são editados aqui e enviados ao motor de busca (motor-de-busca-typesense)."
+    ],
+    "Risco": [
+      "A leitura que alimenta o relatório depende do contrato ll-hub-rock-mall.md (a confirmar). \"Vendável\" ainda é proposta, não confirmada no LL.",
+      "Quem edita taxonomia, marcas e busca por papel depende de papeis-do-backoffice. A carga de tabela de frete própria também entra aqui (quadro de configuração), mas seller manual, citado como usuário dela, está fora do piloto."
+    ]
+  },
+  "ordem": 103,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 5, 6b, 7 e 12 · fluxos F06 e F09. Mantido pelo time de operações da Rock.",
+  "telas": [
+    {
+      "barra": "Backoffice · Catálogo (plataforma)",
+      "elementos": [
+        {
+          "texto": "Busca diária do LL · [data]",
+          "tipo": "h4"
+        },
+        {
+          "itens": [
+            {
+              "rot": "Lidos",
+              "val": "[n]"
+            },
+            {
+              "rot": "Criados",
+              "val": "[n]"
+            },
+            {
+              "rot": "Alterados",
+              "val": "[n]"
+            },
+            {
+              "rot": "Indisponíveis",
+              "val": "[n]"
+            },
+            {
+              "rot": "Rejeitados",
+              "val": "[n]"
+            }
+          ],
+          "tipo": "kpis"
+        },
+        {
+          "texto": "A classificar",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Produto",
+            "Categoria de origem",
+            "Sugestão",
+            ""
+          ],
+          "linhas": [
+            [
+              "Produto X",
+              "[árvore do LL]",
+              "[nó da taxonomia]",
+              "Classificar"
+            ],
+            [
+              "Produto Y",
+              "[categoria do seller]",
+              "—",
+              "Classificar"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": true,
+              "texto": "Exportar CSV"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "Produto sem categoria não aparece em canal nenhum e entra na contagem do relatório.",
+      "menu": [
+        {
+          "on": false,
+          "texto": "Taxonomia"
+        },
+        {
+          "on": false,
+          "texto": "De-para"
+        },
+        {
+          "on": true,
+          "texto": "A classificar"
+        },
+        {
+          "on": false,
+          "texto": "Marcas"
+        },
+        {
+          "on": false,
+          "texto": "Sinônimos e curadoria"
+        },
+        {
+          "on": false,
+          "texto": "Busca diária"
+        },
+        {
+          "on": false,
+          "texto": "SKUs sem dimensão"
+        }
+      ],
+      "titulo": "Fora da vitrine até classificar."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Catálogo: taxonomia, marcas e busca"
+}

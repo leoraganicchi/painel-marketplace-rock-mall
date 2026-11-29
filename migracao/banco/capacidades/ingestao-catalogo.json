@@ -1,0 +1,31 @@
+{
+  "contexto": "LL é da Rock; mudança no código de produção do LL precisa de aprovação.",
+  "depende": [
+    "canal-isolado"
+  ],
+  "descricao": "Catálogo lido do banco do LL uma vez por dia; preço e estoque pelo hub rock-mall a cada 3 minutos; relatório de lidos, criados, alterados e rejeitados.",
+  "esforco": {
+    "max": 6,
+    "min": 4
+  },
+  "id": "ingestao-catalogo",
+  "lado": "plataforma",
+  "mercado": "Mercur e Medusa recebem catálogo por API ou importação; a leitura direta do banco é escolha nossa (a auditar).",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 11,
+  "origem": "Estudo 24/11 · Phases 5 e 5b",
+  "problemas": [
+    "catalogo-qualidade",
+    "frescor-preco-estoque"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Sem catálogo não há Shop."
+  },
+  "refs": [
+    "mercur",
+    "medusa"
+  ],
+  "titulo": "Ingestão do catálogo do LL"
+}

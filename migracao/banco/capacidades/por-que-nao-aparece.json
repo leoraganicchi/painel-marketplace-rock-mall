@@ -1,0 +1,28 @@
+{
+  "contexto": "Reduz chamado e tempo de diagnóstico da operação.",
+  "depende": [
+    "elegibilidade"
+  ],
+  "descricao": "Busca um produto e mostra, canal a canal, qual regra da elegibilidade o tira (seller pausado, categoria bloqueada, sem estoque, sem entrega no CEP…).",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "por-que-nao-aparece",
+  "lado": "admin",
+  "mercado": "Sem paralelo conhecido nas referências; a confirmar no REA.",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 20,
+  "origem": "Nova · 28/11",
+  "problemas": [
+    "curadoria-sem-visibilidade",
+    "jornada-sem-dono"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Barato se o motor de elegibilidade devolver o motivo; vira essencial com vários canais."
+  },
+  "refs": [],
+  "titulo": "\"Por que este produto não aparece no canal X?\""
+}

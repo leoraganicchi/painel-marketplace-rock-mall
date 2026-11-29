@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/referencias.json → saleor.notas; relatório em estudos/E03-saleor.md",
+  "id": "E03",
+  "modelo": "sonnet",
+  "objetivo": "Avaliar o Saleor em todos os temas da rubrica, com evidência (caminho e commit).",
+  "ordem": 2,
+  "resultado": "",
+  "status": "pronto",
+  "titulo": "REA · Saleor"
+}

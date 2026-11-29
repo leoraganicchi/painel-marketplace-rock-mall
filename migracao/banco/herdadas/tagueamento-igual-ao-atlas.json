@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "tagueamento-igual-ao-atlas",
+  "onde": "produto/visao › Como medimos; tecnico/arquitetura › Integrações",
+  "ordem": 78,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Sem GA4 nem Clarity próprios. Coletor de eventos é do Atlas.",
+  "titulo": "Eventos de produto seguem o desenho do Atlas e vão ao data lake"
+}

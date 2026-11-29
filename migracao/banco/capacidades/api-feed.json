@@ -1,0 +1,27 @@
+{
+  "contexto": "Conflito no estudo: quem renderiza o feed no piloto.",
+  "depende": [
+    "elegibilidade"
+  ],
+  "descricao": "O feed segue na MKPLACE no piloto; o Rock Mall entrega a oferta e o preço na hora, e card sem oferta some ou avisa antes do clique.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "api-feed",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 26,
+  "origem": "Estudo 24/11 · Phase 8",
+  "problemas": [
+    "card-sem-preco"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Resolve o card sem preço do caso de 21/10."
+  },
+  "refs": [],
+  "titulo": "API de ofertas para o feed"
+}

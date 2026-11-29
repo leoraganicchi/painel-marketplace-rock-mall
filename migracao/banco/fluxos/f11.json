@@ -1,0 +1,20 @@
+{
+  "codigo": "F11",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "frescor-de-preco-e-estoque-do-ll: como o carrinho \"revalida na origem\" e qual a idade máxima do preço. lacuna valores padrão dos limites de itens e de valor por pedido. O passo \"loja selecionada no app\" de carrinho-no-servidor foi retirado em 19/11.",
+  "eventos": "Carrinho parado vira ação de carrinho abandonado (F27).",
+  "gatilho": "Adicionar, alterar ou abrir o carrinho, com ou sem login.",
+  "id": "f11",
+  "ordem": 11,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Adicionar ou alterar com quantidade absoluta por oferta, idempotente, chave única (carrinho, oferta). O dono vem só da sessão, nunca do corpo.",
+    "Na leitura: compara o preço guardado com o vivo (de/para), marca indisponíveis, soma por seller com o frete estimado (F10) e pede ao motor as promoções (F22).",
+    "CEP: endereço do livro → CEP digitado → \"informe seu CEP\". Nunca um CEP padrão. O CEP é conferido no servidor (ViaCEP e BrasilAPI, uma reserva da outra)."
+  ],
+  "phase": "9 (frete estimado da 6b, promoções da 11c).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Carrinho no servidor, por pessoa e canal. Limite padrão de 10 unidades por oferta; itens e valor por pedido limitados por canal. Expira em 60 dias (pessoa) ou 7 (anônimo). Item indisponível não some: fica marcado, com \"remover\" ou \"trocar de vendedor\".",
+  "status": "decidido",
+  "titulo": "Carrinho e endereço"
+}

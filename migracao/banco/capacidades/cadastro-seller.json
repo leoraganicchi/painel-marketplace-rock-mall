@@ -1,0 +1,27 @@
+{
+  "contexto": "O estudo põe na Phase 5b; aqui a recomendação diverge para aliviar o MVP.",
+  "depende": [
+    "ingestao-catalogo"
+  ],
+  "descricao": "Formulário no Rock Mall; o LL grava seller, loja e conector. A credencial passa adiante sem ser guardada.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "cadastro-seller",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Sellers",
+  "ordem": 23,
+  "origem": "Estudo 24/11 · Phases 5b e 12",
+  "problemas": [
+    "varios-admins"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "No piloto entram poucos sellers, que podem ser cadastrados no admin do LL; o endpoint no LL ainda não existe e depende de pendência de conectores."
+  },
+  "refs": [],
+  "titulo": "Cadastro e edição de seller pelo backoffice (executado no LL)"
+}

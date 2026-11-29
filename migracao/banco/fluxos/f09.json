@@ -1,0 +1,19 @@
+{
+  "codigo": "F09",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Quem edita sinônimos e categorias bloqueadas (papeis-do-backoffice). Subir o cluster é deploy compartilhado e precisa de aprovação. lacuna meta de p95 só depois do spike; \"regiões atendidas\" no índice supõe uma área de atendimento que o LL não entrega; \"bloquear a categoria bloqueia as filhas\" é proposta.",
+  "eventos": "\"Busca sem resultado\" é medida. Memória do Typesense é alerta da lista fechada.",
+  "gatilho": "Um lote do hub (F07) ou a busca diária (F06) muda ofertas; uma pessoa, anônima ou não, busca.",
+  "id": "f09",
+  "ordem": 9,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Do Postgres para o Typesense, import action=update só do que mudou. Rebuild só para recuperação.",
+    "A consulta passa pela porta MotorDeBusca. O adaptador aplica canal, sellers do canal e categorias bloqueadas antes do ranking."
+  ],
+  "phase": "7.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "A busca reflete preço e estoque em segundos. A busca nunca autoriza preço nem estoque no carrinho.",
+  "status": "decidido",
+  "titulo": "Busca e indexação"
+}

@@ -1,0 +1,28 @@
+{
+  "contexto": "'Bloquear a categoria bloqueia as filhas' ainda é proposta no estudo.",
+  "depende": [
+    "elegibilidade",
+    "taxonomia"
+  ],
+  "descricao": "Categoria bloqueada some da busca, das facetas, das vitrines, do feed e da página de produto do canal; o carrinho recusa.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "habilitar-categoria",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 17,
+  "origem": "Estudo 24/11 · Phase 12",
+  "problemas": [
+    "curadoria-sem-visibilidade"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Exigência de canais como banco (sem bebida alcoólica)."
+  },
+  "refs": [],
+  "titulo": "Bloquear categoria por canal (com as filhas)"
+}

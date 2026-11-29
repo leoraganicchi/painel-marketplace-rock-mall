@@ -1,0 +1,141 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F08"
+  ],
+  "id": "o-sellers",
+  "notas": {
+    "Comportamento": [
+      "Pausar ou tirar do canal vale na hora na vitrine, na busca e no feed. Item no carrinho fica \"indisponível\" com \"trocar de vendedor\"; pedido pago segue.",
+      "Produto de categoria bloqueada some da busca, das facetas, das vitrines, do feed e da página de produto daquele canal; o carrinho recusa.",
+      "Comissão e contrato do seller ficam no fluxo de financeiro, não nesta tela."
+    ],
+    "Regra de negócio": [
+      "Status global novo, ativo ou pausado. Seller ou loja que aparece pela primeira vez na leitura do LL entra novo e fica fora de todos os canais até a Rock aprovar (sellers-por-canal-pela-rock).",
+      "Pausar tira o seller de todos os Shops na hora.",
+      "A lista por canal começa vazia. Só a Rock inclui, tira ou pausa; o operador do canal não faz nada disso, nem no próprio Shop, nem pela API.",
+      "Seller com conector manual é espelhado, mas não pode ser aprovado nem entrar em canal (seller-manual-fora-do-piloto).",
+      "Cada canal tem uma lista de categorias bloqueadas, na taxonomia do Rock Mall (categorias-bloqueadas-por-canal)."
+    ],
+    "Risco": [
+      "O status da loja, separado do status do seller, é citado mas não está modelado em decisão (lacuna). A lista real de sellers ativos e por qual conector cada um entra está em curadoria-de-sellers-por-varejista; os sellers do Encantech Shop, em sellers-do-encantech-shop.",
+      "Quem edita categorias bloqueadas depende de papeis-do-backoffice. \"Bloquear a categoria bloqueia as filhas\" é proposta. O que a página de produto mostra para categoria bloqueada não está definido (lacuna)."
+    ]
+  },
+  "ordem": 101,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 5 e 12 · fluxo F08. Só o alcance plataforma mexe.",
+  "telas": [
+    {
+      "barra": "Backoffice · Sellers (plataforma)",
+      "elementos": [
+        {
+          "texto": "Sellers",
+          "tipo": "h4"
+        },
+        {
+          "itens": [
+            "Todos",
+            "novo",
+            "ativo",
+            "pausado"
+          ],
+          "on": 0,
+          "tipo": "abas"
+        },
+        {
+          "cab": [
+            "Seller · loja",
+            "Conector",
+            "Status",
+            "Ação"
+          ],
+          "linhas": [
+            [
+              "Seller A · Loja A",
+              "vtex",
+              "novo",
+              "Aprovar"
+            ],
+            [
+              "Seller B · Loja B",
+              "anymarket",
+              "ativo",
+              "Pausar"
+            ],
+            [
+              "Seller C · Loja C",
+              "manual",
+              "novo",
+              "não aprovável"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "tipo": "sep"
+        },
+        {
+          "texto": "Sellers no [Canal A]",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Seller · loja",
+            "Status global",
+            ""
+          ],
+          "linhas": [
+            [
+              "Seller B · Loja B",
+              "ativo",
+              "Tirar do canal"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Incluir seller"
+            },
+            {
+              "linha": true,
+              "texto": "Exportar CSV"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "O status global vale para todos os Shops; a lista por canal diz em quais Shops o seller aparece.",
+      "menu": [
+        {
+          "on": false,
+          "texto": "Canais"
+        },
+        {
+          "on": true,
+          "texto": "Sellers"
+        },
+        {
+          "on": false,
+          "texto": "Sellers por canal"
+        },
+        {
+          "on": false,
+          "texto": "Categorias bloqueadas"
+        },
+        {
+          "on": false,
+          "texto": "Catálogo"
+        }
+      ],
+      "titulo": "Dois níveis."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Sellers, sellers por canal e categorias bloqueadas"
+}

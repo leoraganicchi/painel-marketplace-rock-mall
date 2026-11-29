@@ -1,0 +1,12 @@
+{
+  "descricao": "O acesso à vitrine vai na URL e vale um dia.",
+  "evidencia": "Caso de 21/10/2026.",
+  "id": "sessao-expirada",
+  "impacto": 4,
+  "lado": "cliente",
+  "ordem": 3,
+  "origem": "Estudo 24/11 · Visão",
+  "status": "validado",
+  "titulo": "'Sessão expirada' para quem está logado no app",
+  "urgencia": 4
+}

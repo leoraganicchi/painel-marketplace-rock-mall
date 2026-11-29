@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Tela depende da Phase 12, bloqueada por backoffice-unificado.",
+  "data": "",
+  "estudo": "E02",
+  "id": "cadastro-do-canal-por-cli-e-backoffice",
+  "onde": "tecnico/fluxos › F05",
+  "ordem": 59,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "A operação da Rock (alcance plataforma) cria o canal com slug, nome e id_atlas. O canal do LL é achado pelo mesmo valor, sem de-para. Trocar id_atlas de canal já vinculado é recusado; configuração tem vigência e pode ser copiada entre canais sem levar dado.",
+  "titulo": "Canal criado por CLI (Phase 3) e depois pelo backoffice, só pela Rock"
+}

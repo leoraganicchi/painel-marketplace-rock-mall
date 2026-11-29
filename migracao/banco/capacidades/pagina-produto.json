@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [
+    "oferta-regiao"
+  ],
+  "descricao": "Oferta eleita, outros vendedores e estimativa de frete; sem oferta mostra 'indisponível' com alternativas e avise-me, nunca 404.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "pagina-produto",
+  "lado": "cliente",
+  "mercado": "Buy box com 'outros vendedores' é o padrão de marketplace.",
+  "modulo": "Produto e oferta",
+  "ordem": 30,
+  "origem": "Estudo 24/11 · Phase 8",
+  "problemas": [
+    "erro-404-seco"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Resolve o 404 do caso de 21/10."
+  },
+  "refs": [],
+  "titulo": "Página de produto sem 404 e com outros vendedores"
+}

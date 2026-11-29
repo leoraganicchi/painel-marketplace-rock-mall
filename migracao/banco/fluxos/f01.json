@@ -1,0 +1,23 @@
+{
+  "codigo": "F01",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "personalizacao-dos-varejos-grandes define o primeiro catálogo de variantes. lacuna schema de GET /vitrine/config (só os grupos estão escritos); meta de primeira tela ainda sem decisão; a Phase 4 lista \"voltar\" entre as capacidades da ponte, mas a ponte v1 não tem back, só nav.closeWebview.",
+  "eventos": "Nenhum evento de domínio. Eventos de produto vão pelo coletor do Atlas (F31).",
+  "gatilho": "A aba Shop do Atlas (ponte v1) ou um navegador abre a vitrine com ?origem=<idvarejista>.",
+  "id": "f01",
+  "ordem": 1,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "O HostAdapter detecta o host: ponte v1 ou navegador.",
+    "O ResolvedorDeCanal acha o canal por canal.id_atlas. Canal desconhecido ou inativo responde 403.",
+    "GET /vitrine/config, em cache no CDN: tema, variantes, módulos, provedor de login e versão.",
+    "No Atlas, o tema vem de app.getTheme; fora dele, da config, no mesmo formato.",
+    "Ação que depende da ponte (compartilhar, fechar, abrir URL externa) só aparece se app.getCapabilities listar o comando.",
+    "As seções da página (feed, vitrines, banners) vêm do servidor."
+  ],
+  "phase": "3 (canal), 4 (anônimo e ponte), 4b (configuração da vitrine).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Sessão anônima: feed, busca e produto abertos. Carrinho anônimo por cookie HttpOnly de dispositivo. Sem ponte, a vitrine anônima funciona e o login avisa que não está disponível.",
+  "status": "decidido",
+  "titulo": "Abertura da vitrine e resolução do canal"
+}

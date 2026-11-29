@@ -1,0 +1,30 @@
+{
+  "contexto": "Diverge do estudo, que põe na Phase 11c do piloto.",
+  "depende": [
+    "checkout"
+  ],
+  "descricao": "Promoções automáticas e por cupom, condições, quem paga, acúmulo, prévia por carrinho simulado e relatório de custo.",
+  "esforco": {
+    "max": 7,
+    "min": 5
+  },
+  "id": "motor-promocoes",
+  "lado": "admin",
+  "mercado": "Medusa e Saleor têm motor de promoções com regras; avaliar reuso do modelo.",
+  "modulo": "Promoções e benefícios",
+  "ordem": 45,
+  "origem": "Estudo 24/11 · Phases 11c e 12",
+  "problemas": [
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Grande e com conflitos abertos no estudo; o piloto valida a compra sem ele."
+  },
+  "refs": [
+    "medusa",
+    "saleor"
+  ],
+  "titulo": "Motor de promoções e cupons"
+}

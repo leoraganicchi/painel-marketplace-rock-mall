@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Revisa o EKS de infra-pelo-time-de-infra.; infra-pelo-time-de-infra e motor-de-busca-typesense ainda dizem EKS.",
+  "data": "2026-11-20",
+  "estudo": "E02",
+  "id": "infra-em-ecs-nas-contas-rock-360",
+  "onde": "tecnico/estrutura › Infra; tecnico/fluxos › F09, F33; tecnico/pendencias › Textos desatualizados",
+  "ordem": 87,
+  "origem": "Estudo 24/11",
+  "quem": "time de infra",
+  "texto": "RDS compartilhado, CloudFront com WAF; ordem sdbox, DEV, PROD, cada ambiente só depois do anterior provado. Infra sobe e opera; o Rock Mall entrega a especificação.",
+  "titulo": "Roda em ECS (não EKS) nas contas AWS Rock 360, operado pelo time de infra"
+}

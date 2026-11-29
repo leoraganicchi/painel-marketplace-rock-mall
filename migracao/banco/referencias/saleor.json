@@ -1,0 +1,31 @@
+{
+  "id": "saleor",
+  "nome": "Saleor",
+  "notas": {
+    "admin-acesso": {
+      "hipotese": true,
+      "nivel": "parcial",
+      "texto": "Grupos de permissão com restrição por canal."
+    },
+    "canal": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Channel como entidade; ProductChannelListing por produto e canal (publicado, disponível para compra, visível em listagens) e preço por canal."
+    },
+    "curadoria": {
+      "hipotese": true,
+      "nivel": "parcial",
+      "texto": "Publicação por produto e canal; não há bloqueio por categoria ou marca por canal pronto."
+    },
+    "multiseller": {
+      "hipotese": true,
+      "nivel": "nao-tem",
+      "texto": "Não é marketplace multi-seller nativo."
+    }
+  },
+  "ordem": 0,
+  "resumo": "Headless em Python/GraphQL, multi-canal nativo.",
+  "rodada": 1,
+  "tipo": "open source",
+  "url": "https://github.com/saleor/saleor"
+}

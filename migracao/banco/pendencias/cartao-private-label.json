@@ -1,0 +1,10 @@
+{
+  "id": "cartao-private-label",
+  "ordem": 7,
+  "origem": "Estudo 24/11",
+  "pergunta": "Como liquidar e repassar ao seller quando o dinheiro vem do emissor?",
+  "quem": "Não dito",
+  "trava": [
+    "private-label"
+  ]
+}

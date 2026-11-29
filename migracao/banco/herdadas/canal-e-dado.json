@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "canal-e-dado",
+  "onde": "produto/visao › Regras que não se negociam; tecnico/estrutura › Configuração por canal",
+  "ordem": 72,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Canal novo entra por configuração; nunca tela, coluna, módulo ou if por cliente. Personalização que não cabe vira variante nova para todos.",
+  "titulo": "Canal é dado, não código"
+}

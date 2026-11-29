@@ -1,0 +1,13 @@
+{
+  "data": "",
+  "id": "categorias-bloqueadas-por-canal",
+  "ordem": 3,
+  "pergunta": "Mercado usa bloqueio (lista negra) ou publicação (lista branca) por canal?",
+  "refs": [
+    "saleor",
+    "shopware"
+  ],
+  "tema": "categorias-bloqueadas-por-canal",
+  "texto": "Cada canal tem lista de categorias bloqueadas.",
+  "veredito": "a-auditar"
+}

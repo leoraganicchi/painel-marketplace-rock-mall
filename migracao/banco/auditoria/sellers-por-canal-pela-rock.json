@@ -1,0 +1,13 @@
+{
+  "data": "2026-11-19",
+  "id": "sellers-por-canal-pela-rock",
+  "ordem": 2,
+  "pergunta": "Escala para 100 shops sem grupos de canais?",
+  "refs": [
+    "vendure",
+    "mercur"
+  ],
+  "tema": "sellers-por-canal-pela-rock",
+  "texto": "Lista de sellers por canal começa vazia e só a Rock mexe.",
+  "veredito": "a-auditar"
+}

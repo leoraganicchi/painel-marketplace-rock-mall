@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "Offer Center (24/11) aceita seller como pagador de desconto; vale só para Próximas fases. Decisões motor-de-promocoes, quem-cria-promocoes e split-e-livro ainda falam em desconto bancado pelo seller.; split-e-livro (24/11) volta a falar em 'desconto que ele banca'; offer-center-nas-proximas-fases aceita seller pagador, só após o piloto.",
+  "data": "2026-11-17",
+  "estudo": "E02",
+  "id": "desconto-do-seller-so-pelo-de-por",
+  "onde": "produto/backoffice › Promoções e cupons; produto/visao › Próximas fases; tecnico/pedido-e-dinheiro › Quem paga cada desconto; tecnico/fluxos › F22",
+  "ordem": 4,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O desconto do seller só existe no de/por que ele envia e ele recebe sempre pelo preço que mandou. Quem paga promoção no piloto é o canal, a Rock ou os dois. Sem promoção, cupom ou frete grátis pago pelo seller; ele sempre recebe pelo preço que mandou. Corrige motor-de-promocoes, frete-gratis-como-desconto, quem-cria-promocoes e nota-do-seller-pelo-preco-cheio.",
+  "titulo": "Seller não banca promoção, cupom nem frete grátis no piloto"
+}

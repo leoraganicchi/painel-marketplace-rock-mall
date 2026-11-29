@@ -1,0 +1,12 @@
+{
+  "descricao": "Não há 'indisponível' nem alternativa; o cliente perde a compra e a confiança.",
+  "evidencia": "Caso de 21/10/2026.",
+  "id": "erro-404-seco",
+  "impacto": 4,
+  "lado": "cliente",
+  "ordem": 2,
+  "origem": "Estudo 24/11 · Visão",
+  "status": "validado",
+  "titulo": "Produto indisponível vira 404",
+  "urgencia": 4
+}

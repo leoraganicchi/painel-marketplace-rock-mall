@@ -1,0 +1,30 @@
+{
+  "contexto": "Não existe no estudo de 24/11; pedido do Leonardo em 28/11.",
+  "depende": [
+    "elegibilidade"
+  ],
+  "descricao": "Tirar ou devolver um produto (ou variante) de um canal, com motivo e trilha, sem afetar os outros canais.",
+  "esforco": {
+    "max": 1.5,
+    "min": 1
+  },
+  "id": "habilitar-produto",
+  "lado": "admin",
+  "mercado": "Saleor e Medusa publicam produto por canal.",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 19,
+  "origem": "Nova · 28/11",
+  "problemas": [
+    "curadoria-sem-visibilidade"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Necessário para tratar produto problemático no piloto sem pausar o seller inteiro."
+  },
+  "refs": [
+    "saleor",
+    "medusa"
+  ],
+  "titulo": "Habilitar e desabilitar produto por canal"
+}

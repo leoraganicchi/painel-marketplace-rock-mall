@@ -1,0 +1,30 @@
+{
+  "contexto": "",
+  "depende": [
+    "onboarding-termos",
+    "checkout"
+  ],
+  "descricao": "Criado no aceite do primeiro acesso, vale na primeira compra no canal.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "cupom-boas-vindas",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Promoções e benefícios",
+  "ordem": 44,
+  "origem": "Estudo 24/11 · Phase 11c",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "beneficio-diferencial"
+  ],
+  "recomendacao": {
+    "confianca": "baixa",
+    "fase": "mvp",
+    "motivo": "Ajuda a ativar o piloto com pouco esforço se feito como cupom simples, sem o motor completo."
+  },
+  "refs": [],
+  "titulo": "Cupom de boas-vindas"
+}

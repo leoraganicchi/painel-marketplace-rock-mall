@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [
+    "busca"
+  ],
+  "descricao": "Sinônimos e regras de fixar ou esconder resultados, editados no backoffice.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "curadoria-busca",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 28,
+  "origem": "Estudo 24/11 · Phase 12",
+  "problemas": [
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Melhora conversão, mas o piloto vive sem; ganha valor com volume."
+  },
+  "refs": [],
+  "titulo": "Curadoria de busca: sinônimos, fixar e esconder"
+}

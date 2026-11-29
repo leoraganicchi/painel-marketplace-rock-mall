@@ -1,0 +1,120 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F22",
+    "F23",
+    "F24"
+  ],
+  "id": "o-promo",
+  "notas": {
+    "Comportamento": [
+      "A prévia roda o mesmo motor sobre um carrinho simulado e mostra o desconto rateado por item e quem paga.",
+      "O relatório de uso e custo é por quem paga, e exporta CSV. Toda criação e mudança vai para a trilha.",
+      "Campanhas de boas-vindas e de indicação são configuradas aqui por canal."
+    ],
+    "Regra de negócio": [
+      "Promoções e cupons são criados pela Rock e pelo canal, conforme o papel do vínculo (quem-cria-promocoes).",
+      "Uma promoção pode combinar desconto e acúmulo extra; o acúmulo extra soma por cima do fator em cascata. Quem cria escolhe se acumula ou é exclusiva (combinacao-de-beneficios-na-promocao).",
+      "Desconto por meio de pagamento (por exemplo, PIX) só a Rock configura (condicoes-de-pagamento-nas-promocoes).",
+      "Cupons por pedido: configurável por canal, padrão 1, máximo pela plataforma; promoções automáticas acumulam com o cupom, salvo as exclusivas (cupons-por-pedido-configuravel).",
+      "O seller nunca banca promoção, cupom nem frete grátis no piloto: o desconto dele só existe no de/por que ele manda, e ele recebe sempre pelo preço que mandou (desconto-do-seller-so-pelo-de-por).",
+      "Boas-vindas e indicação não acumulam: o indicado recebe o de indicação no lugar (regras-do-cupom-do-indicado)."
+    ],
+    "Risco": [
+      "Os textos de motor-de-promocoes-no-rock-mall, quem-cria-promocoes e split-e-livro-do-pedido-de-seller ainda falam em desconto bancado pelo seller; a correção de 17/11/2026 vale, mas a decisão de 24/11/2026 sobre o livro pede esclarecimento (lacuna).",
+      "Em que passo da ordem de cálculo entra o desconto por meio de pagamento está ambíguo (lacuna). O cupom de indicação depende do contrato com o Indica Rock (a confirmar)."
+    ]
+  },
+  "ordem": 104,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Motor na Phase 11c, telas na Phase 12 · fluxos F22, F23 e F24.",
+  "telas": [
+    {
+      "barra": "Backoffice · Promoções · [Canal A]",
+      "elementos": [
+        {
+          "texto": "Nova promoção",
+          "tipo": "h4"
+        },
+        {
+          "itens": [
+            "Automática",
+            "Por cupom"
+          ],
+          "on": 0,
+          "tipo": "abas"
+        },
+        {
+          "texto": "Benefíciosdesconto (fixo, %, frete) · acúmulo extra (ex.: 2x pontos)",
+          "tipo": "campo"
+        },
+        {
+          "texto": "Condiçõesitens, categoria, marca, valor mínimo, primeira compra, região, período",
+          "tipo": "campo"
+        },
+        {
+          "texto": "Quem pagacanal · Rock · dividido em %",
+          "tipo": "campo"
+        },
+        {
+          "itens": [
+            "Acumula com outras",
+            "Exclusiva",
+            "Limites e prioridade"
+          ],
+          "on": -1,
+          "tipo": "abas"
+        },
+        {
+          "texto": "Prévia por carrinho simuladoitens de exemplo → desconto por item, quem paga, acúmulo extra",
+          "tipo": "seller"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Salvar"
+            },
+            {
+              "linha": true,
+              "texto": "Gerar códigos em massa"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "No piloto, quem paga uma promoção é o canal, a Rock ou os dois.",
+      "menu": [
+        {
+          "on": false,
+          "texto": "Promoções"
+        },
+        {
+          "on": true,
+          "texto": "Nova promoção"
+        },
+        {
+          "on": false,
+          "texto": "Cupons"
+        },
+        {
+          "on": false,
+          "texto": "Boas-vindas"
+        },
+        {
+          "on": false,
+          "texto": "Indicação"
+        },
+        {
+          "on": false,
+          "texto": "Uso e custo"
+        }
+      ],
+      "titulo": "Seller não paga."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Promoções e cupons"
+}

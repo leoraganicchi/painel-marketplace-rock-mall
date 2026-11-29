@@ -1,0 +1,13 @@
+{
+  "id": "P03",
+  "motivo": "O motor tem 5 a 7 semanas-dev e conflitos abertos no estudo; o cupom simples ativa o piloto.",
+  "opcoes": [
+    "Só o cupom de boas-vindas no MVP",
+    "Motor completo no MVP (como no estudo)",
+    "Nada de promoção no MVP"
+  ],
+  "ordem": 2,
+  "pergunta": "Motor de promoções completo no MVP ou só o cupom de boas-vindas?",
+  "recomendacao": 0,
+  "status": "aberta"
+}

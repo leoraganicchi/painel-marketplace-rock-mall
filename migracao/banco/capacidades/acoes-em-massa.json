@@ -1,0 +1,30 @@
+{
+  "contexto": "",
+  "depende": [
+    "elegibilidade",
+    "grupos-de-canais"
+  ],
+  "descricao": "Selecionar por filtro (seller, marca, categoria, canal, grupo) e aplicar habilitar, desabilitar ou classificar, com prévia ('tira 1.240 produtos de 37 shops'), execução em job e relatório.",
+  "esforco": {
+    "max": 5,
+    "min": 3
+  },
+  "id": "acoes-em-massa",
+  "lado": "admin",
+  "mercado": "Akeneo: mass edit e rules engine assíncronos com relatório. A confirmar no REA rodada 2.",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 21,
+  "origem": "Nova · 28/11",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Com um canal, a tela simples resolve; com 11 ou mais, sem isso a operação para."
+  },
+  "refs": [
+    "akeneo"
+  ],
+  "titulo": "Ações em massa por filtro, com prévia de impacto"
+}

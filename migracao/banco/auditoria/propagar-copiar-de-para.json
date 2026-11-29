@@ -1,0 +1,12 @@
+{
+  "data": "",
+  "id": "propagar-copiar-de-para",
+  "ordem": 5,
+  "pergunta": "Cópia × herança por escopo: o que o mercado faz?",
+  "refs": [
+    "magento"
+  ],
+  "tema": "propagar (copiar --de --para)",
+  "texto": "Propagar configuração entre canais por cópia com prévia.",
+  "veredito": "a-auditar"
+}

@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxos F01 a F33 · Rock Mall</title>
+<meta name="description" content="Os 33 fluxos do Rock Mall com gatilho, chamadas, eventos, estado resultante, phase, decisões, contrato e o que segue em aberto.">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="15" width="5" height="5" rx="1.2"/><rect x="16" y="15" width="5" height="5" rx="1.2"/><path d="M12 8v3.5M5.5 15v-1.5c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2V15"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m8 10 4 3 4-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4c0 5.3-7.5 9.7-7.5 9.7Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5v8h14v-8M10 19.5v-4.5h4v4.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 54 12"><g fill="#17161f"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/><rect x="44" y="2" width="9" height="8" rx="2"/></g></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+<!--HEADER--><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="mark" href="../"><span class="mark__glyph"><svg><use href="#i-store"/></svg></span>Rock Mall</a>
+  <nav class="nav" aria-label="Documentação"><div class="nav__group"><span class="nav__label">Produto</span><a href="../produto/visao.html">Visão</a><a href="../produto/telas.html">Telas</a><a href="../produto/backoffice.html">Backoffice</a></div><div class="nav__group"><span class="nav__label">Técnico</span><a href="../tecnico/arquitetura.html">Arquitetura</a><a href="../tecnico/api.html">API</a><a href="../tecnico/estrutura.html">Estrutura</a><a href="../tecnico/pedido-e-dinheiro.html">Pedido e dinheiro</a><a href="../tecnico/fluxos.html" aria-current="page">Fluxos</a><a href="../tecnico/pendencias.html">Pendências</a></div></nav>
+</div></header><!--/HEADER-->
+<main id="conteudo">
+  <section class="board board--deep" aria-labelledby="t">
+    <h1 class="board__title" id="t">Fluxos F01 a F33</h1>
+    <hr class="board__rule">
+    <p class="board__lead">O caminho de cada fluxo, da abertura da vitrine à troca da aba do piloto: o que dispara, o que o
+      Rock Mall chama, que eventos saem e voltam, em que estado tudo fica e o que ainda falta. Esta página explica as
+      decisões em <code>.rock-pilot/decisoes/</code>; não decide nada.</p>
+  </section>
+
+  <div class="page">
+    <aside class="toc" aria-label="Nesta página">
+      <b>Nesta página</b>
+      <ol>
+        <li><a href="#resumo">Resumo</a></li>
+        <li><a href="#entrada">Entrada e canal</a>
+          <ol>
+            <li><a href="#f01">F01 Abertura da vitrine</a></li>
+            <li><a href="#f02">F02 Feed e API de ofertas</a></li>
+            <li><a href="#f03">F03 Onboarding e aceite</a></li>
+            <li><a href="#f04">F04 Login</a></li>
+            <li><a href="#f05">F05 Cadastro do canal</a></li>
+          </ol>
+        </li>
+        <li><a href="#catalogo">Catálogo, sellers e busca</a>
+          <ol>
+            <li><a href="#f06">F06 Busca diária do catálogo</a></li>
+            <li><a href="#f07">F07 Preço e estoque</a></li>
+            <li><a href="#f08">F08 Sellers</a></li>
+            <li><a href="#f09">F09 Busca e indexação</a></li>
+            <li><a href="#f10">F10 Oferta eleita e frete estimado</a></li>
+          </ol>
+        </li>
+        <li><a href="#compra">Carrinho, checkout e pagamento</a>
+          <ol>
+            <li><a href="#f11">F11 Carrinho e endereço</a></li>
+            <li><a href="#f12">F12 Checkout</a></li>
+            <li><a href="#f13">F13 Reserva no seller</a></li>
+            <li><a href="#f14">F14 Pagamento</a></li>
+            <li><a href="#f15">F15 Resgate de benefícios</a></li>
+            <li><a href="#f16">F16 Confirmação</a></li>
+          </ol>
+        </li>
+        <li><a href="#posvenda">Pós-venda</a>
+          <ol>
+            <li><a href="#f17">F17 Pacotes</a></li>
+            <li><a href="#f18">F18 Cancelamento</a></li>
+            <li><a href="#f19">F19 Devolução</a></li>
+            <li><a href="#f20">F20 Estorno</a></li>
+          </ol>
+        </li>
+        <li><a href="#beneficios">Benefícios, promoções e favoritos</a>
+          <ol>
+            <li><a href="#f21">F21 Acúmulo</a></li>
+            <li><a href="#f22">F22 Promoções</a></li>
+            <li><a href="#f23">F23 Cupom de boas-vindas</a></li>
+            <li><a href="#f24">F24 Cupom de indicação</a></li>
+            <li><a href="#f25">F25 Favoritos e avise-me</a></li>
+          </ol>
+        </li>
+        <li><a href="#comunicacao">Comunicação e atendimento</a>
+          <ol>
+            <li><a href="#f26">F26 Régua transacional</a></li>
+            <li><a href="#f27">F27 Carrinho abandonado</a></li>
+            <li><a href="#f28">F28 Atendimento SmartNX</a></li>
+          </ol>
+        </li>
+        <li><a href="#operacao">Financeiro, frete real e operação</a>
+          <ol>
+            <li><a href="#f29">F29 Conciliação</a></li>
+            <li><a href="#f30">F30 Cotação real de frete</a></li>
+            <li><a href="#f31">F31 Observabilidade</a></li>
+            <li><a href="#f32">F32 Data lake</a></li>
+            <li><a href="#f33">F33 Troca da aba</a></li>
+          </ol>
+        </li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="resumo" style="border-top:0;margin-top:0;padding-top:0">Resumo</h2>
+      <p>O estado diz como está o caminho principal de cada fluxo:</p>
+      <ul>
+        <li><span class="pill pill--ok">decidido</span> a regra está fechada em decisão e o caminho principal não
+          depende de contrato com outro lado ainda por confirmar;</li>
+        <li><span class="pill pill--info">a confirmar</span> a regra está decidida, mas o caminho passa por um contrato
+          que o outro lado (LL, Atlas, Indica Rock, time de dados, SmartNX) ainda não confirmou;</li>
+        <li><span class="pill pill--warn">pendente</span> uma pendência aberta impede fechar o caminho principal.</li>
+      </ul>
+      <p>Nenhum fluxo tem código ainda: só a Phase 1 está fechada, e a próxima livre é a Phase 2.</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Fluxo</th><th>Phase</th><th>Estado</th><th>Bloqueio principal</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#f01">F01 Abertura da vitrine e resolução do canal</a></td><td>3, 4, 4b</td><td><span class="pill pill--ok">decidido</span></td><td>primeiro catálogo de variantes (<a href="pendencias.html#p-personalizacao-dos-varejos-grandes"><code>personalizacao-dos-varejos-grandes</code></a>)</td></tr>
+            <tr><td><a href="#f02">F02 Feed e API de ofertas</a></td><td>8</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato da API de ofertas não escrito</td></tr>
+            <tr><td><a href="#f03">F03 Onboarding e aceite</a></td><td>4c</td><td><span class="pill pill--ok">decidido</span></td><td>texto dos termos (jurídico da Rock); perfil do Atlas a confirmar</td></tr>
+            <tr><td><a href="#f04">F04 Login pelo partner handoff</a></td><td>4</td><td><span class="pill pill--warn">pendente</span></td><td><a href="pendencias.html#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a></td></tr>
+            <tr><td><a href="#f05">F05 Cadastro do canal</a></td><td>3, 12</td><td><span class="pill pill--ok">decidido</span></td><td>tela na Phase 12, bloqueada por <a href="pendencias.html#p-backoffice-unificado"><code>backoffice-unificado</code></a></td></tr>
+            <tr><td><a href="#f06">F06 Busca diária do catálogo</a></td><td>5</td><td><span class="pill pill--ok">decidido</span></td><td>lista real de sellers (<a href="pendencias.html#p-curadoria-de-sellers-por-varejista"><code>curadoria-de-sellers-por-varejista</code></a>)</td></tr>
+            <tr><td><a href="#f07">F07 Preço e estoque pelo hub <code>rock-mall</code></a></td><td>5, 5b</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato <code>ll-hub-rock-mall.md</code>; mudança no LL com aprovação</td></tr>
+            <tr><td><a href="#f08">F08 Cadastro de seller, aprovação e sellers por canal</a></td><td>5, 5b, 7, 12</td><td><span class="pill pill--warn">pendente</span></td><td><a href="pendencias.html#p-onboarding-de-conector-por-api"><code>onboarding-de-conector-por-api</code></a>; Phase 12</td></tr>
+            <tr><td><a href="#f09">F09 Busca e indexação</a></td><td>7</td><td><span class="pill pill--ok">decidido</span></td><td>aprovação para subir o cluster; meta de p95 a registrar</td></tr>
+            <tr><td><a href="#f10">F10 Oferta eleita e estimativa de frete</a></td><td>6, 6b</td><td><span class="pill pill--ok">decidido</span></td><td>conflito sobre CEP fora da área (lacuna)</td></tr>
+            <tr><td><a href="#f11">F11 Carrinho e endereço</a></td><td>9</td><td><span class="pill pill--ok">decidido</span></td><td>revalidação na origem (<a href="pendencias.html#p-frescor-de-preco-e-estoque-do-ll"><code>frescor-de-preco-e-estoque-do-ll</code></a>)</td></tr>
+            <tr><td><a href="#f12">F12 Checkout e grupo de pedido</a></td><td>9</td><td><span class="pill pill--info">a confirmar</span></td><td>selo do Atlas; contratos SQS; <a href="pendencias.html#p-comprador-no-ll"><code>comprador-no-ll</code></a></td></tr>
+            <tr><td><a href="#f13">F13 Reserva no seller</a></td><td>9, 10b</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato <code>ll-pedido-do-seller.md</code> (saldo e validade da reserva)</td></tr>
+            <tr><td><a href="#f14">F14 Pagamento</a></td><td>9b</td><td><span class="pill pill--ok">decidido</span></td><td>Private Label (<a href="pendencias.html#p-cartao-private-label"><code>cartao-private-label</code></a>)</td></tr>
+            <tr><td><a href="#f15">F15 Resgate de benefícios</a></td><td>11, 11b</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato <code>carteira-de-beneficios.md</code>; mudança no LL com aprovação</td></tr>
+            <tr><td><a href="#f16">F16 Confirmação e efeitos do pago</a></td><td>9, 10, 11</td><td><span class="pill pill--info">a confirmar</span></td><td>campos dos eventos de pagamento não definidos</td></tr>
+            <tr><td><a href="#f17">F17 Pacotes: faturado, enviado, entregue</a></td><td>10, 10b</td><td><span class="pill pill--info">a confirmar</span></td><td><code>pacoteId</code> sem id de pacote nem NF; conectores que detalham itens</td></tr>
+            <tr><td><a href="#f18">F18 Cancelamento</a></td><td>10c</td><td><span class="pill pill--info">a confirmar</span></td><td>capacidade de cancelar por conector</td></tr>
+            <tr><td><a href="#f19">F19 Devolução</a></td><td>10c</td><td><span class="pill pill--ok">decidido</span></td><td>regra de frete aguarda o jurídico</td></tr>
+            <tr><td><a href="#f20">F20 Estorno por componente</a></td><td>9b, 10c</td><td><span class="pill pill--info">a confirmar</span></td><td>estorno parcial com split na Pagar.me (premissa)</td></tr>
+            <tr><td><a href="#f21">F21 Acúmulo em três passos</a></td><td>10, 11, 11b</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato <code>carteira-de-beneficios.md</code>; mudança no Indica Rock</td></tr>
+            <tr><td><a href="#f22">F22 Promoções no carrinho</a></td><td>9, 11c</td><td><span class="pill pill--ok">decidido</span></td><td>quem cria (<a href="pendencias.html#p-papeis-do-backoffice"><code>papeis-do-backoffice</code></a>)</td></tr>
+            <tr><td><a href="#f23">F23 Cupom de boas-vindas</a></td><td>4c, 11c</td><td><span class="pill pill--ok">decidido</span></td><td>canal do push não definido</td></tr>
+            <tr><td><a href="#f24">F24 Cupom de indicação</a></td><td>11c</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato <code>indica-rock-cupom-de-indicacao.md</code></td></tr>
+            <tr><td><a href="#f25">F25 Favoritos, avise-me e vistos</a></td><td>8</td><td><span class="pill pill--ok">decidido</span></td><td>quem envia o aviso de volta do estoque</td></tr>
+            <tr><td><a href="#f26">F26 Régua transacional</a></td><td>10, 12</td><td><span class="pill pill--info">a confirmar</span></td><td>endpoint novo do Atlas para push; mapeamento fluxo → evento</td></tr>
+            <tr><td><a href="#f27">F27 Carrinho abandonado</a></td><td>9, 10</td><td><span class="pill pill--info">a confirmar</span></td><td>endpoint do Atlas; ligar exige aprovação (recurso pago)</td></tr>
+            <tr><td><a href="#f28">F28 Atendimento pela SmartNX</a></td><td>10</td><td><span class="pill pill--info">a confirmar</span></td><td>endpoint do Atlas que troca CPF por <code>documentRef</code></td></tr>
+            <tr><td><a href="#f29">F29 Conciliação e complemento de benefícios</a></td><td>9b</td><td><span class="pill pill--ok">decidido</span></td><td>tratamento do chargeback não definido</td></tr>
+            <tr><td><a href="#f30">F30 Cotação real de frete e fallback</a></td><td>6b, 9</td><td><span class="pill pill--ok">decidido</span></td><td>conflito: quem guarda a credencial do integrador</td></tr>
+            <tr><td><a href="#f31">F31 Observabilidade, alertas e monitor sintético</a></td><td>2, 13</td><td><span class="pill pill--ok">decidido</span></td><td><a href="pendencias.html#p-backend-de-observabilidade"><code>backend-de-observabilidade</code></a></td></tr>
+            <tr><td><a href="#f32">F32 Exportação ao data lake</a></td><td>13</td><td><span class="pill pill--info">a confirmar</span></td><td>contrato <code>data-lake.md</code> (5 perguntas ao time de dados)</td></tr>
+            <tr><td><a href="#f33">F33 Troca da aba do piloto</a></td><td>14</td><td><span class="pill pill--warn">pendente</span></td><td><a href="pendencias.html#p-checklist-de-paridade-com-a-mkplace"><code>checklist-de-paridade-com-a-mkplace</code></a>, <a href="pendencias.html#p-metricas-do-piloto"><code>metricas-do-piloto</code></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <svg><use href="#i-info"/></svg>
+        <div><p>Texto antigo do repositório diz "varejista" e <code>varejista_id</code>. Desde
+          <code>canal-e-o-dono-do-shop</code> (19/11/2026), leia <b>canal</b> e <code>canal_id</code>. Nos contratos com o
+          Atlas e o LL, <code>idvarejista</code> e <code>id_varejista</code> são o mesmo valor, guardado em
+          <code>canal.id_atlas</code>.</p></div>
+      </div>
+
+      <!-- ===================== ENTRADA ===================== -->
+      <h2 id="entrada">Entrada e canal</h2>
+
+      <section class="flow" id="f01">
+        <div class="flow__head"><span class="flow__id">F01</span><h3>Abertura da vitrine e resolução do canal</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>A aba Shop do Atlas (ponte v1) ou um navegador abre a vitrine com <code>?origem=&lt;idvarejista&gt;</code>.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>O <code>HostAdapter</code> detecta o host: ponte v1 ou navegador.</li>
+            <li>O <code>ResolvedorDeCanal</code> acha o canal por <code>canal.id_atlas</code>. Canal desconhecido ou inativo responde 403.</li>
+            <li><code>GET /vitrine/config</code>, em cache no CDN: tema, variantes, módulos, provedor de login e versão.</li>
+            <li>No Atlas, o tema vem de <code>app.getTheme</code>; fora dele, da config, no mesmo formato.</li>
+            <li>Ação que depende da ponte (compartilhar, fechar, abrir URL externa) só aparece se <code>app.getCapabilities</code> listar o comando.</li>
+            <li>As seções da página (feed, vitrines, banners) vêm do servidor.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum evento de domínio. Eventos de produto vão pelo coletor do Atlas (<a href="#f31">F31</a>).</dd>
+          <dt>Estado resultante</dt><dd>Sessão anônima: feed, busca e produto abertos. Carrinho anônimo por cookie HttpOnly de dispositivo. Sem ponte, a vitrine anônima funciona e o login avisa que não está disponível.</dd>
+          <dt>Phase</dt><dd>3 (canal), 4 (anônimo e ponte), 4b (configuração da vitrine).</dd>
+          <dt>Decisões</dt><dd><code>canal-e-o-dono-do-shop</code>, <code>varejista-do-atlas-e-rls</code>, <code>vitrine-unica-por-configuracao</code>, <code>ponte-do-atlas-v1</code>, <code>login-pelo-partner-handoff-do-atlas</code>, <code>piloto-encantech-shop-no-atlas</code>.</dd>
+          <dt>Contrato</dt><dd>Ponte do Atlas v1, <span class="pill pill--ok">confirmada em 04/11/2026</span>. Não tem arquivo no Rock Mall; a cópia viva está no Indica Rock (<code>rock-mgm-core-api/.rock-pilot/contexto/contratos/atlas-bridge.md</code>).</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-personalizacao-dos-varejos-grandes"><code>personalizacao-dos-varejos-grandes</code></a> define o primeiro catálogo de variantes.
+            <span class="pill pill--warn">lacuna</span> schema de <code>GET /vitrine/config</code> (só os grupos estão escritos);
+            meta de primeira tela ainda sem decisão; a Phase 4 lista "voltar" entre as capacidades da ponte, mas a ponte v1 não tem <code>back</code>, só <code>nav.closeWebview</code>.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f02">
+        <div class="flow__head"><span class="flow__id">F02</span><h3>Feed e API de ofertas</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O serviço do feed (hoje a MKPLACE, depois o <code>rock-infinite-feed</code>) ou a Home do Atlas pede ofertas; a vitrine mostra um card de oferta.</dd>
+          <dt>Chamadas</dt><dd>API de ofertas, servidor a servidor, por canal, sem dado pessoal, com cache curto: ofertas por id em lote (preço, de/por, disponibilidade, imagem, link da PDP, deeplink de compra) e itens de coleção (oferta relâmpago, vitrines). Rota e formato não definidos.</dd>
+          <dt>Eventos</dt><dd>Nenhum definido. Clique e conversão com origem e UTM vão pelo coletor do Atlas.</dd>
+          <dt>Estado resultante</dt><dd>O card mostra o preço consultado na hora. Card sem oferta some ou avisa antes do clique; nunca leva a 404.</dd>
+          <dt>Phase</dt><dd>8. O feed infinito em si segue com a MKPLACE.</dd>
+          <dt>Decisões</dt><dd><code>api-de-ofertas-para-o-feed</code>, <code>feed-pelo-rock-infinite-feed</code>, <code>nada-de-404-seco</code>, <code>oferta-eleita-por-menor-preco-final</code>.</dd>
+          <dt>Contrato</dt><dd><span class="pill pill--warn">lacuna</span> não há arquivo em <code>contratos/</code>.</dd>
+          <dt>Em aberto</dt><dd>Quem renderiza o feed no piloto: <code>feed-pelo-rock-infinite-feed</code> parte do <code>rock-infinite-feed</code>, cujo código não foi encontrado, e a Phase 8 diz que o feed segue com a MKPLACE. Hoje o <code>rock-infinite-feed</code> guarda preço fixo no post (<code>ProductInfo.price</code>).</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f03">
+        <div class="flow__head"><span class="flow__id">F03</span><h3>Onboarding e aceite</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Sessão identificada de quem ainda não é cliente do Shop naquele canal, ou documento com versão nova marcada "exige aceite".</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Toda rota identificada fora do onboarding responde <code>cadastro_pendente</code>, com o que mostrar.</li>
+            <li>A vitrine mostra a parte obrigatória (apresentação, regras, termos de uso, política de privacidade, autorização de uso dos dados do superapp) e o opt-in de comunicações, separado e opcional.</li>
+            <li>O app envia o aceite com a versão que mostrou. Versão diferente da vigente responde "mudou" e reabre a tela.</li>
+            <li>A API grava o histórico, cria o cliente do Shop e grava <code>cliente.cadastrado</code> na outbox, na mesma operação. Aceitar duas vezes não cria dois clientes nem dois eventos.</li>
+            <li>Depois do aceite, <code>POST /partner-profiles/resolve</code> (nome a combinar) no Core do Atlas preenche o livro de endereços e o contato. Sem esse contrato, a pessoa digita.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd><code>cliente.cadastrado</code>, que dispara o cupom de boas-vindas (<a href="#f23">F23</a>).</dd>
+          <dt>Estado resultante</dt><dd>Cliente do Shop no canal. Histórico de aceite que só cresce (<code>documentRef</code>, canal, documento, versão, hash, quando, versão do app), sem CPF. Opt-in alterável no perfil; "Sair do Shop" revoga o aceite e os pedidos em andamento seguem.</dd>
+          <dt>Phase</dt><dd>4c. Os documentos são cadastrados no backoffice na Phase 12.</dd>
+          <dt>Decisões</dt><dd><code>onboarding-com-aceite-no-primeiro-acesso</code>, <code>termos-por-varejista-pelo-juridico-da-rock</code>, <code>dados-do-superapp-no-shop</code>, <code>perfil-do-atlas-para-o-shop</code>, <code>livro-de-enderecos-no-rock-mall</code>.</dd>
+          <dt>Contrato</dt><dd><code>atlas-perfil-e-loja-para-o-shop.md</code>, <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd>Texto dos termos, com o jurídico da Rock. Se o Atlas exige consentimento próprio para entregar o perfil (pergunta 1 do contrato).
+            <span class="pill pill--warn">lacuna</span> formato de <code>cadastro_pendente</code> e de "mudou"; payload de <code>cliente.cadastrado</code>; prazo legal de retenção depois de "Sair do Shop"; quais campos do perfil o Rock Mall guarda (o contrato diz que grava no cadastro; <code>destinatario-e-variaveis-da-regua</code> diz que o e-mail não é guardado).</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f04">
+        <div class="flow__head"><span class="flow__id">F04</span><h3>Login pelo partner handoff</h3><span class="pill pill--warn">pendente</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Uma ação que precisa de identidade. A vitrine só pede login quando precisa.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Ponte: <code>auth.getHandoffCode</code> devolve <code>{code, expiresAt, target}</code>, de uso único, com cerca de 60 s.</li>
+            <li>API: <code>POST /api/partner-login-codes/exchange</code> no Core do Atlas, com <code>{"code"}</code> e a <code>x-partner-key</code> do alvo <code>shop</code>.</li>
+            <li>Valida o <code>identityToken</code> HS256 (<code>iss</code>, <code>aud</code>, <code>exp</code>, <code>jti</code> único). Código reutilizado, expirado ou de outro canal é recusado.</li>
+            <li>Abre sessão própria curta em cookie HttpOnly, com <code>sub</code> = <code>documentRef</code>.</li>
+            <li><code>replaceState</code> tira o código da URL.</li>
+            <li>A renovação é silenciosa, por um código novo; a sessão não vence no meio da compra.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum de domínio. Falha de handoff ou de sessão é um alerta da lista fechada (<a href="#f31">F31</a>).</dd>
+          <dt>Estado resultante</dt><dd>Sessão identificada. O carrinho anônimo é somado ao da pessoa, respeitando os limites. Quem não é cliente do canal segue para <a href="#f03">F03</a>. Só <code>api/src/auth/**</code> lê cookie e token.</dd>
+          <dt>Phase</dt><dd>4.</dd>
+          <dt>Decisões</dt><dd><code>login-pelo-partner-handoff-do-atlas</code>, <code>autenticacao-do-shop-igual-ao-mgm</code>, <code>ponte-do-atlas-v1</code>, <code>carrinho-no-servidor</code>.</dd>
+          <dt>Contrato</dt><dd>Partner handoff do Atlas, <span class="pill pill--ok">confirmado em 03/11/2026</span> e em uso no Indica Rock. O registro do Rock Mall como parceiro do alvo <code>shop</code> está <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a> trava o login real. <a href="pendencias.html#p-login-dos-apps-proprios"><code>login-dos-apps-proprios</code></a> trata o outro provedor de identidade, fora do piloto.
+            <span class="pill pill--warn">lacuna</span> duração da sessão ("curta", sem número).</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f05">
+        <div class="flow__head"><span class="flow__id">F05</span><h3>Cadastro do canal</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>A operação da Rock, com alcance <code>plataforma</code>, abre um Shop para um canal.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Uma CLI cria o <code>canal</code> com <code>slug</code>, nome e <code>id_atlas</code>. Depois, pelo backoffice (Phase 12).</li>
+            <li>O canal do LL é achado pelo mesmo valor: <code>GET /v1/channels/idVarejista/{id}</code>, sem de-para.</li>
+            <li>A configuração por canal tem vigência. <code>copiar --de --para</code> copia configuração sem levar dado de um canal para outro.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum definido. A mudança fica no <code>audit_log</code>.</dd>
+          <dt>Estado resultante</dt><dd>Um canal é um Shop, sem tabela de lojas. Trocar o <code>id_atlas</code> de um canal já vinculado é recusado. A lista de sellers do canal começa vazia (<a href="#f08">F08</a>).</dd>
+          <dt>Phase</dt><dd>3 (CLI), 12 (tela).</dd>
+          <dt>Decisões</dt><dd><code>cadastro-do-varejista</code>, <code>canal-e-o-dono-do-shop</code>, <code>um-shop-por-varejista</code>, <code>bandeira-fora-do-modelo</code>, <code>uma-celula-em-pool</code>, <code>sellers-por-canal-pela-rock</code>, <code>acesso-ao-backoffice-por-alcance-e-papel</code>.</dd>
+          <dt>Contrato</dt><dd>Canal por varejista no LL (<code>generateNewChannel</code>, <code>idVarejista</code>, em <code>ll_configuracoes</code>): existe hoje. Só está citado no <code>contratos/README.md</code>, sem arquivo próprio.</dd>
+          <dt>Em aberto</dt><dd>A tela depende da Phase 12, bloqueada por <a href="pendencias.html#p-backoffice-unificado"><code>backoffice-unificado</code></a> e <a href="pendencias.html#p-papeis-do-backoffice"><code>papeis-do-backoffice</code></a>; <a href="pendencias.html#p-admin-do-shop-no-custom"><code>admin-do-shop-no-custom</code></a> discute onde ficam tema e textos.
+            <span class="pill pill--warn">lacuna</span> <code>cadastro-do-varejista</code> ainda diz que app, web e feed são dado de configuração; <code>canal-e-o-dono-do-shop</code>, do mesmo dia, tira os três do modelo.</dd>
+        </dl>
+      </section>
+
+      <!-- ===================== CATÁLOGO ===================== -->
+      <h2 id="catalogo">Catálogo, sellers e busca</h2>
+
+      <section class="flow" id="f06">
+        <div class="flow__head"><span class="flow__id">F06</span><h3>Busca diária do catálogo</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Agenda, uma vez por dia.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>O adaptador <code>FonteDeCatalogo</code> lê o MySQL e o PostgreSQL do <code>ll_produtos</code>, só com SELECT, de preferência na réplica.</li>
+            <li>Resolve o seller por <code>seller_uuid</code> ou por <code>brand.partner = sellers.name</code>.</li>
+            <li>Normaliza as dimensões.</li>
+            <li>Agrupa por EAN válido.</li>
+            <li>Faz upsert idempotente, com a origem em <code>referencia_externa</code>.</li>
+            <li>Classifica: de-para da categoria de origem, herança pelo EAN, fila "a classificar". Marca nova vai para a fila de marcas.</li>
+            <li>Seller ou loja nova entra como <code>novo</code>. O que sumiu do LL fica indisponível.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Relatório por execução (lidos, criados, alterados, indisponíveis, rejeitados) e relatório de SKUs sem dimensão real por seller. O que mudou vai ao índice (<a href="#f09">F09</a>). Falha da leitura é um alerta da lista fechada.</dd>
+          <dt>Estado resultante</dt><dd>Produtos e ofertas espelhados no Rock Mall. Produto sem classificação fica fora da vitrine.</dd>
+          <dt>Phase</dt><dd>5.</dd>
+          <dt>Decisões</dt><dd><code>catalogo-lido-do-banco-do-ll</code> (revisa <code>catalogo-pelo-hub-do-ll</code>), <code>matching-por-ean-na-v1</code>, <code>dimensoes-normalizadas-na-ingestao</code>, <code>taxonomia-propria-do-rock-mall</code>, <code>categorias-marcas-e-sellers-no-rock-mall</code>, <code>primeira-arvore-de-categorias</code>, <code>seller-manual-fora-do-piloto</code>, <code>ll-e-a-rock</code>.</dd>
+          <dt>Contrato</dt><dd>Nenhum: é leitura do banco. <code>ll-envio-diario.md</code> está <span class="pill pill--mute">substituído</span> segundo o <code>contratos/README.md</code>, mas o cabeçalho do arquivo ainda diz "a confirmar".</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-curadoria-de-sellers-por-varejista"><code>curadoria-de-sellers-por-varejista</code></a> (lista real e conector de cada seller, para a carga inicial).
+            Já respondidas por decisão, com arquivo aberto: <a href="pendencias.html#p-hub-rock-no-ll"><code>hub-rock-no-ll</code></a>, <a href="pendencias.html#p-modelo-de-consumo-do-ll"><code>modelo-de-consumo-do-ll</code></a>, <a href="pendencias.html#p-matching-de-produto-entre-sellers"><code>matching-de-produto-entre-sellers</code></a>.
+            <span class="pill pill--warn">lacuna</span> "vendável" (produto ativo de loja ativa) é proposta, não confirmada no LL; taxa de mudança diária do catálogo sem registro; sem tombstone no LL (estoque 0 ou <code>isActive=false</code>).</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f07">
+        <div class="flow__head"><span class="flow__id">F07</span><h3>Preço e estoque pelo hub <code>rock-mall</code></h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O seller atualiza preço ou estoque no <code>ll_integracoes</code>, e o LL grava uma linha <code>PENDING</code> em <code>product_channel_sync</code> para o hub <code>rock-mall</code>.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>No LL, a rotina de 3 min <code>processChannelSync</code> pega até 7.000 linhas <code>PENDING</code> e despacha <code>SendPriceStockByChannel</code>.</li>
+            <li><code>RockMallHubService.updatePriceAndStock</code> chama <code>POST /integracoes/ll/preco-estoque</code> com <code>{"itens": […]}</code>: <code>syncId</code> (chave de idempotência), <code>productUuid</code>, <code>estoque</code>, <code>preco</code>, <code>precoBase</code>, <code>alteradoEm</code>. Lote de até 500 itens (premissa).</li>
+            <li>Assinatura no cabeçalho <code>x-rockmall-assinatura</code> (HMAC-SHA256 sobre <code>t</code> e o corpo bruto), janela de ±300 s, dois <code>v1</code> aceitos na troca de segredo.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Resposta 200 com <code>aplicados</code>, <code>ignorados</code> e <code>recusados</code>; o LL marca <code>SUCCESS</code> ou <code>ERROR</code> por linha. 401, 400, 5xx ou timeout marcam o lote todo como <code>ERROR</code>, e a busca diária corrige. Lote com erro é alerta.</dd>
+          <dt>Estado resultante</dt><dd>Oferta atualizada, em centavos. Item com <code>alteradoEm</code> mais antigo ou fora da curadoria é ignorado. O índice de busca reflete a mudança em segundos.</dd>
+          <dt>Phase</dt><dd>5 (endpoint no Rock Mall), 5b (lado do LL).</dd>
+          <dt>Decisões</dt><dd><code>preco-e-estoque-pelo-hub-do-ll</code>, <code>todo-produto-vendavel-no-hub-rock-mall</code>, <code>preco-por-canal-so-por-promocao</code>.</dd>
+          <dt>Contrato</dt><dd><code>ll-hub-rock-mall.md</code>, proposta, <span class="pill pill--info">a confirmar</span>. Mudança no <code>ll_itau_shop</code> precisa de aprovação.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-frescor-de-preco-e-estoque-do-ll"><code>frescor-de-preco-e-estoque-do-ll</code></a> (respondida em parte); <a href="pendencias.html#p-seguranca-das-integracoes-do-ll"><code>seguranca-das-integracoes-do-ll</code></a>.
+            <span class="pill pill--warn">lacuna</span> se <code>ERROR</code> volta a <code>PENDING</code> no LL; URL e segredo por ambiente (sdbox, DEV, PROD); se o <code>hub_syncs</code> já aplica o percentual de <code>brand.price</code>.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f08">
+        <div class="flow__head"><span class="flow__id">F08</span><h3>Cadastro de seller, aprovação e sellers por canal</h3><span class="pill pill--warn">pendente</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Operador de alcance <code>plataforma</code> cadastra ou edita um seller no backoffice; a operação da Rock aprova e monta a lista de cada canal.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li><code>POST /v1/sellers</code> ou <code>PATCH /v1/sellers/{id}</code> no <code>ll_produtos</code>, com HMAC do corpo e <code>Idempotency-Key</code> igual ao id do pedido de cadastro. Credenciais do conector passam sem ser gravadas, logadas ou devolvidas.</li>
+            <li>Resposta 201 com <code>sellerId</code>, <code>lojaId</code> e o estado do conector (<code>conectado</code> ou <code>pendente</code>). Erros 400, 401, 409, 422.</li>
+            <li>O Rock Mall cria o espelho na hora, como <code>novo</code>, com os ids em <code>referencia_externa</code>; a loja já sai ligada ao hub em <code>brands_hubs</code>.</li>
+            <li>Aprovação global: <code>novo</code> → <code>ativo</code> ou <code>pausado</code>.</li>
+            <li>Por canal: incluir ou tirar o seller da lista do canal. Só o alcance <code>plataforma</code> faz isso.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum definido. Trilha de quem cadastrou e de quem mudou a lista.</dd>
+          <dt>Estado resultante</dt><dd>Efeito imediato em vitrine, busca e feed. No carrinho, item de seller pausado ou tirado do canal fica "indisponível", com "trocar de vendedor". Pedido pago segue.</dd>
+          <dt>Phase</dt><dd>5 (status), 5b (endpoints no LL), 7 (filtro na busca), 12 (telas).</dd>
+          <dt>Decisões</dt><dd><code>seller-cadastrado-no-ll</code>, <code>cadastro-de-seller-pelo-backoffice-no-ll</code>, <code>endpoint-de-seller-na-api-de-produtos</code>, <code>curadoria-de-sellers-no-rock-mall</code>, <code>sellers-por-canal-pela-rock</code>, <code>seller-manual-fora-do-piloto</code>, <code>acesso-ao-backoffice-por-alcance-e-papel</code>.</dd>
+          <dt>Contrato</dt><dd><code>ll-cadastro-de-seller.md</code>, proposta, <span class="pill pill--info">a confirmar</span>. O endpoint não existe hoje.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-onboarding-de-conector-por-api"><code>onboarding-de-conector-por-api</code></a> trava o "Pronto quando" de cadastro da 5b. A tela depende da Phase 12 (<a href="pendencias.html#p-backoffice-unificado"><code>backoffice-unificado</code></a>, <a href="pendencias.html#p-papeis-do-backoffice"><code>papeis-do-backoffice</code></a>). <a href="pendencias.html#p-sellers-do-encantech-shop"><code>sellers-do-encantech-shop</code></a>.
+            <span class="pill pill--warn">lacuna</span> nome do cabeçalho de data da assinatura; corpo e resposta do <code>PATCH</code>; o contrato aceita conector <code>manual</code>, que <code>seller-manual-fora-do-piloto</code> tira do piloto; status da loja separado do seller não está modelado.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f09">
+        <div class="flow__head"><span class="flow__id">F09</span><h3>Busca e indexação</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Um lote do hub (<a href="#f07">F07</a>) ou a busca diária (<a href="#f06">F06</a>) muda ofertas; uma pessoa, anônima ou não, busca.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Do Postgres para o Typesense, import <code>action=update</code> só do que mudou. Rebuild só para recuperação.</li>
+            <li>A consulta passa pela porta <code>MotorDeBusca</code>. O adaptador aplica canal, sellers do canal e categorias bloqueadas antes do ranking.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>"Busca sem resultado" é medida. Memória do Typesense é alerta da lista fechada.</dd>
+          <dt>Estado resultante</dt><dd>A busca reflete preço e estoque em segundos. A busca nunca autoriza preço nem estoque no carrinho.</dd>
+          <dt>Phase</dt><dd>7.</dd>
+          <dt>Decisões</dt><dd><code>motor-de-busca-typesense</code> (revista por <code>infra-em-ecs</code>: ECS no lugar de EKS), <code>categorias-bloqueadas-por-canal</code>, <code>sellers-por-canal-pela-rock</code>, <code>categorias-marcas-e-sellers-no-rock-mall</code>.</dd>
+          <dt>Contrato</dt><dd>Interno, sem contrato com outro time.</dd>
+          <dt>Em aberto</dt><dd>Quem edita sinônimos e categorias bloqueadas (<a href="pendencias.html#p-papeis-do-backoffice"><code>papeis-do-backoffice</code></a>). Subir o cluster é deploy compartilhado e precisa de aprovação.
+            <span class="pill pill--warn">lacuna</span> meta de p95 só depois do spike; "regiões atendidas" no índice supõe uma área de atendimento que o LL não entrega; "bloquear a categoria bloqueia as filhas" é proposta.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f10">
+        <div class="flow__head"><span class="flow__id">F10</span><h3>Oferta eleita e estimativa de frete</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Card, página de produto ou carrinho, com o CEP do livro de endereços, o CEP digitado ou nenhum.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Consulta à tabela aprendida (seller × faixa de CEP × faixa de peso × modalidade), sem chamar o integrador. SKU com dimensão <code>padrao</code> ou <code>suspeita</code> não estima.</li>
+            <li>Oferta eleita: menor preço final (preço com promoção + frete estimado). Sem CEP, menor preço com promoção. Desempate por menor prazo e depois por seller em ordem fixa.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>O motivo da escolha fica registrado com a versão da regra.</dd>
+          <dt>Estado resultante</dt><dd>A página de produto mostra a oferta eleita e "outros vendedores". Sem cobertura ou com seller instável: "frete calculado no checkout", e o item não sai.</dd>
+          <dt>Phase</dt><dd>6 (oferta), 6b (motor de frete).</dd>
+          <dt>Decisões</dt><dd><code>oferta-eleita-por-menor-preco-final</code>, <code>produto-e-oferta-separados</code>, <code>motor-de-frete-no-rock-mall</code>, <code>tabela-de-frete-aprendida</code>, <code>varias-modalidades-de-frete</code>, <code>frete-gratis-como-desconto-configuravel</code>, <code>cep-pelo-endereco-do-cliente</code>.</dd>
+          <dt>Contrato</dt><dd>Interno.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> o "Pronto quando" da Phase 6 diz que CEP fora da área tira a oferta do seller; <code>motor-de-frete-no-rock-mall</code> diz que mostra "frete calculado no checkout". Qual é a "ordem fixa" do desempate. Preço por loja, canal e região em <code>produto-e-oferta-separados</code> e <code>escopo-vitrine-e-catalogo</code> × <code>preco-por-canal-so-por-promocao</code>.</dd>
+        </dl>
+      </section>
+
+      <!-- ===================== COMPRA ===================== -->
+      <h2 id="compra">Carrinho, checkout e pagamento</h2>
+
+      <section class="flow" id="f11">
+        <div class="flow__head"><span class="flow__id">F11</span><h3>Carrinho e endereço</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Adicionar, alterar ou abrir o carrinho, com ou sem login.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Adicionar ou alterar com quantidade absoluta por oferta, idempotente, chave única (carrinho, oferta). O dono vem só da sessão, nunca do corpo.</li>
+            <li>Na leitura: compara o preço guardado com o vivo (de/para), marca indisponíveis, soma por seller com o frete estimado (<a href="#f10">F10</a>) e pede ao motor as promoções (<a href="#f22">F22</a>).</li>
+            <li>CEP: endereço do livro → CEP digitado → "informe seu CEP". Nunca um CEP padrão. O CEP é conferido no servidor (ViaCEP e BrasilAPI, uma reserva da outra).</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Carrinho parado vira ação de carrinho abandonado (<a href="#f27">F27</a>).</dd>
+          <dt>Estado resultante</dt><dd>Carrinho no servidor, por pessoa e canal. Limite padrão de 10 unidades por oferta; itens e valor por pedido limitados por canal. Expira em 60 dias (pessoa) ou 7 (anônimo). Item indisponível não some: fica marcado, com "remover" ou "trocar de vendedor".</dd>
+          <dt>Phase</dt><dd>9 (frete estimado da 6b, promoções da 11c).</dd>
+          <dt>Decisões</dt><dd><code>carrinho-no-servidor</code> (ordem do CEP revista por <code>cep-pelo-endereco-do-cliente</code> em 19/11), <code>cep-pelo-endereco-do-cliente</code>, <code>livro-de-enderecos-no-rock-mall</code>, <code>produto-e-oferta-separados</code>.</dd>
+          <dt>Contrato</dt><dd>Interno.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-frescor-de-preco-e-estoque-do-ll"><code>frescor-de-preco-e-estoque-do-ll</code></a>: como o carrinho "revalida na origem" e qual a idade máxima do preço.
+            <span class="pill pill--warn">lacuna</span> valores padrão dos limites de itens e de valor por pedido. O passo "loja selecionada no app" de <code>carrinho-no-servidor</code> foi retirado em 19/11.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f12">
+        <div class="flow__head"><span class="flow__id">F12</span><h3>Checkout e grupo de pedido</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O cliente finaliza o carrinho. A chamada é idempotente por carrinho; preço que mudou exige novo aceite.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Cotação real por seller e escolha da modalidade (<a href="#f30">F30</a>).</li>
+            <li>Selo do documento: <code>POST /api/partner-identities/seal</code> (nome a confirmar) no Core do Atlas, com <code>documentRef</code>, canal, <code>grupoPedidoId</code> e destinatários <code>ll</code> e <code>pagamento</code>. O Rock Mall não abre o selo.</li>
+            <li>Numa transação: grupo, um pedido por seller, reserva do cupom, rateio por item, <code>split_percent</code> e recebedor congelados, e na outbox <code>pagamento.solicitar</code> e <code>pedido_seller.reservar</code> (e <code>resgate.reservar</code>, na Phase 11).</li>
+            <li>Resposta HTTP 202.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Comandos SQS <code>pagamento.solicitar</code>, <code>pedido_seller.reservar</code>, <code>resgate.reservar</code>, no envelope comum (<code>id</code>, <code>tipo</code>, <code>versao</code>, <code>ocorridoEm</code>, <code>canalId</code>, <code>idVarejistaAtlas</code>, <code>grupoPedidoId</code>, <code>pedidoSellerId</code>, <code>correlacaoId</code>, <code>dados</code>).</dd>
+          <dt>Estado resultante</dt><dd>Grupo em <code>aguardando_pagamento</code>. O pedido copia o endereço salvo, no servidor.</dd>
+          <dt>Phase</dt><dd>9 (rateio e split congelado na 9b; resgate na 11).</dd>
+          <dt>Decisões</dt><dd><code>pagamento-por-eventos-no-sqs</code>, <code>cobranca-unica-com-split</code>, <code>idempotencia-e-ordem-das-mensagens-sqs</code>, <code>documento-selado-pelo-atlas</code>, <code>reserva-de-estoque-no-pedido-pendente</code>, <code>split-e-livro-do-pedido-de-seller</code>, <code>pagamento-proprio-ate-o-time-de-pagamento</code>, <code>resgate-orquestrado-pelo-rock-mall</code>. <code>checkout-do-time-de-checkout-e-transacao</code> (06/11) foi revista por elas.</dd>
+          <dt>Contrato</dt><dd><code>checkout-handoff.md</code>, <code>ll-pedido-do-seller.md</code> e <code>atlas-selo-do-documento.md</code>, todos <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-fronteira-com-o-checkout"><code>fronteira-com-o-checkout</code></a> (absorvida em parte); <a href="pendencias.html#p-comprador-no-ll"><code>comprador-no-ll</code></a>. Selo: o Core guarda o CPF ligado ao <code>documentRef</code>? Onde ficam as chaves públicas? Nome, e-mail e telefone para o antifraude vêm no selo?
+            <span class="pill pill--warn">lacuna</span> o fluxo do resgate diz que o pagamento só é pedido com a reserva de benefício confirmada; o checkout grava <code>resgate.reservar</code> e <code>pagamento.solicitar</code> na mesma outbox. A ordem não está escrita. Grafia do <code>documentRef</code>: <code>v1.</code> no token, <code>v1:</code> no exemplo do selo. SQS local a decidir.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f13">
+        <div class="flow__head"><span class="flow__id">F13</span><h3>Reserva no seller</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O grupo entra em <code>aguardando_pagamento</code>.</dd>
+          <dt>Chamadas</dt><dd><code>pedido_seller.reservar</code> na fila <code>rock-mall-para-ll-pedidos</code>: seller, itens (<code>external_sku</code>, quantidade, preço unitário), frete da cotação congelada (valor, modalidade, id do serviço, prazo; o LL não recota), endereço, <code>reservaValidaAte</code> (no mínimo o prazo do pagamento) e comprador (<code>documentRef</code> e selo).</dd>
+          <dt>Eventos</dt><dd>Na fila <code>ll-pedidos-para-rock-mall</code>: <code>pedido_seller.reservado</code>, <code>pedido_seller.recusado_pelo_seller</code>, <code>pedido_seller.reserva_expirada</code>.</dd>
+          <dt>Estado resultante</dt><dd>Pedido de seller reservado. Recusa de um seller cancela só aquele pedido; se todos recusam, sai <code>pagamento.cancelar</code>.</dd>
+          <dt>Phase</dt><dd>9 (Rock Mall), 10b (consumidor no LL).</dd>
+          <dt>Decisões</dt><dd><code>reserva-de-estoque-no-pedido-pendente</code>, <code>pedido-do-seller-por-endpoint-novo-e-sqs</code>, <code>idempotencia-e-ordem-das-mensagens-sqs</code>, <code>documento-selado-pelo-atlas</code>.</dd>
+          <dt>Contrato</dt><dd><code>ll-pedido-do-seller.md</code>, proposta, <span class="pill pill--info">a confirmar</span>. Mudança no <code>ll_itau_shop</code> precisa de aprovação.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-comprador-no-ll"><code>comprador-no-ll</code></a>; <a href="pendencias.html#p-seguranca-das-integracoes-do-ll"><code>seguranca-das-integracoes-do-ll</code></a>. Perguntas do contrato: onde fica o saldo da reserva lógica e quem desconta do estoque do hub; validade da reserva por conector; consumidor no <code>ll_pedidos</code> ou no <code>ll_integracoes</code>.
+            <span class="pill pill--warn">lacuna</span> recusa de um só seller antes do <code>pago</code>: o contrato diz "pede estorno parcial", mas antes da captura não há o que estornar, e o ajuste do valor autorizado não está descrito.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f14">
+        <div class="flow__head"><span class="flow__id">F14</span><h3>Pagamento (cartão, Pix, dois meios, Private Label)</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O módulo de pagamento (pacote isolado <code>api/src/pagamento/**</code>) consome <code>pagamento.solicitar</code>. A tela de pagamento fica na vitrine.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Cartão: tokenizado no navegador → autorização na Pagar.me v5 com <code>Idempotency-Key</code> → antifraude Konduto → captura com o estoque reservado. Recusa do antifraude cancela a autorização.</li>
+            <li>Pix: antifraude leve opcional → QR com validade.</li>
+            <li>Dois meios (dois cartões, ou cartão e Pix): uma cobrança com dois pagamentos, tudo ou nada. Cartão e Pix: pré-autoriza o cartão e captura quando o Pix cai. Valor mínimo por canal, total e por meio, conferido antes de criar a cobrança.</li>
+            <li>Private Label: barramento único (autorizar, capturar, cancelar, estornar parcial, consultar), com adaptadores DMCard e RPE.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Na fila <code>pagamento-para-rock-mall</code>: <code>pagamento.pendente</code> (revisão manual do antifraude ou Pix gerado), <code>pagamento.pago</code>, <code>pagamento.recusado</code>, <code>pagamento.expirado</code>.</dd>
+          <dt>Estado resultante</dt><dd><code>pago</code>, <code>recusado</code> ou <code>expirado</code>. Em revisão manual, o grupo segue em <code>aguardando_pagamento</code> até a validade da autorização. O front só acompanha o status; nunca confirma. Sem evento até <code>expiraEm</code> mais a margem, o Rock Mall consulta o status (premissa: <code>GET /pagamentos/{grupoPedidoId}</code>).</dd>
+          <dt>Phase</dt><dd>9b.</dd>
+          <dt>Decisões</dt><dd><code>pagamento-proprio-ate-o-time-de-pagamento</code>, <code>pagamento-em-pacote-isolado</code>, <code>contas-de-pagamento-do-ll</code>, <code>meios-de-pagamento-do-shop</code>, <code>tela-de-pagamento-na-vitrine</code>, <code>cartao-autoriza-antifraude-captura</code>, <code>dois-meios-de-pagamento</code>, <code>barramento-de-private-label</code>, <code>cobranca-unica-com-split</code>.</dd>
+          <dt>Contrato</dt><dd><code>checkout-handoff.md</code>, <span class="pill pill--info">a confirmar</span>. Até o time de pagamento assumir, o outro lado é o módulo da Phase 9b. Credencial real e deploy precisam de aprovação.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-cartao-private-label"><code>cartao-private-label</code></a>; <a href="pendencias.html#p-fronteira-com-o-checkout"><code>fronteira-com-o-checkout</code></a>; <a href="pendencias.html#p-seguranca-das-integracoes-do-ll"><code>seguranca-das-integracoes-do-ll</code></a> (o <code>transactionRefund</code> sem autenticação usa a mesma conta Pagar.me).
+            <span class="pill pill--warn">lacuna</span> dois pagamentos no mesmo pedido na Pagar.me v5 é premissa; validade do Pix e da autorização, e a margem do <code>expiraEm</code>, sem número; campos de <code>dados</code> dos eventos não especificados; nenhum comando avisa o pagamento de que as reservas foram feitas antes da captura.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f15">
+        <div class="flow__head"><span class="flow__id">F15</span><h3>Resgate de benefícios</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O cliente escolhe usar saldo de pontos ou cashback no pagamento.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li><code>GET</code> de saldo no hub de carteiras (<code>ll_processamento_canais</code>), servidor a servidor, por programa e comprador (<code>documentRef</code> e selo). Devolve saldo em unidades inteiras, cotação e capacidades (<code>reservaNativa</code>, <code>devolucaoParcial</code>, <code>estornoDeProvisao</code>). Sem a capacidade necessária, o resgate não é oferecido.</li>
+            <li>Preço em unidades e conversão para centavos calculados no servidor; a conversão do app é ignorada.</li>
+            <li><code>resgate.reservar</code> (unidades, centavos, <code>reservaValidaAte</code>, rateio por item) na fila <code>rock-mall-para-carteiras</code>.</li>
+            <li>Com a reserva confirmada, sai <code>pagamento.solicitar</code> do restante em dinheiro.</li>
+            <li><code>pago</code> → <code>resgate.confirmar</code>. Recusado, expirado ou cancelado → <code>resgate.devolver</code>; estorno de item → <code>resgate.devolver</code> parcial com <code>solicitacaoId</code>.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Na fila <code>carteiras-para-rock-mall</code>: <code>resgate.reservado</code>, <code>resgate.recusado</code>, <code>resgate.confirmado</code>, <code>resgate.devolvido</code>. Erro técnico do parceiro é retentativa, não evento.</dd>
+          <dt>Estado resultante</dt><dd><code>resgate.recusado</code> antes do pagamento cancela o grupo ou pede outro meio. O restante nunca é cobrado sem reserva confirmada. No piloto, um programa no resgate. O acerto de quem banca fica com o financeiro, fora do fluxo.</dd>
+          <dt>Phase</dt><dd>11 (Rock Mall), 11b (hub no LL).</dd>
+          <dt>Decisões</dt><dd><code>resgate-orquestrado-pelo-rock-mall</code>, <code>varios-programas-por-pedido</code>, <code>carteiras-externas-pelo-ll-processamento-canais</code>, <code>rokiz-no-hub-de-carteiras</code>, <code>capacidades-da-carteira-por-integrador</code>, <code>beneficio-acertado-pelo-financeiro</code>.</dd>
+          <dt>Contrato</dt><dd><code>carteira-de-beneficios.md</code>, <span class="pill pill--info">a confirmar</span>. Mudança no LL precisa de aprovação.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-giftback-por-baixo"><code>giftback-por-baixo</code></a>. Perguntas do contrato: a cotação do resgate segue a cascata ou é única por programa; comportamento com capacidade desligada (sem <code>devolucaoParcial</code>, não oferecer resgate em pedido com mais de um seller é premissa).
+            <span class="pill pill--warn">lacuna</span> rota do <code>GET</code> de saldo; ordem entre resgate e pagamento (ver <a href="#f12">F12</a>).</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f16">
+        <div class="flow__head"><span class="flow__id">F16</span><h3>Confirmação e efeitos do pago</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd><code>pagamento.pago</code> aplicado, com a <code>versao</code> em sequência.</dd>
+          <dt>Chamadas</dt><dd>Pela outbox: <code>pedido_seller.confirmar</code>, <code>resgate.confirmar</code>, <code>acumulo.provisionar</code> e os eventos para a régua. No caminho contrário, <code>pagamento.recusado</code> ou <code>pagamento.expirado</code> geram <code>pedido_seller.cancelar</code>, <code>resgate.devolver</code> e a devolução do cupom.</dd>
+          <dt>Eventos</dt><dd><code>pedido_seller.confirmado</code>, <code>resgate.confirmado</code>, <code>acumulo.provisionado</code>.</dd>
+          <dt>Estado resultante</dt><dd>Grupo <code>pago</code>; estado terminal não volta, e depois dele só cabe estorno. O status financeiro fica separado da etapa da jornada.</dd>
+          <dt>Phase</dt><dd>9 (estado), 10 (efeitos no LL e na régua), 11 (carteiras).</dd>
+          <dt>Decisões</dt><dd><code>pagamento-por-eventos-no-sqs</code>, <code>idempotencia-e-ordem-das-mensagens-sqs</code>, <code>status-separado-da-etapa</code>, <code>acumulo-em-tres-passos-com-formato-proprio</code>, <code>indicacao-pelo-acumulo-do-hub</code>.</dd>
+          <dt>Contrato</dt><dd><code>checkout-handoff.md</code>, <code>ll-pedido-do-seller.md</code>, <code>carteira-de-beneficios.md</code>, todos <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> campos de <code>dados</code> dos eventos de pagamento (valor, meio, id da cobrança, motivo da recusa); recusado ou expirado virar solicitação de origem <code>sistema</code> é premissa; qual evento dispara o fluxo "aprovado" da régua (<a href="#f26">F26</a>).</dd>
+        </dl>
+      </section>
+
+      <!-- ===================== PÓS-VENDA ===================== -->
+      <h2 id="posvenda">Pós-venda</h2>
+
+      <section class="flow" id="f17">
+        <div class="flow__head"><span class="flow__id">F17</span><h3>Pacotes: faturado, enviado, entregue</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O conector do seller grava nota fiscal ou rastreio no LL.</dd>
+          <dt>Chamadas</dt><dd>O LL publica o evento na gravação, pela outbox, e não pela <code>SendTrackingHub</code>. Proposta: rastreio direto do <code>ll_logisticas</code>.</dd>
+          <dt>Eventos</dt><dd><code>pacote.faturado</code>, <code>pacote.enviado</code>, <code>pacote.entregue</code>, com <code>pacoteId</code>, <code>nf</code> (chave, série, número, emissão), transportadora, código e link de rastreio, itens e <code>itensInferidos</code>.</dd>
+          <dt>Estado resultante</dt><dd>A etapa do pedido de seller é derivada dos pacotes e só avança: aguardando faturamento, parcialmente faturado, faturado, parcialmente enviado, enviado, parcialmente entregue, entregue. Campo ausente não apaga valor conhecido; <code>entregue</code> sem <code>enviado</code> é aceito. Erro de integração nunca vira status. Pedido sem faturar no prazo é alerta. <code>entregue</code> abre a contagem para liberar o acúmulo (<a href="#f21">F21</a>).</dd>
+          <dt>Phase</dt><dd>10 (Rock Mall), 10b (LL).</dd>
+          <dt>Decisões</dt><dd><code>rastreio-por-pacote-e-item</code>, <code>status-separado-da-etapa</code>, <code>pedido-do-seller-por-endpoint-novo-e-sqs</code>.</dd>
+          <dt>Contrato</dt><dd><code>ll-pedido-do-seller.md</code>, <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd>Perguntas do contrato: quais conectores detalham itens do pacote além da VTEX; <code>pacoteId</code> estável sem id de pacote e sem NF; rastreio direto do <code>ll_logisticas</code> ou pelo <code>ll_pedidos</code>.
+            <span class="pill pill--warn">lacuna</span> o contrato ainda fala em montar <code>shipments[].items[]</code> do <code>Order</code>, revogado; "pedido sem entregar no prazo" não está na lista fechada de alertas. Risco aceito: webhook da Netshoes sem autenticação no LL.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f18">
+        <div class="flow__head"><span class="flow__id">F18</span><h3>Cancelamento</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Uma solicitação por item e quantidade: do cliente até o faturamento, do atendimento, do seller ou do sistema.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Antes da confirmação: automático (libera a reserva, desfaz a autorização).</li>
+            <li>Confirmado e não faturado: <code>pedido_seller.cancelar</code> com <code>solicitacaoId</code>, motivo, origem e itens (sem itens, o pedido de seller inteiro).</li>
+            <li>Conector sem capacidade de cancelar: o LL responde <code>pedido_seller.cancelamento_manual_necessario</code> → tarefa no backoffice com prazo de 2 dias úteis → o atendimento cancela no seller e confirma → <code>pedido_seller.cancelamento_confirmado_manualmente</code>.</li>
+            <li>Faturado ou enviado não aceita cancelar: vira devolução (<a href="#f19">F19</a>).</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd><code>pedido_seller.cancelado</code>, <code>pedido_seller.cancelamento_manual_necessario</code>, <code>pedido_seller.cancelado_pelo_seller</code>.</dd>
+          <dt>Estado resultante</dt><dd>Solicitado → cancelado no seller → estorno (<a href="#f20">F20</a>) → concluído; ou falhou, com alerta. Trilha de motivo, origem, quem e quando.</dd>
+          <dt>Phase</dt><dd>10c (recusado e expirado já na 9).</dd>
+          <dt>Decisões</dt><dd><code>cancelamento-e-devolucao-por-solicitacao</code>, <code>cliente-cancela-ate-o-faturamento</code>, <code>cancelamento-no-seller-pelo-atendimento-rock</code>, <code>estorno-depois-do-cancelamento-efetivo</code>, <code>troca-fora-do-escopo</code>.</dd>
+          <dt>Contrato</dt><dd><code>ll-pedido-do-seller.md</code>, <span class="pill pill--info">a confirmar</span>. Hoje cancelam sozinhos a VTEX (antes de <code>waiting-ffmt-authorization</code>) e a AnyMarket; PluggTo e Manual devem responder "manual", nunca sucesso.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> sem chave de negócio para <code>cancelamento_confirmado_manualmente</code>; nomes dos eventos internos de cancelamento para a notificação; limite entre cancelamento parcial vindo do seller e <code>cancelado_pelo_seller</code> com itens; tarefa manual com prazo é alerta fora da lista fechada.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f19">
+        <div class="flow__head"><span class="flow__id">F19</span><h3>Devolução</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Pedido de seller faturado ou enviado. O cliente pede no app (itens, motivo, arrependimento ou defeito), ou o atendimento abre em nome dele.</dd>
+          <dt>Chamadas</dt><dd>Aprovação no backoffice pelo atendimento da Rock → coleta ou postagem combinada fora do sistema → o atendimento marca "produto recebido" → estorno por componente (<a href="#f20">F20</a>).</dd>
+          <dt>Eventos</dt><dd>Eventos para notificação, sem nome definido.</dd>
+          <dt>Estado resultante</dt><dd>Devolução aprovada → produto recebido → estorno, com recibo. Não há troca.</dd>
+          <dt>Phase</dt><dd>10c.</dd>
+          <dt>Decisões</dt><dd><code>devolucao-conduzida-pelo-atendimento-no-piloto</code>, <code>cancelamento-e-devolucao-por-solicitacao</code>, <code>frete-no-cancelamento-e-devolucao</code>, <code>troca-fora-do-escopo</code>.</dd>
+          <dt>Contrato</dt><dd>Nenhum com outro time.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> a regra de frete no arrependimento e no defeito aguarda o jurídico, e não há pendência registrada para isso.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f20">
+        <div class="flow__head"><span class="flow__id">F20</span><h3>Estorno por componente</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Cancelamento efetivo no seller, "produto recebido" na devolução, ou recusa do seller depois do pago.</dd>
+          <dt>Chamadas</dt><dd>Pelo rateio gravado no pedido, com os valores do split congelado: <code>pagamento.estornar</code> (proporcional entre meios, resto de centavo no maior), <code>resgate.devolver</code>, <code>acumulo.estornar</code>; o cupom só volta se o pedido inteiro cair; o frete segue a regra de <code>frete-no-cancelamento-e-devolucao</code>.</dd>
+          <dt>Eventos</dt><dd><code>pagamento.estornado</code>, <code>resgate.devolvido</code>, <code>acumulo.estornado</code>.</dd>
+          <dt>Estado resultante</dt><dd><code>estorno_solicitado</code> → <code>estornado</code> ou <code>estorno_parcial</code>, com recibo. Seller que recusa depois do pago tem estorno só da parte dele; o resto do grupo segue.</dd>
+          <dt>Phase</dt><dd>9b (estorno no pagamento), 10c (orquestração).</dd>
+          <dt>Decisões</dt><dd><code>estorno-depois-do-cancelamento-efetivo</code>, <code>split-e-livro-do-pedido-de-seller</code>, <code>cobranca-unica-com-split</code>, <code>idempotencia-e-ordem-das-mensagens-sqs</code>, <code>frete-no-cancelamento-e-devolucao</code>.</dd>
+          <dt>Contrato</dt><dd><code>checkout-handoff.md</code> e <code>carteira-de-beneficios.md</code>, <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-bugs-do-split-no-ll"><code>bugs-do-split-no-ll</code></a> (afeta a MKPLACE hoje, não este desenho). Pergunta 3 do contrato: a Pagar.me aceita estorno parcial com split só da parte de um seller?
+            <span class="pill pill--warn">lacuna</span> os <code>dados</code> de <code>pagamento.estornar</code> não trazem <code>solicitacaoId</code>, que a chave de negócio exige; regra de arredondamento para o split por seller dentro de cada meio. Estorno parado é alerta da lista fechada.</dd>
+        </dl>
+      </section>
+
+      <!-- ===================== BENEFÍCIOS ===================== -->
+      <h2 id="beneficios">Benefícios, promoções e favoritos</h2>
+
+      <section class="flow" id="f21">
+        <div class="flow__head"><span class="flow__id">F21</span><h3>Acúmulo em três passos</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Grupo <code>pago</code> (provisionar); <code>entregue</code> mais N dias do programa (liberar); cancelamento ou devolução de item (estornar).</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Ganho por item = base (valor depois dos descontos, sem frete, contando a parte paga com benefício) × fator em cascata (canal → categoria → marca → produto) + acúmulo extra das promoções. Inteiro, arredondado para baixo.</li>
+            <li><code>acumulo.provisionar</code> por item (<code>itemId</code>, <code>externalSku</code>, base em centavos, unidades, <code>liberaEm</code>).</li>
+            <li><code>acumulo.liberar</code> depois do prazo.</li>
+            <li><code>acumulo.estornar</code> com <code>solicitacaoId</code>. Se chegar antes do provisionar, espera na fila.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd><code>acumulo.provisionado</code>, <code>acumulo.liberado</code>, <code>acumulo.estornado</code>.</dd>
+          <dt>Estado resultante</dt><dd>Sem <code>estornoDeProvisao</code> (caso da STIX), item cancelado antes da liberação não é liberado; depois de liberado, o estorno é manual, com alerta. Canal com Indica Rock sempre manda Rokiz, mesmo com ganho 0, e o Indica Rock credita comprador e indicador na mesma transação.</dd>
+          <dt>Phase</dt><dd>10 (gatilhos), 11 (Rock Mall), 11b (hub no LL).</dd>
+          <dt>Decisões</dt><dd><code>acumulo-em-tres-passos-com-formato-proprio</code>, <code>ganho-calculado-pelo-rock-mall</code>, <code>fator-de-pontos-em-cascata</code>, <code>base-do-acumulo-sem-frete</code>, <code>base-do-acumulo-depois-dos-descontos</code>, <code>liberacao-do-acumulo-configuravel</code>, <code>indicacao-pelo-acumulo-do-hub</code>, <code>rokiz-no-hub-de-carteiras</code>.</dd>
+          <dt>Contrato</dt><dd><code>carteira-de-beneficios.md</code>, <span class="pill pill--info">a confirmar</span>. O Indica Rock precisa ganhar devolução parcial e entrada de crédito no formato próprio (outro repositório, com aprovação).</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> a liberação é configurada "por programa (e por varejista)" numa decisão e "por programa" no ROADMAP; valor de N por programa.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f22">
+        <div class="flow__head"><span class="flow__id">F22</span><h3>Promoções no carrinho</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Cada leitura do carrinho e o checkout.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li><code>avaliar</code>, síncrono, no motor (<code>api/src/promocoes/**</code>), com contexto genérico: canal, <code>documentRef</code>, fatos (primeira compra, meio de pagamento) e itens (sku, seller, categoria, marca, preço, quantidade, tags).</li>
+            <li>Ordem fixa, só no servidor: preço do item → promoções de item → promoções de carrinho → cupom → desconto de frete → benefícios → meio de pagamento.</li>
+            <li>No checkout: reserva atômica do estoque do cupom e do uso por pessoa (chave única cupom + pessoa), na transação do grupo; rateio por item, proporcional, com a sobra de centavo no maior item.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Reservar, confirmar e liberar por comando e evento; nomes não definidos.</dd>
+          <dt>Estado resultante</dt><dd>Desconto rateado e quem paga gravados por item; devolvidos em cancelamento ou expiração. Cupons por pedido até o limite do canal (padrão 1); automáticas acumulam, salvo as exclusivas. O seller sempre recebe pelo preço que mandou.</dd>
+          <dt>Phase</dt><dd>9 (leitura no carrinho), 11c (motor).</dd>
+          <dt>Decisões</dt><dd><code>motor-de-promocoes-no-rock-mall</code>, <code>motor-de-promocoes-isolado</code>, <code>cupons-por-pedido-configuravel</code>, <code>combinacao-de-beneficios-na-promocao</code>, <code>condicoes-de-pagamento-nas-promocoes</code>, <code>desconto-do-seller-so-pelo-de-por</code>, <code>quem-cria-promocoes</code>. <code>offer-center-nas-proximas-fases</code> só vale depois do piloto.</dd>
+          <dt>Contrato</dt><dd>Interno.</dd>
+          <dt>Em aberto</dt><dd>Quem cria promoções pelo lado do canal (<a href="pendencias.html#p-papeis-do-backoffice"><code>papeis-do-backoffice</code></a>).
+            <span class="pill pill--warn">lacuna</span> o desconto por meio de pagamento aparece como promoção de carrinho e também como último passo da ordem. <code>motor-de-promocoes-no-rock-mall</code> e <code>quem-cria-promocoes</code> ainda citam o seller como pagador, corrigido por <code>desconto-do-seller-so-pelo-de-por</code> em 17/11.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f23">
+        <div class="flow__head"><span class="flow__id">F23</span><h3>Cupom de boas-vindas</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O aceite no primeiro acesso ao Shop do canal publica <code>cliente.cadastrado</code> (<a href="#f03">F03</a>).</dd>
+          <dt>Chamadas</dt><dd>O motor cria o cupom no Meus Cupons e manda push com deeplink. O uso é conferido na reserva, na mesma transação: nenhum pedido pago com aquele <code>documentRef</code> no canal.</dd>
+          <dt>Eventos</dt><dd><code>cliente.cadastrado</code>.</dd>
+          <dt>Estado resultante</dt><dd>Cupom atribuído, com validade configurável. Volta se o primeiro pedido for todo cancelado dentro da validade. Não acumula com indicação: o indicado recebe o cupom de indicação no lugar deste.</dd>
+          <dt>Phase</dt><dd>4c (gatilho), 11c (cupom).</dd>
+          <dt>Decisões</dt><dd><code>cupom-de-boas-vindas</code>, <code>meus-cupons-no-rock-mall</code>, <code>regras-do-cupom-do-indicado</code>.</dd>
+          <dt>Contrato</dt><dd>Interno.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> por onde sai o push (presumivelmente o endpoint novo do Atlas da régua, mas não está escrito; sem ele, o push fica desligado); diferença entre "atribuído" e "resgatado" no Meus Cupons. <a href="pendencias.html#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a> (deeplink).</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f24">
+        <div class="flow__head"><span class="flow__id">F24</span><h3>Cupom de indicação</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Link de convite (o Indica Rock vincula) ou código digitado no carrinho.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Link: o Indica Rock publica <code>indicacao.vinculada</code> (SQS) com <code>varejistaId</code>, <code>indicacaoId</code>, <code>documentRef</code> e quando. O motor cria o cupom do indicado no Meus Cupons, idempotente por <code>indicacaoId</code>, e manda push.</li>
+            <li>Digitado: o código não é cupom do motor → <code>POST</code> servidor a servidor no Indica Rock com canal, código e pessoa (idempotente por canal + pessoa + código). <code>vinculado</code> aplica o desconto; <code>proprio_codigo</code>, <code>ja_indicado</code>, <code>rocker_na_lista</code>, <code>codigo_invalido</code> e <code>programa_desligado</code> recusam com mensagem. Indica Rock fora do ar: o código não é aceito naquele momento e o resto do carrinho segue.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd><code>indicacao.vinculada</code>. O indicador ganha pela mensagem de acúmulo do hub (<a href="#f21">F21</a>).</dd>
+          <dt>Estado resultante</dt><dd>Desconto só na primeira compra no canal. Cliente novo da indicação é o do superapp, não o do Shop.</dd>
+          <dt>Phase</dt><dd>11c, com simulador local do Indica Rock.</dd>
+          <dt>Decisões</dt><dd><code>cupom-de-indicacao-pelo-indica-rock</code>, <code>regras-do-cupom-do-indicado</code>, <code>documentref-entre-rock-mall-e-indica-rock</code>, <code>indicacao-pelo-acumulo-do-hub</code>.</dd>
+          <dt>Contrato</dt><dd><code>indica-rock-cupom-de-indicacao.md</code>, <span class="pill pill--info">a confirmar</span>. Mudança no Indica Rock é outro repositório e precisa de aprovação.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> rota exata do <code>POST</code> e nome da fila SQS.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f25">
+        <div class="flow__head"><span class="flow__id">F25</span><h3>Favoritos, avise-me e vistos</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>A pessoa identificada favorita um produto, pede "avise-me quando chegar" na página de indisponível ou abre um produto.</dd>
+          <dt>Chamadas</dt><dd>Rotas não definidas nas fontes.</dd>
+          <dt>Eventos</dt><dd>Avise-me publica um evento de volta do estoque para a equipe de notificação, uma vez por volta. Nome não definido.</dd>
+          <dt>Estado resultante</dt><dd>Listas por pessoa e canal; exigem login. Avaliações de produto ficam fora do piloto.</dd>
+          <dt>Phase</dt><dd>8.</dd>
+          <dt>Decisões</dt><dd><code>favoritos-avise-me-e-vistos-no-piloto</code>, <code>nada-de-404-seco</code>.</dd>
+          <dt>Contrato</dt><dd>Interno.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> o aviso de volta do estoque não está entre os oito fluxos da régua (<a href="#f26">F26</a>); quem envia e por qual meio não está escrito.</dd>
+        </dl>
+      </section>
+
+      <!-- ===================== COMUNICAÇÃO ===================== -->
+      <h2 id="comunicacao">Comunicação e atendimento</h2>
+
+      <section class="flow" id="f26">
+        <div class="flow__head"><span class="flow__id">F26</span><h3>Régua transacional</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Eventos da outbox do Rock Mall. A operação da Rock liga ou desliga cada fluxo por canal no backoffice.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Fluxo inativo: nada. Fluxo ativo: grava antes um envio por (fluxo, evento, cliente).</li>
+            <li>Push: endpoint novo no Atlas com <code>documentRef</code>, título, texto, deeplink e id do envio. O Atlas acha o CPF e chama <code>POST /ativacao/v1/mensageria</code> do CRM, com o id em <code>extra.idorigem</code>. Sem o endpoint, o push da régua fica desligado e o e-mail segue.</li>
+            <li>E-mail: o endereço vem do perfil do Atlas na hora e não é guardado → <code>POST /sent-emails/send</code> do <code>ll_emails</code> com <code>subject</code>, <code>from_email</code>, <code>from_name</code> e <code>body</code> (todo valor escapado em HTML), sobre um template gravado por <code>/email-template/create</code> ou <code>/update</code>. <code>callback</code> com <code>callback_data</code> confirma o envio.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Os oito fluxos do piloto e o evento que dispara cada um:
+            <div class="tbl-wrap"><table class="tbl tbl--wrap">
+              <thead><tr><th>Fluxo</th><th>Evento de origem</th></tr></thead>
+              <tbody>
+                <tr><td>pedido criado</td><td><span class="pill pill--warn">lacuna</span> não definido</td></tr>
+                <tr><td>aprovado</td><td><span class="pill pill--warn">lacuna</span> não definido</td></tr>
+                <tr><td>saiu para entrega</td><td><span class="pill pill--warn">lacuna</span> não definido</td></tr>
+                <tr><td>entregue</td><td><span class="pill pill--warn">lacuna</span> não definido</td></tr>
+                <tr><td>pontos recebidos</td><td><code>acumulo.liberado</code>, <b>por inferência</b> desta documentação; nenhuma decisão diz isso</td></tr>
+                <tr><td>cancelado</td><td><span class="pill pill--warn">lacuna</span> não definido</td></tr>
+                <tr><td>estorno feito</td><td><span class="pill pill--warn">lacuna</span> não definido</td></tr>
+                <tr><td>carrinho abandonado</td><td>ação de carrinho abandonado (<a href="#f27">F27</a>); nome do evento não definido</td></tr>
+              </tbody>
+            </table></div>
+          </dd>
+          <dt>Estado resultante</dt><dd>Envio registrado e deduplicado pelo Rock Mall. Fora de produção, <code>send_manager: MOCK</code>. A Rock paga os envios da mensageria. Fluxos não são criados nem reordenados no backoffice. Um HTML por canal, por fluxo; título e texto do push editáveis por fluxo.</dd>
+          <dt>Phase</dt><dd>10 (envio), 12 (seção do backoffice).</dd>
+          <dt>Decisões</dt><dd><code>regua-transacional-do-shop-no-backoffice</code>, <code>regua-transacional-envio-e-conteudo</code>, <code>destinatario-e-variaveis-da-regua</code>. Substituída: <code>notificacao-pelo-servico-de-emails</code> (substituída por <code>regua-transacional-do-shop-no-backoffice</code> em 24/11).</dd>
+          <dt>Contrato</dt><dd>O endpoint novo do Atlas só está descrito na seção "Resolvido em 24/11/2026" de <code>carrinho-abandonado.md</code>; o e-mail depende de <code>atlas-perfil-e-loja-para-o-shop.md</code>. Ambos <span class="pill pill--info">a confirmar</span>. O <code>ll_emails</code> não tem arquivo em <code>contratos/</code>.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a>: a régua manda deeplink, e o superapp não tem rota para a vitrine.
+            <span class="pill pill--warn">lacuna</span> mapeamento fluxo → evento (tabela acima). Se os fluxos além do carrinho abandonado exigem opt-in: as decisões não dizem; a proposta de 23/11 dizia que não, e proposta não é decisão. Validade do item na caixa do app (<code>ttl</code>/<code>endtime</code>) por fluxo. Os e-mails de exemplo usam variáveis fora do catálogo (<code>box_header_message</code>, <code>description_status_message</code>, <code>:valor</code>) e o <code>pedido_pix</code> não corresponde a um fluxo declarado.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f27">
+        <div class="flow__head"><span class="flow__id">F27</span><h3>Carrinho abandonado</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Carrinho com itens sem alteração há N horas (configurável por canal), de dono identificado por <code>documentRef</code> e com opt-in. Carrinho anônimo não dispara.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Grava a chave <code>carrinho-abandonado:{carrinhoId}:{janela}</code> na outbox, com índice único, antes de chamar.</li>
+            <li>A porta <code>AcaoDeCarrinhoAbandonado.disparar(acao)</code> entrega a ação como fluxo da régua (<a href="#f26">F26</a>): push pelo Atlas e e-mail pelo <code>ll_emails</code>.</li>
+            <li>Falha: retentativa exponencial até o fim da janela, depois fila de falhas. Nada de CPF em log, métrica ou fila.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Ação <code>carrinho_abandonado</code>: <code>acaoId</code>, <code>idVarejista</code>, <code>documentRef</code>, carrinho (id, quantidade, subtotal em centavos, itens), <code>linkDeVolta</code> (<code>shop://carrinho</code>), mensagem.</dd>
+          <dt>Estado resultante</dt><dd>Mexer no carrinho ou fechar o pedido cancela a ação. Limite por pessoa por canal (proposta: 1 a cada 24 h, configurável).</dd>
+          <dt>Phase</dt><dd>9 (evento), 10 (régua).</dd>
+          <dt>Decisões</dt><dd><code>carrinho-abandonado-por-acao-no-superapp-ou-crm</code> (parcialmente substituída por <code>destinatario-e-variaveis-da-regua</code> em 24/11: caíram o destino por canal e a chamada direta ao CRM), <code>destinatario-e-variaveis-da-regua</code>, <code>carrinho-no-servidor</code>.</dd>
+          <dt>Contrato</dt><dd><code>carrinho-abandonado.md</code>, <span class="pill pill--info">a confirmar</span> com o Atlas: formato do endpoint, dedup pelo id do envio, validade do item na caixa.</dd>
+          <dt>Em aberto</dt><dd>Ligar o fluxo é contratação de recurso pago e precisa de aprovação. <a href="pendencias.html#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a>.
+            <span class="pill pill--warn">lacuna</span> valor de N; o limite de 1 por 24 h é proposta; o corpo do contrato ainda descreve os destinos <code>atlas</code> e <code>crm</code>, superados.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f28">
+        <div class="flow__head"><span class="flow__id">F28</span><h3>Atendimento pela SmartNX</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>O bot da SmartNX consulta os pedidos de um cliente.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li><code>POST /atendimento/v1/clientes/pedidos</code> com <code>{ "cpf": "…" }</code> no corpo e JWT RS256 emitido para a SmartNX, com <code>canal_id</code> nas claims.</li>
+            <li>A API pede ao Atlas o <code>documentRef</code> (endpoint a confirmar; candidato <code>partner-identities/resolve</code>), descarta o CPF e devolve os pedidos do cliente naquele canal, paginados, com filtro por data.</li>
+            <li><code>GET /atendimento/v1/pedidos/{grupoPedidoId}</code>: status financeiro, etapa por pedido de seller, pacotes com rastreio e link, chave da NF-e, cancelamentos, devoluções e estornos.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum.</dd>
+          <dt>Estado resultante</dt><dd>Só leitura. Pedido de cancelamento ou devolução no bot vira atendimento humano da Rock: a SmartNX passa o id do pedido e o atendente vê a linha do tempo no backoffice. O CPF fica só em memória: nunca em banco, log, rastro, métrica, fila, cache ou mensagem de erro.</dd>
+          <dt>Phase</dt><dd>10.</dd>
+          <dt>Decisões</dt><dd><code>atendimento-pela-smartnx</code>, <code>cpf-em-memoria-na-api-de-atendimento</code> (exceção delimitada ao guardrail "nenhum CPF guardado").</dd>
+          <dt>Contrato</dt><dd><code>smartnx-atendimento.md</code>, <span class="pill pill--info">a confirmar</span>.</dd>
+          <dt>Em aberto</dt><dd>Perguntas do contrato: o formato SNX do <code>ll_pedidos</code> serve como está e quais campos o bot usa; qual endpoint do Atlas troca CPF por <code>documentRef</code> e com qual credencial; se um cliente pode ter mais de um <code>documentRef</code> no mesmo canal. Abrir solicitação pelo bot fica para as Próximas fases.</dd>
+        </dl>
+      </section>
+
+      <!-- ===================== OPERAÇÃO ===================== -->
+      <h2 id="operacao">Financeiro, frete real e operação</h2>
+
+      <section class="flow" id="f29">
+        <div class="flow__head"><span class="flow__id">F29</span><h3>Conciliação e complemento de benefícios</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Webhook da Pagar.me (pago, falha, estorno, chargeback), rotina diária, e pedido misto (benefício e dinheiro).</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>O webhook atualiza o livro do pedido de seller.</li>
+            <li>A rotina diária lê os recebíveis por recebedor e transação e confere com o livro.</li>
+            <li>No pedido misto, o split vai até o valor cobrado; o complemento devido (cheio − comissão − recebido no split) é lançado no livro.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd><code>pagamento.chargeback</code>: abre tratamento e nunca regride a etapa sozinho.</dd>
+          <dt>Estado resultante</dt><dd>Divergência vai para uma fila, com alerta. Exportação diária do livro. Ajuste só por lançamento novo. No piloto, o financeiro paga o complemento por relatório e marca como pago; a transferência automática fica para as Próximas fases.</dd>
+          <dt>Phase</dt><dd>9b.</dd>
+          <dt>Decisões</dt><dd><code>conciliacao-automatica-com-a-pagarme</code>, <code>complemento-de-beneficios-ao-seller</code>, <code>split-e-livro-do-pedido-de-seller</code>, <code>beneficio-acertado-pelo-financeiro</code>, <code>nota-do-seller-pelo-preco-cheio</code>.</dd>
+          <dt>Contrato</dt><dd>Pagar.me v5, com as contas do LL (<code>contas-de-pagamento-do-ll</code>). Sem arquivo em <code>contratos/</code>.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-nota-de-servico-da-comissao"><code>nota-de-servico-da-comissao</code></a>, <a href="pendencias.html#p-cbs-e-split-payment-tributario"><code>cbs-e-split-payment-tributario</code></a>, <a href="pendencias.html#p-bugs-do-split-no-ll"><code>bugs-do-split-no-ll</code></a>.
+            <span class="pill pill--warn">lacuna</span> tratamento do chargeback (quem, que estado, efeito no livro); regra de arredondamento do complemento; divergência da conciliação é alerta fora da lista fechada; <code>split-e-livro-do-pedido-de-seller</code> fala em "desconto que o seller banca", que <code>desconto-do-seller-so-pelo-de-por</code> tirou.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f30">
+        <div class="flow__head"><span class="flow__id">F30</span><h3>Cotação real de frete e fallback</h3><span class="pill pill--ok">decidido</span><span class="pill pill--warn">conflito</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Checkout.</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>Uma chamada por seller com todos os itens, sellers em paralelo, tempo limite curto e circuit breaker por integrador. Adaptadores próprios de cotação, só leitura (VTEX, AnyMarket, Via Varejo, Netshoes, Magalu, PluggTo), todas as modalidades, cache compartilhado.</li>
+            <li>Falha (integrador fora, circuit breaker aberto, timeout): usa a estimativa da tabela quando confiável (célula com menos de 7 dias, mesma região e faixa, SKUs com dimensão real, seller sem divergência alta). Sem estimativa confiável, trava só os itens daquele seller, com mensagem clara.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum de domínio. Métricas por integrador (latência, falha, uso da estimativa) e divergência estimativa × real por seller.</dd>
+          <dt>Estado resultante</dt><dd>Cotação congelada (id e validade). Se mudou em relação à estimativa, o cliente aceita de novo antes de pagar. A tabela aprende com a cotação. O seller recebe o valor congelado pelo pedido no LL, sem recotar.</dd>
+          <dt>Phase</dt><dd>6b (motor), 9 (checkout).</dd>
+          <dt>Decisões</dt><dd><code>motor-de-frete-no-rock-mall</code>, <code>cotacao-de-frete-direto-nos-integradores</code>, <code>fallback-da-cotacao-de-frete</code>, <code>tabela-de-frete-aprendida</code>, <code>varias-modalidades-de-frete</code>.</dd>
+          <dt>Contrato</dt><dd>Nenhum arquivo. O frete por CEP do LL (<code>shippingQuote</code>) está <span class="pill pill--mute">substituído</span> segundo o <code>contratos/README.md</code>.</dd>
+          <dt>Em aberto</dt><dd><span class="pill pill--warn">lacuna</span> <code>cotacao-de-frete-direto-nos-integradores</code> (16/11) migra as credenciais dos sellers para o Rock Mall; <code>seller-cadastrado-no-ll</code> (20/11) diz que o Rock Mall não guarda credencial nem fala com o integrador. Falta dizer como o motor cota sem credencial. "Tempo limite curto", "divergência alta" e validade da cotação sem número. Falha da cotação fora da lista fechada de alertas. Uso de credencial real precisa de aprovação.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f31">
+        <div class="flow__head"><span class="flow__id">F31</span><h3>Observabilidade, alertas e monitor sintético</h3><span class="pill pill--ok">decidido</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Toda requisição e mensagem; uma condição de alerta; a agenda do monitor (a cada poucos minutos, por canal, em PROD).</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>OpenTelemetry desde a Phase 2: rastros, métricas e logs estruturados com o id do rastro, <code>canal_id</code> e, quando houver, <code>correlacaoId</code> e <code>grupoPedidoId</code>. Logs no CloudWatch; exportador OTLP configurável.</li>
+            <li>Erros de JavaScript da vitrine por uma rota própria da API, como log e métrica por canal.</li>
+            <li>Eventos de produto pelo coletor do Atlas (<code>POST &lt;BFF&gt;/events</code> → Firehose → S3 em Parquet).</li>
+            <li>Monitor sintético anônimo: feed → produto → carrinho, sem compra.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Alertas da lista fechada do piloto, por canal, no Teams do time de infra (plantão semanal), cada um com limite, janela e passo do runbook: 404 de produto; falha de handoff ou de sessão; leitura diária do LL que falhou; lote do hub com erro; mensagem na DLQ ou parada além do limite; grupo de pedido sem evento de pagamento depois da validade; pedido de seller sem faturar no prazo; estorno parado; memória do Typesense. Monitor falhando por 2 ciclos também alerta.</dd>
+          <dt>Estado resultante</dt><dd>Dá para dizer em que parte (catálogo, vitrine, login, checkout) uma jornada quebrou. Nenhum CPF, token, endereço ou telefone em log; um teste varre os logs. O checkout é provado no ensaio da Phase 14, não em produção.</dd>
+          <dt>Phase</dt><dd>2 (telemetria), 13 (alertas, monitor, runbook).</dd>
+          <dt>Decisões</dt><dd><code>telemetria-com-opentelemetry</code>, <code>alertas-no-teams-com-plantao-da-infra</code>, <code>monitor-sintetico-sem-compra</code>, <code>tagueamento-igual-ao-atlas</code>, <code>infra-em-ecs</code>, <code>infra-pelo-time-de-infra</code>.</dd>
+          <dt>Contrato</dt><dd>Coletor de eventos do Atlas: desenho decidido, o Atlas constrói primeiro. Sem arquivo em <code>contratos/</code>.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-backend-de-observabilidade"><code>backend-de-observabilidade</code></a> trava painéis e alertas fora do CloudWatch.
+            <span class="pill pill--warn">lacuna</span> limiares por canal; alertas que o ROADMAP prevê e a lista fechada não tem (divergência da conciliação, tarefa de cancelamento manual, pedido sem entregar, falha da cotação de frete); rota dos erros de JavaScript.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f32">
+        <div class="flow__head"><span class="flow__id">F32</span><h3>Exportação ao data lake</h3><span class="pill pill--info">a confirmar</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Rotina diária. Para tempo quase real, os eventos de domínio da outbox.</dd>
+          <dt>Chamadas</dt><dd>Exportação em Parquet por <code>dt</code> e <code>canal_id</code>, uma pasta por entidade: <code>grupo_pedido</code>, <code>pedido_seller</code>, <code>pacote</code>, <code>livro_pedido_seller</code>, <code>uso_promocao</code>, <code>envio_regua</code>, <code>divergencia_conciliacao</code>, <code>oferta_diaria</code>, <code>seller_canal</code>. Manifesto com linhas, hash e versão do schema. Reexportar o mesmo dia substitui a partição inteira.</dd>
+          <dt>Eventos</dt><dd>Eventos de domínio da outbox, no mesmo envelope do SQS.</dd>
+          <dt>Estado resultante</dt><dd>Só <code>documentRef</code>, CEP truncado em 5 dígitos; nenhum CPF, e-mail, telefone, nome ou endereço. Schema versionado; mudança que quebra vira versão nova, com as duas em paralelo por um período. O time de dados não lê o banco.</dd>
+          <dt>Phase</dt><dd>13.</dd>
+          <dt>Decisões</dt><dd><code>mall-data-pelo-time-de-dados</code>, <code>tagueamento-igual-ao-atlas</code>.</dd>
+          <dt>Contrato</dt><dd><code>data-lake.md</code>, <span class="pill pill--info">a confirmar</span> com o time de dados.</dd>
+          <dt>Em aberto</dt><dd>As 5 perguntas do contrato: onde gravar (conta, bucket, Glue) e com qual credencial; formato e particionamento que o time já usa; se a exportação diária basta no piloto; retenção e quem apaga quando o cliente sai do Shop (o <code>documentRef</code> é pseudônimo, não anônimo); quem monta o painel do go/no-go e com qual linha de base. <a href="pendencias.html#p-metricas-do-piloto"><code>metricas-do-piloto</code></a>.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="f33">
+        <div class="flow__head"><span class="flow__id">F33</span><h3>Troca da aba do piloto</h3><span class="pill pill--warn">pendente</span></div>
+        <dl>
+          <dt>Gatilho</dt><dd>Go/no-go assinado por Matheus Gomes e pelo dono do canal piloto, depois de sdbox → DEV → PROD provados (versão no <code>/health</code>, smoke ponta a ponta).</dd>
+          <dt>Chamadas</dt><dd><ol>
+            <li>O Rock Mall entrega o endereço de cada ambiente.</li>
+            <li>O time do Atlas muda o endereço da aba Shop do Encantech Shop. O meio da troca fica com o Atlas.</li>
+            <li>A volta para a MKPLACE é ensaiada em DEV com o time do Atlas, em menos de 5 min.</li>
+          </ol></dd>
+          <dt>Eventos</dt><dd>Nenhum definido.</dd>
+          <dt>Estado resultante</dt><dd>Encantech Shop no Rock Mall; a MKPLACE segue nos outros apps até haver paridade. Os hubs da MKPLACE no LL só desligam depois da Phase 14. O "Pronto quando" inclui o Indica Rock creditando Rokis de compra feita no Rock Mall.</dd>
+          <dt>Phase</dt><dd>14.</dd>
+          <dt>Decisões</dt><dd><code>troca-por-app-com-volta</code>, <code>troca-da-aba-pelo-time-atlas</code>, <code>piloto-encantech-shop-no-atlas</code>, <code>infra-nas-contas-rock-360</code>, <code>infra-em-ecs</code>.</dd>
+          <dt>Contrato</dt><dd>Sem arquivo; o meio da troca é do Atlas. Deploy em ambiente compartilhado e troca da aba de um varejista real precisam de aprovação.</dd>
+          <dt>Em aberto</dt><dd><a href="pendencias.html#p-checklist-de-paridade-com-a-mkplace"><code>checklist-de-paridade-com-a-mkplace</code></a> e <a href="pendencias.html#p-metricas-do-piloto"><code>metricas-do-piloto</code></a> definem o go/no-go. Também: <a href="pendencias.html#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a>, <a href="pendencias.html#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a>, <a href="pendencias.html#p-transicao-com-a-mkplace"><code>transicao-com-a-mkplace</code></a>, <a href="pendencias.html#p-sellers-do-encantech-shop"><code>sellers-do-encantech-shop</code></a>.
+            <span class="pill pill--warn">lacuna</span> a proposta ao comitê fala em piloto "ao lado da MKPLACE"; <code>troca-por-app-com-volta</code> troca a aba. O texto diz "a esclarecer".</dd>
+        </dl>
+      </section>
+    </article>
+  </div>
+
+</main>
+<!--FOOTER--><footer class="foot"><div class="foot__in"><span>Documentação gerada a partir de <code>.rock-pilot/</code> e <code>ROADMAP.md</code>, estado de 24/11/2026 (decisão mais recente lida).</span><span>Fonte de verdade: o repositório. Se este HTML divergir, vale o <code>.rock-pilot/</code>.</span></div></footer><!--/FOOTER-->
+</body>
+</html>

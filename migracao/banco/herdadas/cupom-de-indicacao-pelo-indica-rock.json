@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Rota e fila não definidas.",
+  "data": "",
+  "estudo": "E02",
+  "id": "cupom-de-indicacao-pelo-indica-rock",
+  "onde": "tecnico/fluxos › F24; tecnico/api › Indica Rock síncrono",
+  "ordem": 39,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Link gera cupom via indicacao.vinculada (idempotente por indicacaoId); código digitado é validado por chamada servidor a servidor. Indica Rock fora do ar: código não aceito, o resto do carrinho segue. Indicador ganha pela mensagem de acúmulo do hub.",
+  "titulo": "Cupom de indicação validado pelo Indica Rock, só na primeira compra no canal"
+}

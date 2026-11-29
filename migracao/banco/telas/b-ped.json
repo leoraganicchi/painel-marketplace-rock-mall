@@ -1,0 +1,54 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F16",
+    "F17"
+  ],
+  "id": "b-ped",
+  "notas": {
+    "Comportamento": [
+      "A etapa só avança. pacote.entregue sem pacote.enviado é aceito e completa a lacuna; campo ausente não apaga valor conhecido.",
+      "Seller sem detalhe de itens no pacote (AnyMarket, Via Varejo): o pacote leva todos os itens, marcado como inferido.",
+      "O atendimento da Rock vê a mesma linha do tempo no backoffice, buscando pelo id do pedido."
+    ],
+    "Regra de negócio": [
+      "Status financeiro (aguardando_pagamento, pago, recusado, expirado, cancelado, estornado, estorno_parcial) separado da etapa (status-separado-da-etapa).",
+      "Etapa do pedido de seller derivada dos pacotes: aguardando faturamento, parcialmente faturado, faturado, parcialmente enviado, enviado, parcialmente entregue, entregue (rastreio-por-pacote-e-item).",
+      "Erro de integrador nunca vira status do pedido."
+    ]
+  },
+  "ordem": 6,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 10 · fluxos F16 e F17. Um grupo de pedido tem um pedido por seller, e cada pedido de seller tem um ou mais pacotes. O status financeiro fica separado da etapa da entrega.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "Pedido 2026-0042",
+      "elementos": [
+        {
+          "texto": "Pagamento",
+          "tipo": "row"
+        },
+        {
+          "texto": "Pago",
+          "tipo": "tag"
+        },
+        {
+          "texto": "Loja 1 · Pacote 1 de 2 Pedido confirmado12/11",
+          "tipo": "seller"
+        },
+        {
+          "texto": "Loja 1 · Pacote 2 de 2 Entregue em 15/11",
+          "tipo": "seller"
+        },
+        {
+          "texto": "Loja 2 Aguardando faturamento",
+          "tipo": "seller"
+        }
+      ],
+      "legenda": "Por pacote. Dois pacotes do mesmo seller podem estar em etapas diferentes."
+    }
+  ],
+  "titulo": "Pedidos e linha do tempo"
+}

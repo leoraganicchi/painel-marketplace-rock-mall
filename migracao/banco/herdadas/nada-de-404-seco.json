@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Phase 6 diz que CEP fora da área tira a oferta; motor-de-frete diz \"frete calculado no checkout\" sem tirar (telas › Página de produto).",
+  "data": "",
+  "estudo": "E02",
+  "id": "nada-de-404-seco",
+  "onde": "produto/visao › Regras que não se negociam; produto/telas › Início e feed, Página de produto; tecnico/fluxos › F02; tecnico/api › Convenções",
+  "ordem": 25,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Card sem oferta some ou avisa antes do clique; PDP indisponível oferece alternativas e \"avise-me\". Canal desconhecido ou inativo responde 403 com mensagem. Veio do caso de 21/10/2026 no Encantech Shop.",
+  "titulo": "Nunca 404 seco: produto sem oferta vira \"indisponível\" com alternativas"
+}

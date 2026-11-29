@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "beneficio-acertado-pelo-financeiro",
+  "onde": "tecnico/fluxos › F15; tecnico/pedido-e-dinheiro › Benefícios",
+  "ordem": 10,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O Rock Mall só registra por item quanto saiu de cada programa.",
+  "titulo": "Quem banca o benefício é acerto financeiro fora do pedido"
+}

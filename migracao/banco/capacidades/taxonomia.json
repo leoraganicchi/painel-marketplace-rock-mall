@@ -1,0 +1,31 @@
+{
+  "contexto": "Mantida pelo time de operações da Rock.",
+  "depende": [
+    "ingestao-catalogo"
+  ],
+  "descricao": "Árvore própria (base Google pt-BR), de-para da categoria de origem, produto sem categoria fora da vitrine, eixos de variação e facetas por categoria.",
+  "esforco": {
+    "max": 5,
+    "min": 3
+  },
+  "id": "taxonomia",
+  "lado": "admin",
+  "mercado": "Akeneo trata família e atributos obrigatórios por categoria; Saleor tem product types com atributos.",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 12,
+  "origem": "Estudo 24/11 · Phases 5 e 12",
+  "problemas": [
+    "catalogo-qualidade",
+    "curadoria-sem-visibilidade"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Busca, facetas e bloqueio por categoria dependem dela."
+  },
+  "refs": [
+    "akeneo",
+    "saleor"
+  ],
+  "titulo": "Taxonomia própria com de-para e fila 'a classificar'"
+}

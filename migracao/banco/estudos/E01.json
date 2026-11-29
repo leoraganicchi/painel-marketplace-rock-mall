@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/problemas.json, dados/capacidades.json, dados/pendencias.json (primeira versão, 28/11/2026)",
+  "id": "E01",
+  "modelo": "opus",
+  "objetivo": "Extrair problemas, capacidades e pendências do estudo para o painel.",
+  "ordem": 0,
+  "resultado": "16 problemas, 59 capacidades, 14 pendências principais. Falta o catálogo completo das decisões do estudo (E02).",
+  "status": "feito",
+  "titulo": "Estruturar o estudo de 24/11"
+}

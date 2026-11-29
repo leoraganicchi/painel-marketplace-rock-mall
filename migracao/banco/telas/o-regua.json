@@ -1,0 +1,119 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F26"
+  ],
+  "id": "o-regua",
+  "notas": {
+    "Comportamento": [
+      "O HTML colado é gravado no ll_emails pela API de templates, com cópia versionada no Rock Mall para trilha e prévia. A mudança vale sem deploy.",
+      "A validação recusa variável fora do catálogo, nome que é prefixo de outro e nome igual a valor de CSS.",
+      "Um envio por fluxo, evento e cliente. O e-mail do cliente vem do Atlas na hora e não é guardado. A Rock paga os envios."
+    ],
+    "Regra de negócio": [
+      "Fluxos do piloto: pedido criado, aprovado, saiu para entrega, entregue, pontos recebidos, cancelado, estorno feito, carrinho abandonado (regua-transacional-envio-e-conteudo).",
+      "Por fluxo e canal: HTML do e-mail, assunto, título e texto do push, ativo ou inativo. Ativo manda push e e-mail no evento; inativo não manda nada (regua-transacional-do-shop-no-backoffice).",
+      "Catálogo fixo de variáveis por fluxo, definido pelo Rock Mall; validação ao salvar; prévia com dados de exemplo (destinatario-e-variaveis-da-regua).",
+      "Campanha promocional não fica aqui: no piloto é do CRM (campanha-promocional-no-crm-no-piloto)."
+    ],
+    "Risco": [
+      "O push depende de um endpoint novo no Atlas; sem ele, o push fica desligado e só o e-mail segue. O deeplink do push esbarra em rotas-do-push-sem-navigate.",
+      "Os e-mails de exemplo usam variáveis fora do catálogo e valores de CSS que a validação não lista; o evento que dispara cada fluxo não está documentado (lacuna). Acompanhar envios da régua não entra agora (exportacao-em-todos-os-relatorios)."
+    ]
+  },
+  "ordem": 105,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 10 e 12 · fluxo F26 · e-mails em Telas. Só a operação da Rock.",
+  "telas": [
+    {
+      "barra": "Backoffice · Régua transacional (plataforma)",
+      "elementos": [
+        {
+          "texto": "Pedido criado · [Canal A]",
+          "tipo": "h4"
+        },
+        {
+          "itens": [
+            "Ativo",
+            "Inativo"
+          ],
+          "on": 0,
+          "tipo": "abas"
+        },
+        {
+          "texto": "Assunto do e-mail[texto]",
+          "tipo": "campo"
+        },
+        {
+          "texto": "HTML do e-mailcolado aqui · versão [n]",
+          "tipo": "campo"
+        },
+        {
+          "texto": "Pushtítulo · texto",
+          "tipo": "campo"
+        },
+        {
+          "texto": "Variáveis deste fluxoclient_name · order_id · order_date · items · delivery_value · total_with_shipping …",
+          "tipo": "seller"
+        },
+        {
+          "texto": "Variável fora do catálogo: :nome",
+          "tipo": "erro"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Salvar"
+            },
+            {
+              "linha": true,
+              "texto": "Prévia com dados de exemplo"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "Os oito fluxos vêm dos eventos do pedido; não se cria nem se reordena fluxo.",
+      "menu": [
+        {
+          "on": true,
+          "texto": "Pedido criado"
+        },
+        {
+          "on": false,
+          "texto": "Aprovado"
+        },
+        {
+          "on": false,
+          "texto": "Saiu para entrega"
+        },
+        {
+          "on": false,
+          "texto": "Entregue"
+        },
+        {
+          "on": false,
+          "texto": "Pontos recebidos"
+        },
+        {
+          "on": false,
+          "texto": "Cancelado"
+        },
+        {
+          "on": false,
+          "texto": "Estorno feito"
+        },
+        {
+          "on": false,
+          "texto": "Carrinho abandonado"
+        }
+      ],
+      "titulo": "Lista fixa."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Régua transacional"
+}

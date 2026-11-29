@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Textos anteriores a 19/11 ainda dizem varejista; vale canal.; cadastro-do-varejista (mesmo dia) ainda diz que app, web e feed são configuração; pendencias › Conflitos.",
+  "data": "2026-11-19",
+  "estudo": "E02",
+  "id": "canal-e-o-dono-do-shop",
+  "onde": "produto/visao › Glossário; tecnico/estrutura › Dados e RLS; tecnico/fluxos › Resumo, F05",
+  "ordem": 16,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O dono do Shop passa a se chamar canal (canal_id), seja varejo, banco, farmácia ou outra estrutura. Nenhuma regra presume que o dono é uma loja. idvarejista do Atlas = id_varejista do LL = canal.id_atlas.",
+  "titulo": "Canal é o dono do Shop (varejo, banco, qualquer app); some \"varejista\""
+}

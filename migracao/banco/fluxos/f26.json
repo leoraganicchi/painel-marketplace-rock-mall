@@ -1,0 +1,20 @@
+{
+  "codigo": "F26",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "rotas-do-push-sem-navigate: a régua manda deeplink, e o superapp não tem rota para a vitrine. lacuna mapeamento fluxo → evento (tabela acima). Se os fluxos além do carrinho abandonado exigem opt-in: as decisões não dizem; a proposta de 23/11 dizia que não, e proposta não é decisão. Validade do item na caixa do app (ttl/endtime) por fluxo. Os e-mails de exemplo usam variáveis fora do catálogo (box_header_message, description_status_message, :valor) e o pedido_pix não corresponde a um fluxo declarado.",
+  "eventos": "Os oito fluxos do piloto e o evento que dispara cada um: FluxoEvento de origem pedido criadolacuna não definido aprovadolacuna não definido saiu para entregalacuna não definido entreguelacuna não definido pontos recebidosacumulo.liberado, por inferência desta documentação; nenhuma decisão diz isso canceladolacuna não definido estorno feitolacuna não definido carrinho abandonadoação de carrinho abandonado (F27); nome do evento não definido",
+  "gatilho": "Eventos da outbox do Rock Mall. A operação da Rock liga ou desliga cada fluxo por canal no backoffice.",
+  "id": "f26",
+  "ordem": 26,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Fluxo inativo: nada. Fluxo ativo: grava antes um envio por (fluxo, evento, cliente).",
+    "Push: endpoint novo no Atlas com documentRef, título, texto, deeplink e id do envio. O Atlas acha o CPF e chama POST /ativacao/v1/mensageria do CRM, com o id em extra.idorigem. Sem o endpoint, o push da régua fica desligado e o e-mail segue.",
+    "E-mail: o endereço vem do perfil do Atlas na hora e não é guardado → POST /sent-emails/send do ll_emails com subject, from_email, from_name e body (todo valor escapado em HTML), sobre um template gravado por /email-template/create ou /update. callback com callback_data confirma o envio."
+  ],
+  "phase": "10 (envio), 12 (seção do backoffice).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Envio registrado e deduplicado pelo Rock Mall. Fora de produção, send_manager: MOCK. A Rock paga os envios da mensageria. Fluxos não são criados nem reordenados no backoffice. Um HTML por canal, por fluxo; título e texto do push editáveis por fluxo.",
+  "status": "a confirmar",
+  "titulo": "Régua transacional"
+}

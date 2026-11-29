@@ -1,0 +1,18 @@
+{
+  "codigo": "F16",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna campos de dados dos eventos de pagamento (valor, meio, id da cobrança, motivo da recusa); recusado ou expirado virar solicitação de origem sistema é premissa; qual evento dispara o fluxo \"aprovado\" da régua (F26).",
+  "eventos": "pedido_seller.confirmado, resgate.confirmado, acumulo.provisionado.",
+  "gatilho": "pagamento.pago aplicado, com a versao em sequência.",
+  "id": "f16",
+  "ordem": 16,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Pela outbox: pedido_seller.confirmar, resgate.confirmar, acumulo.provisionar e os eventos para a régua. No caminho contrário, pagamento.recusado ou pagamento.expirado geram pedido_seller.cancelar, resgate.devolver e a devolução do cupom."
+  ],
+  "phase": "9 (estado), 10 (efeitos no LL e na régua), 11 (carteiras).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Grupo pago; estado terminal não volta, e depois dele só cabe estorno. O status financeiro fica separado da etapa da jornada.",
+  "status": "a confirmar",
+  "titulo": "Confirmação e efeitos do pago"
+}

@@ -1,0 +1,31 @@
+{
+  "contexto": "",
+  "depende": [
+    "busca",
+    "composicao-pagina"
+  ],
+  "descricao": "Listas curadas ou por regra (categoria, marca, preço) para montar vitrines, por cima da taxonomia.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "colecoes",
+  "lado": "admin",
+  "mercado": "Saleor e Shopware têm coleções e product streams por regra.",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 29,
+  "origem": "Estudo 24/11 · Phase 7",
+  "problemas": [
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Sem coleções a home não tem o que mostrar."
+  },
+  "refs": [
+    "saleor",
+    "shopware"
+  ],
+  "titulo": "Coleções e gôndolas por canal"
+}

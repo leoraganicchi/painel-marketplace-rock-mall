@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Desconto por meio de pagamento aparece como tipo de promoção e como último passo; passo exato não definido.",
+  "data": "2026-11-17",
+  "estudo": "E02",
+  "id": "motor-de-promocoes-isolado",
+  "onde": "tecnico/estrutura › Módulos isolados; tecnico/fluxos › F22; tecnico/pedido-e-dinheiro › Ordem de cálculo",
+  "ordem": 80,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "api/src/promocoes/** com schema próprio e lint nos dois sentidos. avaliar é síncrono; reservar, confirmar e liberar por comando e evento. O motor recebe contexto genérico e devolve desconto rateado por item, quem paga e acúmulo extra. Ordem: preço do item, promoções de item, de carrinho, cupom, desconto de frete, benefícios, meio de pagamento. Cupom e uso por pessoa reservados de forma atômica no checkout. Cupons por pedido configurável por canal (padrão 1); automáticas acumulam, salvo as exclusivas. Rateio por item, sobra de centavo no maior.",
+  "titulo": "Motor de promoções em pacote isolado, sem repositório novo"
+}

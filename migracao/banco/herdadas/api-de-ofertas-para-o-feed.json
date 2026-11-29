@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "feed-pelo-rock-infinite-feed (código não encontrado) × Phase 8 'feed segue com a MKPLACE'; sem contrato.",
+  "data": "",
+  "estudo": "E02",
+  "id": "api-de-ofertas-para-o-feed",
+  "onde": "tecnico/fluxos › F02; tecnico/api › API de ofertas",
+  "ordem": 92,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Ofertas por id em lote e itens de coleção, por canal, sem dado pessoal, cache curto. O feed infinito segue com a MKPLACE no piloto.",
+  "titulo": "API de ofertas servidor a servidor para o feed e a Home do Atlas"
+}

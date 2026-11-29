@@ -1,0 +1,11 @@
+{
+  "id": "seguranca-das-integracoes-do-ll",
+  "ordem": 13,
+  "origem": "Estudo 24/11",
+  "pergunta": "Quem cuida das rotas do LL achadas sem autenticação antes de o Rock Mall consumi-las?",
+  "quem": "Não dito",
+  "trava": [
+    "ingestao-catalogo",
+    "checkout"
+  ]
+}

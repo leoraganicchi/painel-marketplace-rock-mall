@@ -1,0 +1,72 @@
+{
+  "estudo": "E04",
+  "id": "medusa",
+  "nome": "Medusa v2",
+  "notas": {
+    "admin-acesso": {
+      "fonte": "https://docs.medusajs.com/resources/commerce-modules/user",
+      "hipotese": true,
+      "nivel": "a-estudar",
+      "texto": "O módulo User cobre usuários e convites. Papéis, permissão por canal e usuário em vários canais não foram confirmados."
+    },
+    "busca": {
+      "fonte": "https://docs.medusajs.com/resources/integrations/guides/meilisearch",
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "Sem motor embutido: integra Algolia, Meilisearch e Medusa Search. Typesense não está na lista. Filtro por canal e curadoria de resultados seriam construídos."
+    },
+    "canal": {
+      "fonte": "https://docs.medusajs.com/resources/commerce-modules/sales-channel",
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "O Sales Channel publica produto por canal, escopa carrinho e pedido e liga a stock location. Preço por canal não aparece na documentação de preço: falta confirmar."
+    },
+    "curadoria": {
+      "fonte": "https://docs.medusajs.com/resources/commerce-modules/sales-channel",
+      "hipotese": true,
+      "nivel": "a-estudar",
+      "texto": "Publicar produto por canal é nativo. Habilitar seller, categoria e marca por canal não foi confirmado nas docs."
+    },
+    "escopo-config": {
+      "fonte": "https://docs.medusajs.com/resources/commerce-modules/sales-channel",
+      "hipotese": true,
+      "nivel": "a-estudar",
+      "texto": "Não há modelo pronto de configuração global, por grupo e por canal com herança. Provavelmente seria módulo próprio."
+    },
+    "massa": {
+      "fonte": "https://docs.medusajs.com/learn/fundamentals/scheduled-jobs",
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "Workflows com passos, rollback e execução em segundo plano, jobs agendados e importação CSV com prévia. Ação em massa por filtro ou regra, com relatório, seria construída."
+    },
+    "multiseller": {
+      "fonte": "https://github.com/mercurjs/mercur",
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "O Medusa puro não tem seller. O Mercur, construído sobre ele, adiciona vendor, painel do seller, comissão, repasse e várias ofertas por produto. Buy box não aparece."
+    },
+    "pedido": {
+      "fonte": "https://docs.mercurjs.com/platform/order-group/overview.md",
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "Pedido com versões, devolução parcial e troca no Medusa. O Mercur divide o carrinho em um pedido por seller (Order Group). Cancelamento e devolução por seller não confirmados."
+    },
+    "promocoes": {
+      "fonte": "https://docs.medusajs.com/resources/commerce-modules/promotion/concepts",
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "Promoções com regras, buy-get e campanhas com orçamento e limite, em item, frete ou pedido. Acúmulo e quem paga o desconto (Rock, canal ou seller) não aparecem."
+    },
+    "vitrine": {
+      "fonte": "https://docs.medusajs.com/resources/integrations",
+      "hipotese": false,
+      "nivel": "nao-tem",
+      "texto": "Headless: sem composição de página nem temas. A vitrine depende de um CMS integrado (Contentful, Payload, Sanity, Strapi) e de front próprio."
+    }
+  },
+  "ordem": 1,
+  "resumo": "Commerce modular em Node/TypeScript, headless; base do Mercur. Forte em canal de vendas e pedido; fraco em vitrine, curadoria por canal e configuração com herança.",
+  "rodada": 2,
+  "tipo": "open source",
+  "url": "https://github.com/medusajs/medusa"
+}

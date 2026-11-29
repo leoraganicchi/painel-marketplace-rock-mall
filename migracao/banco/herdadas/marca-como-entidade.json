@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "marca-como-entidade",
+  "onde": "produto/backoffice › Catálogo; produto/visao › Glossário",
+  "ordem": 21,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Marca desconhecida vai para a fila de juntar ou criar. Não confundir com seller (empresa que vende) nem com loja.",
+  "titulo": "Marca é o fabricante, entidade com nome canônico e apelidos"
+}

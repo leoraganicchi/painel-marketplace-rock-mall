@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Conflito sobre quem fala com o integrador e as credenciais (cotacao-de-frete-direto vs. seller-cadastrado-no-ll); sem pasta, schema ou lint definidos para o frete.; Conflito sobre como cotar sem credencial do seller; números sem valor.",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "motor-de-frete-no-rock-mall",
+  "onde": "tecnico/arquitetura › Módulos isolados e frete; tecnico/estrutura › Frete; tecnico/fluxos › F10, F30",
+  "ordem": 82,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "No checkout há cotação real por seller (paralelo, tempo limite curto, circuit breaker); o frete escolhido vira cotação congelada e o LL não recota. Cotação falha: usa a tabela se confiável, senão trava só os itens do seller. Frete grátis é desconto sobre o frete cotado.",
+  "titulo": "Motor de frete próprio; PDP e carrinho usam estimativa da tabela aprendida"
+}

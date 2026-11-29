@@ -1,0 +1,12 @@
+{
+  "descricao": "Varejos grandes querem personalização; se cada pedido virar um 'if', 100 shops ficam impossíveis de manter.",
+  "evidencia": "Pendência personalizacao-dos-varejos-grandes.",
+  "id": "personalizacao-sem-fork",
+  "impacto": 4,
+  "lado": "admin",
+  "ordem": 8,
+  "origem": "Estudo 24/11 · Visão",
+  "status": "hipotese",
+  "titulo": "Personalizar sem virar código por cliente",
+  "urgencia": 3
+}

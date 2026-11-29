@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/referencias.json; estudos/E09-rodada-2.md",
+  "id": "E09",
+  "modelo": "sonnet",
+  "objetivo": "Escopo de configuração, herança e operação em massa para 100 shops.",
+  "ordem": 8,
+  "resultado": "",
+  "status": "ideia",
+  "titulo": "REA rodada 2 · Magento, Sylius, Akeneo"
+}

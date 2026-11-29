@@ -1,0 +1,13 @@
+{
+  "data": "",
+  "id": "motor-de-busca-typesense",
+  "ordem": 9,
+  "pergunta": "",
+  "refs": [
+    "medusa",
+    "vendure"
+  ],
+  "tema": "motor-de-busca-typesense",
+  "texto": "Busca no Typesense atrás de uma porta.",
+  "veredito": "a-auditar"
+}

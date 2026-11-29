@@ -1,0 +1,20 @@
+{
+  "codigo": "F29",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "nota-de-servico-da-comissao, cbs-e-split-payment-tributario, bugs-do-split-no-ll. lacuna tratamento do chargeback (quem, que estado, efeito no livro); regra de arredondamento do complemento; divergência da conciliação é alerta fora da lista fechada; split-e-livro-do-pedido-de-seller fala em \"desconto que o seller banca\", que desconto-do-seller-so-pelo-de-por tirou.",
+  "eventos": "pagamento.chargeback: abre tratamento e nunca regride a etapa sozinho.",
+  "gatilho": "Webhook da Pagar.me (pago, falha, estorno, chargeback), rotina diária, e pedido misto (benefício e dinheiro).",
+  "id": "f29",
+  "ordem": 29,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "O webhook atualiza o livro do pedido de seller.",
+    "A rotina diária lê os recebíveis por recebedor e transação e confere com o livro.",
+    "No pedido misto, o split vai até o valor cobrado; o complemento devido (cheio − comissão − recebido no split) é lançado no livro."
+  ],
+  "phase": "9b.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Divergência vai para uma fila, com alerta. Exportação diária do livro. Ajuste só por lançamento novo. No piloto, o financeiro paga o complemento por relatório e marca como pago; a transferência automática fica para as Próximas fases.",
+  "status": "decidido",
+  "titulo": "Conciliação e complemento de benefícios"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "livro-de-valores-do-pedido-de-seller",
+  "onde": "tecnico/pedido-e-dinheiro › Livro de valores; tecnico/api › Convenções",
+  "ordem": 102,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Base de conciliação, relatório do financeiro e extrato do futuro portal do seller. Ajuste é lançamento novo, com quem e por quê. Dinheiro sempre em centavos inteiros.",
+  "titulo": "Livro de valores por pedido de seller, em centavos, que só cresce"
+}

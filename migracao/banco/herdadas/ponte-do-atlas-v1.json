@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Phase 4 lista 'voltar' como capacidade, mas a ponte v1 só tem nav.closeWebview (pendencias › Conflitos).",
+  "data": "2026-11-04",
+  "estudo": "E02",
+  "id": "ponte-do-atlas-v1",
+  "onde": "tecnico/fluxos › F01",
+  "ordem": 89,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O HostAdapter detecta ponte ou navegador. Compartilhar, fechar e abrir URL externa só aparecem se app.getCapabilities listar o comando. Ponte v1 confirmada em 04/11/2026.",
+  "titulo": "Usar a ponte v1 do Atlas; ações dependentes da ponte só se ela as listar"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Contrato ainda fala em shipments[].items[] do Order, revogado.",
+  "data": "",
+  "estudo": "E02",
+  "id": "rastreio-por-pacote-e-item",
+  "onde": "tecnico/fluxos › F17; tecnico/api › Pedido do seller",
+  "ordem": 100,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O LL publica pacote.faturado, enviado e entregue na gravação (pela outbox). Campo ausente não apaga valor; entregue sem enviado é aceito. Sem detalhe de itens, o pacote leva todos com itensInferidos. Entregue abre a contagem do acúmulo.",
+  "titulo": "Rastreio por pacote e item, com etapa derivada que só avança"
+}

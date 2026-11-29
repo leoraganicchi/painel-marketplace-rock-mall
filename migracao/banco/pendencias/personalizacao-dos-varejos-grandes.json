@@ -1,0 +1,10 @@
+{
+  "id": "personalizacao-dos-varejos-grandes",
+  "ordem": 3,
+  "origem": "Estudo 24/11",
+  "pergunta": "Quais personalizações os varejos maiores têm hoje na MKPLACE?",
+  "quem": "Não dito",
+  "trava": [
+    "variantes-componente"
+  ]
+}

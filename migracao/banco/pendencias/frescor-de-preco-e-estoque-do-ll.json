@@ -1,0 +1,10 @@
+{
+  "id": "frescor-de-preco-e-estoque-do-ll",
+  "ordem": 6,
+  "origem": "Estudo 24/11",
+  "pergunta": "Como o carrinho revalida na origem e qual a idade máxima aceitável do preço?",
+  "quem": "Não dito",
+  "trava": [
+    "carrinho"
+  ]
+}

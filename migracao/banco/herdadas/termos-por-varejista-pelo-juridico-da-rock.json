@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "termos-por-varejista-pelo-juridico-da-rock",
+  "onde": "produto/backoffice › Configuração por canal; produto/telas › Onboarding; tecnico/fluxos › F03",
+  "ordem": 48,
+  "origem": "Estudo 24/11",
+  "quem": "jurídico da Rock",
+  "texto": "Versão nova só reabre o aceite se marcada \"exige aceite\". O histórico de aceites só cresce, com hash e sem CPF.",
+  "titulo": "Termos por canal, escritos pelo jurídico da Rock e versionados"
+}

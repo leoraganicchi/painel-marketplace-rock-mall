@@ -1,0 +1,27 @@
+{
+  "contexto": "Conflito no estudo sobre credencial do seller para cotar.",
+  "depende": [
+    "ingestao-catalogo"
+  ],
+  "descricao": "Cotação nos integradores, tabela aprendida, fallback, frete congelado no pedido e frete grátis como desconto.",
+  "esforco": {
+    "max": 6,
+    "min": 4
+  },
+  "id": "motor-frete",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Carrinho e checkout",
+  "ordem": 32,
+  "origem": "Estudo 24/11 · Phase 6b",
+  "problemas": [
+    "catalogo-qualidade"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Não há pedido sem frete; no MVP pode ser cotação + fallback, sem tabela aprendida."
+  },
+  "refs": [],
+  "titulo": "Motor de frete"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "backend-de-observabilidade",
+  "ordem": 10,
+  "origem": "Estudo 24/11",
+  "pergunta": "Para onde vão rastros, métricas e logs?",
+  "quem": "Time de infra",
+  "trava": [
+    "observabilidade"
+  ]
+}

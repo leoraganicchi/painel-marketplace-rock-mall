@@ -1,0 +1,11 @@
+{
+  "id": "backoffice-unificado",
+  "ordem": 1,
+  "origem": "Estudo 24/11",
+  "pergunta": "Qual é a casa do backoffice: Custom do Atlas, backoffice novo da Rock ou o do Rock Mall?",
+  "quem": "Não dito",
+  "trava": [
+    "acesso-papeis",
+    "composicao-pagina"
+  ]
+}

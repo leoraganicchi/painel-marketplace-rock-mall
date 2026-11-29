@@ -1,0 +1,28 @@
+{
+  "contexto": "Estudo: nada no piloto.",
+  "depende": [
+    "eventos-lake",
+    "composicao-pagina"
+  ],
+  "descricao": "Sorteio fixo por pessoa, exposição registrada, resultado com amostra mínima.",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "testes-ab",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Dados e observabilidade",
+  "ordem": 58,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "problemas": [
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f3",
+    "motivo": "Com 100 shops há volume para testar vitrine; antes disso a amostra é pequena."
+  },
+  "refs": [],
+  "titulo": "Testes A/B no servidor"
+}

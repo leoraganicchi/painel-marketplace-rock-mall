@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "rock-pilot-como-metodo",
+  "onde": "tecnico/estrutura › Qualidade e entrega; index › Como ler",
+  "ordem": 58,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Uma phase por sessão, uma decisão e uma pendência por arquivo em .rock-pilot/, nunca no ROADMAP.md. Quando duas decisões tratam do mesmo assunto, vale a mais recente.",
+  "titulo": "Trabalho em phases pelo Rock Pilot, com decisões e pendências em .rock-pilot/"
+}

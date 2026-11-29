@@ -1,0 +1,75 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F11"
+  ],
+  "id": "b-carrinho",
+  "notas": {
+    "Comportamento": [
+      "Carrinho anônimo por cookie HttpOnly de dispositivo; no login, soma ao da pessoa respeitando os limites.",
+      "Expira em 60 dias sem mexer (pessoa) e 7 (anônimo), ajustáveis.",
+      "Carrinho parado por N horas, só com opt-in, vira o fluxo \"carrinho abandonado\" da régua (destinatario-e-variaveis-da-regua).",
+      "Sem retirada na loja nem locker no piloto."
+    ],
+    "Regra de negócio": [
+      "Item é oferta (seller × variante) com quantidade absoluta; chave única por carrinho e oferta; operação idempotente. O dono vem da sessão, nunca do corpo (carrinho-no-servidor).",
+      "Limites por canal: unidades da mesma oferta por compra (padrão 10), itens e valor por pedido, além do limite da oferta.",
+      "Seller pausado ou tirado do canal: item \"indisponível\" com \"trocar de vendedor\" (oferta eleita). Categoria bloqueada ou oferta despublicada: o carrinho recusa.",
+      "Promoções avaliadas pelo motor a cada leitura; cupom pela regra do canal (cupons-por-pedido-configuravel)."
+    ]
+  },
+  "ordem": 3,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 9 · fluxo F11. Carrinho no servidor, por pessoa e canal, agrupado por seller, com frete e prazo de cada um.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "Carrinho",
+      "elementos": [
+        {
+          "texto": "Entregar no CEP 30130-000",
+          "tipo": "row"
+        },
+        {
+          "texto": "Loja 1 Fone X · 1 un.",
+          "tipo": "seller"
+        },
+        {
+          "texto": "O preço mudou: era R$ 139,90.",
+          "tipo": "warn"
+        },
+        {
+          "texto": "Frete estimado · 5 a 7 dias",
+          "tipo": "row"
+        },
+        {
+          "texto": "Loja 2 Capa Y · 2 un.",
+          "tipo": "seller"
+        },
+        {
+          "texto": "Indisponível com este vendedor. Trocar de vendedor · Remover",
+          "tipo": "bad"
+        },
+        {
+          "texto": "Frete calculado no checkout",
+          "tipo": "row"
+        },
+        {
+          "texto": "Cupom",
+          "tipo": "row"
+        },
+        {
+          "texto": "Total estimadoR$ 162,80",
+          "tipo": "row"
+        },
+        {
+          "texto": "Continuar",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Nada some sozinho. Preço que mudou aparece como de/para; item indisponível fica marcado com saída."
+    }
+  ],
+  "titulo": "Carrinho multi-seller"
+}

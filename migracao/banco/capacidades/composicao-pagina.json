@@ -1,0 +1,31 @@
+{
+  "contexto": "Dá à operação o poder de mexer na vitrine de vários shops sem time de dev.",
+  "depende": [
+    "config-vigencia"
+  ],
+  "descricao": "Seções, vitrines e banners vêm do servidor e são editados no backoffice, sem deploy.",
+  "esforco": {
+    "max": 5,
+    "min": 3
+  },
+  "id": "composicao-pagina",
+  "lado": "admin",
+  "mercado": "Shopware Shopping Experiences; o feed da MKPLACE tem cinco tipos de card (mídia, carrossel, deck, row, oferta).",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 8,
+  "origem": "Estudo 24/11 · Phase 4b",
+  "problemas": [
+    "personalizacao-sem-fork",
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "É o que torna a vitrine dinâmica sem release; no MVP pode começar com poucos tipos de seção."
+  },
+  "refs": [
+    "shopware",
+    "mkplace"
+  ],
+  "titulo": "Composição da página pelo servidor"
+}

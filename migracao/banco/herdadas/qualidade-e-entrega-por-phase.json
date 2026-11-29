@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "qualidade-e-entrega-por-phase",
+  "onde": "tecnico/estrutura › Qualidade e entrega",
+  "ordem": 56,
+  "origem": "Estudo 24/11",
+  "quem": "Matheus Gomes valida",
+  "texto": "commitlint, husky, gitleaks, semgrep. Phase só fecha com os \"Pronto quando\" provados por teste, pipeline verde e handoff atualizado. Validação do Matheus Gomes antes de avançar. Contratos de outro time ficam \"a confirmar\" com simulador local e teste de contrato.",
+  "titulo": "Uma branch e um PR por phase, cobertura mínima de 95% e validação antes de avançar"
+}

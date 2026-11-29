@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/referencias.json → vendure.notas; estudos/E06-vendure.md",
+  "id": "E06",
+  "modelo": "sonnet",
+  "objetivo": "Idem, Vendure, com foco em channels e multivendor.",
+  "ordem": 5,
+  "resultado": "",
+  "status": "pronto",
+  "titulo": "REA · Vendure"
+}

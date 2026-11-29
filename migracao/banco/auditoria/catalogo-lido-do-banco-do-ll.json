@@ -1,0 +1,12 @@
+{
+  "data": "2026-11-10",
+  "id": "catalogo-lido-do-banco-do-ll",
+  "ordem": 6,
+  "pergunta": "Leitura direta de banco de outro sistema é acoplamento; o mercado usa API ou eventos.",
+  "refs": [
+    "mercur"
+  ],
+  "tema": "catalogo-lido-do-banco-do-ll",
+  "texto": "Catálogo lido do banco do LL uma vez por dia; preço e estoque pelo hub a cada 3 min.",
+  "veredito": "a-auditar"
+}

@@ -1,0 +1,12 @@
+{
+  "descricao": "Feed, vitrine, admin e checkout são do fornecedor em 11 apps.",
+  "evidencia": "Ideação.",
+  "id": "dependencia-mkplace",
+  "impacto": 3,
+  "lado": "admin",
+  "ordem": 11,
+  "origem": "Estudo 24/11 · Visão",
+  "status": "validado",
+  "titulo": "Roadmap e custo dependem da MKPLACE",
+  "urgencia": 2
+}

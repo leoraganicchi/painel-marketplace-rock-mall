@@ -1,0 +1,21 @@
+{
+  "id": "akeneo",
+  "nome": "Akeneo PIM",
+  "notas": {
+    "curadoria": {
+      "hipotese": true,
+      "nivel": "parcial",
+      "texto": "Completude por canal (o que falta para publicar)."
+    },
+    "massa": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Mass edit e rules engine assíncronos, com relatório de execução."
+    }
+  },
+  "ordem": 7,
+  "resumo": "PIM: qualidade de catálogo e operação em massa.",
+  "rodada": 2,
+  "tipo": "open source",
+  "url": "https://github.com/akeneo/pim-community-dev"
+}

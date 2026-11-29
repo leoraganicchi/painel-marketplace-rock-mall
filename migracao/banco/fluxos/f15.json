@@ -1,0 +1,22 @@
+{
+  "codigo": "F15",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "giftback-por-baixo. Perguntas do contrato: a cotação do resgate segue a cascata ou é única por programa; comportamento com capacidade desligada (sem devolucaoParcial, não oferecer resgate em pedido com mais de um seller é premissa). lacuna rota do GET de saldo; ordem entre resgate e pagamento (ver F12).",
+  "eventos": "Na fila carteiras-para-rock-mall: resgate.reservado, resgate.recusado, resgate.confirmado, resgate.devolvido. Erro técnico do parceiro é retentativa, não evento.",
+  "gatilho": "O cliente escolhe usar saldo de pontos ou cashback no pagamento.",
+  "id": "f15",
+  "ordem": 15,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "GET de saldo no hub de carteiras (ll_processamento_canais), servidor a servidor, por programa e comprador (documentRef e selo). Devolve saldo em unidades inteiras, cotação e capacidades (reservaNativa, devolucaoParcial, estornoDeProvisao). Sem a capacidade necessária, o resgate não é oferecido.",
+    "Preço em unidades e conversão para centavos calculados no servidor; a conversão do app é ignorada.",
+    "resgate.reservar (unidades, centavos, reservaValidaAte, rateio por item) na fila rock-mall-para-carteiras.",
+    "Com a reserva confirmada, sai pagamento.solicitar do restante em dinheiro.",
+    "pago → resgate.confirmar. Recusado, expirado ou cancelado → resgate.devolver; estorno de item → resgate.devolver parcial com solicitacaoId."
+  ],
+  "phase": "11 (Rock Mall), 11b (hub no LL).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "resgate.recusado antes do pagamento cancela o grupo ou pede outro meio. O restante nunca é cobrado sem reserva confirmada. No piloto, um programa no resgate. O acerto de quem banca fica com o financeiro, fora do fluxo.",
+  "status": "a confirmar",
+  "titulo": "Resgate de benefícios"
+}

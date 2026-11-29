@@ -1,0 +1,73 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F23",
+    "F25"
+  ],
+  "id": "b-cup",
+  "notas": {
+    "Comportamento": [
+      "Código digitado que não é cupom do motor vai ao Indica Rock: respostas vinculado, proprio_codigo, ja_indicado, rocker_na_lista, codigo_invalido, programa_desligado. Indica Rock fora do ar: código não aceito agora, carrinho segue.",
+      "Estoque do cupom e uso por pessoa são reservados juntos no checkout e voltam em cancelamento ou expiração."
+    ],
+    "Regra de negócio": [
+      "Cupom de boas-vindas: criado no aceite do primeiro acesso, vale só na primeira compra no canal (cupom-de-boas-vindas).",
+      "Indicação: o código do rocker vem do Indica Rock; substitui o de boas-vindas e não acumula com ele (cupom-de-indicacao-pelo-indica-rock, regras-do-cupom-do-indicado).",
+      "Cupons por pedido configuráveis por canal, padrão 1; mínimo calculado só nos itens elegíveis, sem frete (cupons-por-pedido-configuravel, motor-de-promocoes-no-rock-mall).",
+      "Avise-me dispara uma vez por volta de estoque (favoritos-avise-me-e-vistos-no-piloto)."
+    ]
+  },
+  "ordem": 8,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 8 e 11c · fluxos F23 a F25. Meus Cupons é do Rock Mall e substitui a página /coupons da MKPLACE. Favoritos, avise-me e vistos recentemente entram no piloto; avaliações não.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "Meus cupons",
+      "elementos": [
+        {
+          "texto": "Disponíveis",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Boas-vindas · 10% off",
+          "tipo": "card"
+        },
+        {
+          "texto": "Indicação · R$ 20 off",
+          "tipo": "card"
+        },
+        {
+          "texto": "Tenho um códigoCupom ou código de quem indicou",
+          "tipo": "field"
+        }
+      ],
+      "legenda": "Carteira de cupons. Push com link abre esta tela."
+    },
+    {
+      "abas": [],
+      "barra": "Favoritos",
+      "elementos": [
+        {
+          "texto": "Fone X",
+          "tipo": "row"
+        },
+        {
+          "texto": "Mochila W",
+          "tipo": "row"
+        },
+        {
+          "texto": "Avise-me quando chegar",
+          "tipo": "btn"
+        },
+        {
+          "texto": "Vistos recentemente",
+          "tipo": "h2"
+        }
+      ],
+      "legenda": "Por pessoa e canal. Exigem login."
+    }
+  ],
+  "titulo": "Meus cupons e favoritos"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "onboarding-de-conector-por-api",
+  "ordem": 5,
+  "origem": "Estudo 24/11",
+  "pergunta": "Como cada conector aceita o onboarding pelo endpoint de cadastro de seller?",
+  "quem": "Não dito",
+  "trava": [
+    "cadastro-seller"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "agente": {
+    "estudo": "E04 · REA · Medusa v2",
+    "modelo": "claude-opus-5-5"
+  },
+  "alvo": {
+    "colecao": "problemas",
+    "id": "cobrir-lacunas-da-base",
+    "titulo": "3 problemas do E04 retirados"
+  },
+  "area": [
+    "problemas",
+    "benchmark"
+  ],
+  "campo": "descarte",
+  "de": "3 problemas em votação (base cobre só parte; acesso ao admin por canal; repasse depende de licença)",
+  "em": "2026-11-28T21:58:00Z",
+  "evidencia": "Leonardo, 28/11/2026: o REA serve para aprender boas práticas, não para adotar a plataforma. Os 3 só valiam para quem fosse usar o Medusa/Mercur.",
+  "executor": "agente",
+  "id": "e04-reenquadre",
+  "para": "retirados; o aprendizado virou 5 boas práticas",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

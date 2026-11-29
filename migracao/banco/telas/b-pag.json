@@ -1,0 +1,121 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F12",
+    "F15"
+  ],
+  "id": "b-pag",
+  "notas": {
+    "Comportamento": [
+      "Checkout responde 202 com o grupo em aguardando_pagamento; o status muda só por evento do pagamento (pagamento-por-eventos-no-sqs).",
+      "Hub de carteiras fora do ar: saldo e ganho previsto somem e a compra em dinheiro segue. Reserva de pontos recusada: pede outro meio.",
+      "Sem evento até a validade, o Rock Mall consulta o pagamento antes de expirar."
+    ],
+    "Regra de negócio": [
+      "Meios: cartão novo e salvo, parcelamento, Pix, dois meios combinados e Private Label (meios-de-pagamento-do-shop, dois-meios-de-pagamento, barramento-de-private-label).",
+      "Dois meios: tudo ou nada. Recusa de um cancela a autorização do outro; Pix expirado cancela o cartão. Valor mínimo por canal, total e por meio, checado antes de criar a cobrança.",
+      "Cartão: autoriza, passa no antifraude e captura com o estoque reservado; recusa cancela a autorização (cartao-autoriza-antifraude-captura).",
+      "Resgate de pontos: reserva antes, confirma no pago, devolve se não pagar; piloto com um programa no resgate (resgate-orquestrado-pelo-rock-mall, varios-programas-por-pedido)."
+    ]
+  },
+  "ordem": 5,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 9 e 9b · fluxos F12 a F15. A tela é do Rock Mall; o cartão é tokenizado no navegador com a chave pública da Pagar.me e o número nunca passa pelos servidores do Rock Mall. O front só acompanha o status.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "Pagamento",
+      "elementos": [
+        {
+          "texto": "Loja 1 · Econômica",
+          "tipo": "card"
+        },
+        {
+          "texto": "Desconto (cupom)",
+          "tipo": "row"
+        },
+        {
+          "texto": "TotalR$ 152,80",
+          "tipo": "row"
+        },
+        {
+          "texto": "Usar meus pontosSaldo do programa · 1.200 pontos (até R$ 12,00)",
+          "tipo": "field"
+        },
+        {
+          "texto": "PixAprovação na hora",
+          "tipo": "field"
+        },
+        {
+          "texto": "Cartão de créditoNovo ou salvo · até 10x sem juros",
+          "tipo": "field"
+        },
+        {
+          "texto": "Dois meiosDois cartões ou cartão + Pix",
+          "tipo": "field"
+        },
+        {
+          "texto": "Cartão [Canal]Private Label, quando o canal tiver",
+          "tipo": "field"
+        },
+        {
+          "texto": "Pagar R$ 140,80",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Benefício primeiro. O resgate é reservado antes; o pagamento cobra só o restante em dinheiro."
+    },
+    {
+      "abas": [],
+      "barra": "Pagamento",
+      "elementos": [
+        {
+          "texto": "Aguardando pagamento",
+          "tipo": "tag"
+        },
+        {
+          "texto": "QR do Pix",
+          "tipo": "img"
+        },
+        {
+          "texto": "Pix copia e cola",
+          "tipo": "field"
+        },
+        {
+          "texto": "Copiar código",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Pendente não é pago. O pedido fica em aguardando_pagamento até o evento do pagamento."
+    },
+    {
+      "abas": [],
+      "barra": "",
+      "elementos": [
+        {
+          "texto": "Pago. Pedido confirmado; acompanhe em Meus pedidos.",
+          "tipo": "ok"
+        },
+        {
+          "texto": "Em análise. Seu pagamento está sendo conferido. O pedido segue reservado até a validade da autorização.",
+          "tipo": "warn"
+        },
+        {
+          "texto": "Não aprovado. Nada foi cobrado. Escolha outro meio.",
+          "tipo": "bad"
+        },
+        {
+          "texto": "Pix expirado. O pedido foi cancelado e os itens voltaram ao carrinho.",
+          "tipo": "bad"
+        },
+        {
+          "texto": "O preço mudou desde o carrinho. Confira o novo total antes de pagar.",
+          "tipo": "warn"
+        }
+      ],
+      "legenda": "Estados. Cada um vem de um evento do pagamento; o app nunca confirma sozinho."
+    }
+  ],
+  "titulo": "Pagamento na vitrine"
+}

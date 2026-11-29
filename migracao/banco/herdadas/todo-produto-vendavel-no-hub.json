@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "'Vendável' é proposta, não confirmada no LL.",
+  "data": "",
+  "estudo": "E02",
+  "id": "todo-produto-vendavel-no-hub",
+  "onde": "tecnico/fluxos › F07",
+  "ordem": 90,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O hub manda tudo que é vendável e o Rock Mall ignora o que está fora da curadoria.",
+  "titulo": "Todo produto vendável vai ao hub rock-mall; o Rock Mall filtra pela curadoria"
+}

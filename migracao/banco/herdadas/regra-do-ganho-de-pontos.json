@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "regra-do-ganho-de-pontos",
+  "onde": "tecnico/fluxos › F21; tecnico/pedido-e-dinheiro › Acúmulo",
+  "ordem": 37,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Base é o valor do item depois dos descontos, incluindo a parte paga com benefício, sem frete. Fator canal → categoria → marca → produto (o mais específico vence), mais acúmulo extra de promoção. Inteiro arredondado para baixo; o mesmo cálculo mostra o ganho previsto.",
+  "titulo": "Ganho calculado pelo Rock Mall: base sem frete, depois dos descontos, fator em cascata"
+}

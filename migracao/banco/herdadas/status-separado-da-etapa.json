@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Tratamento do chargeback não definido.",
+  "data": "2026-11-13",
+  "estudo": "E02",
+  "id": "status-separado-da-etapa",
+  "onde": "produto/telas › Pedidos e linha do tempo; tecnico/arquitetura › Versão e escopos; tecnico/pedido-e-dinheiro › Estado financeiro e etapa",
+  "ordem": 79,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "A etapa do pedido de seller é derivada dos pacotes (pacote.*), só avança, e entregue sem enviado é aceito. Campo ausente não apaga valor conhecido. Estados: aguardando_pagamento, pago, recusado, expirado, cancelado, estorno_solicitado, estornado, estorno_parcial. Erro de integração nunca vira status. Chargeback abre tratamento e não regride a etapa.",
+  "titulo": "Status financeiro separado da etapa de entrega; erro de integrador nunca vira status"
+}

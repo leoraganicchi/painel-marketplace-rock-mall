@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura e mensageria · Rock Mall</title>
+<meta name="description" content="Visão de contexto do Rock Mall, cada integração com dono e estado, e a mensageria entre produtos da Rock: outbox, SQS, inbox, envelope, chaves, ordem, DLQ e reconciliação.">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="15" width="5" height="5" rx="1.2"/><rect x="16" y="15" width="5" height="5" rx="1.2"/><path d="M12 8v3.5M5.5 15v-1.5c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2V15"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m8 10 4 3 4-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4c0 5.3-7.5 9.7-7.5 9.7Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5v8h14v-8M10 19.5v-4.5h4v4.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 54 12"><g fill="#17161f"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/><rect x="44" y="2" width="9" height="8" rx="2"/></g></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+<!--HEADER--><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="mark" href="../"><span class="mark__glyph"><svg><use href="#i-store"/></svg></span>Rock Mall</a>
+  <nav class="nav" aria-label="Documentação"><div class="nav__group"><span class="nav__label">Produto</span><a href="../produto/visao.html">Visão</a><a href="../produto/telas.html">Telas</a><a href="../produto/backoffice.html">Backoffice</a></div><div class="nav__group"><span class="nav__label">Técnico</span><a href="../tecnico/arquitetura.html" aria-current="page">Arquitetura</a><a href="../tecnico/api.html">API</a><a href="../tecnico/estrutura.html">Estrutura</a><a href="../tecnico/pedido-e-dinheiro.html">Pedido e dinheiro</a><a href="../tecnico/fluxos.html">Fluxos</a><a href="../tecnico/pendencias.html">Pendências</a></div></nav>
+</div></header><!--/HEADER-->
+<main id="conteudo">
+  <section class="board board--deep" aria-labelledby="t">
+    <h1 class="board__title" id="t">Arquitetura e mensageria</h1>
+    <hr class="board__rule">
+    <p class="board__lead">O Rock Mall é uma API e um worker em ECS, com Postgres isolado por <strong>canal</strong>. Fala com
+      o <strong>Atlas</strong> para login e identidade, com o <strong>LL</strong> para catálogo, sellers e pedidos, e com o
+      próprio <strong>módulo de pagamento</strong> até o time de pagamento assumir. Entre produtos da Rock, a regra é
+      <strong>SQS sempre que possível</strong>; HTTP só para consulta síncrona e para o hub de preço e estoque.</p>
+  </section>
+
+  <div class="page">
+    <aside class="toc" aria-label="Nesta página">
+      <b>Nesta página</b>
+      <ol>
+        <li><a href="#contexto">Visão de contexto</a></li>
+        <li><a href="#integracoes">Integrações, dono e estado</a></li>
+        <li><a href="#mensageria">Mensageria entre produtos</a>
+          <ol>
+            <li><a href="#sqs-ou-http">SQS ou HTTP</a></li>
+            <li><a href="#garantias">Garantias</a></li>
+            <li><a href="#ciclo">Ciclo de vida da mensagem</a></li>
+            <li><a href="#envelope">Envelope</a></li>
+            <li><a href="#chaves">Chaves de negócio</a></li>
+            <li><a href="#versao">Versão e escopos</a></li>
+            <li><a href="#dlq">DLQ e alerta</a></li>
+            <li><a href="#ttl">TTL e reconciliação</a></li>
+          </ol>
+        </li>
+        <li><a href="#catalogo">Comandos e eventos por fila</a></li>
+        <li><a href="#oferta">Produto, oferta e oferta eleita</a></li>
+        <li><a href="#canal">Isolamento por canal</a></li>
+        <li><a href="#modulos">Módulos isolados e frete</a></li>
+        <li><a href="#falhas">Quando algo falha</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p class="lead">Estado de 24/11/2026, sem código. Todo contrato com outro time ou produto está a confirmar e será
+        construído contra simuladores locais com teste de contrato. Só a ponte v1 e o partner handoff do Atlas estão
+        confirmados.</p>
+
+      <h2 id="contexto">Visão de contexto</h2>
+      <p>Dois repositórios no padrão do Atlas: <code>rock-mall-core-api</code> (API, worker e migrations) e
+        <code>rock-mall-vitrine</code> (a WebView que o Atlas abre) (<code>repos-no-padrao-do-atlas</code>). Stack da casa:
+        Node 22, TypeScript, Fastify, Postgres com pg-boss, React e Vite (<code>stack-da-casa</code>,
+        <code>esqueleto-proprio</code>). Roda em ECS nas contas AWS Rock 360, com CloudFront e WAF na frente, operado pelo
+        time de infra (<code>infra-nas-contas-rock-360</code>, <code>infra-em-ecs</code>,
+        <code>infra-pelo-time-de-infra</code>). Telemetria com OpenTelemetry; até haver backend, logs no CloudWatch
+        (<code>telemetria-com-opentelemetry</code>).</p>
+
+      <figure class="diagram">
+        <svg class="dg" viewBox="0 0 1200 790" role="img" aria-labelledby="ctxT ctxD">
+          <title id="ctxT">Visão de contexto do Rock Mall</title>
+          <desc id="ctxD">À esquerda, o SuperApp do Atlas abre a vitrine numa WebView, passando por CloudFront e WAF até a API. O Core do Atlas faz o partner handoff, o selo do documento, o perfil e o push da régua, que chega ao CRM. O bot da SmartNX e o backoffice também chamam a API. No centro, em ECS: API Fastify, worker pg-boss, os módulos isolados de promoções e de pagamento, Postgres com RLS por canal_id, Typesense, S3 e OpenTelemetry. Entre o Rock Mall e o LL fica o SQS. À direita, o LL: banco do ll_produtos, hub rock-mall, cadastro de seller, ll_emails por HTTP; ll_pedidos, ll_logisticas e ll_processamento_canais por SQS. Embaixo, Pagar.me e Konduto pelo módulo de pagamento, Indica Rock, data lake e os integradores dos sellers, cuja cotação de frete está em conflito.</desc>
+          <defs>
+            <marker id="ctxA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6b6980"/></marker>
+            <marker id="ctxB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6b5cf0"/></marker>
+          </defs>
+
+          <text class="zone" x="20" y="36">ATLAS E QUEM CHAMA</text>
+          <text class="zone" x="370" y="36">ROCK MALL · ECS NAS CONTAS ROCK 360</text>
+          <text class="zone" x="945" y="36">LL (É ROCK)</text>
+
+          <rect class="box" x="20" y="60" width="210" height="100" rx="10"/>
+          <text class="t" x="36" y="86">SuperApp (Atlas)</text>
+          <text class="s" x="36" y="106">WebView da vitrine</text>
+          <text class="s" x="36" y="124">React e Vite, tema por canal</text>
+          <text class="s" x="36" y="142">ponte v1 (confirmada)</text>
+
+          <rect class="ext" x="20" y="185" width="210" height="150" rx="10"/>
+          <text class="t" x="36" y="211">Core do Atlas</text>
+          <text class="s" x="36" y="231">partner handoff (confirmado)</text>
+          <text class="s" x="36" y="249">selo do documento (JWE)</text>
+          <text class="s" x="36" y="267">perfil do cliente</text>
+          <text class="s" x="36" y="285">push da régua (endpoint novo)</text>
+          <text class="s" x="36" y="303">CPF → documentRef</text>
+          <text class="l" x="36" y="323">tudo a confirmar, menos o handoff</text>
+
+          <rect class="ext" x="20" y="355" width="210" height="62" rx="10"/>
+          <text class="t" x="36" y="381">CRM · mensageria</text>
+          <text class="s" x="36" y="401">push ao aparelho, por CPF</text>
+
+          <rect class="ext" x="20" y="440" width="210" height="62" rx="10"/>
+          <text class="t" x="36" y="466">Bot da SmartNX</text>
+          <text class="s" x="36" y="486">API de atendimento, JWT</text>
+
+          <rect class="box" x="20" y="520" width="210" height="62" rx="10"/>
+          <text class="t" x="36" y="546">Backoffice</text>
+          <text class="s" x="36" y="566">operação da Rock e canais</text>
+
+          <rect class="box" x="255" y="60" width="90" height="100" rx="10"/>
+          <text class="t" x="266" y="96">CloudFront</text>
+          <text class="s" x="266" y="116">+ WAF</text>
+          <text class="s" x="266" y="134">vitrine</text>
+          <rect class="box" x="255" y="520" width="90" height="62" rx="10"/>
+          <text class="t" x="266" y="546">CloudFront</text>
+          <text class="s" x="266" y="566">+ WAF</text>
+
+          <rect class="core" x="370" y="50" width="450" height="605" rx="18"/>
+
+          <rect class="box" x="390" y="70" width="410" height="145" rx="10"/>
+          <text class="t" x="406" y="96">API (Fastify) · rock-mall-core-api</text>
+          <text class="s" x="406" y="118">vitrine, carrinho, checkout (responde 202), backoffice</text>
+          <text class="s" x="406" y="136">atendimento SmartNX, entradas do LL assinadas com HMAC</text>
+          <text class="s" x="406" y="154">auth/** isolado: só ele lê cookie e token</text>
+          <text class="s" x="406" y="172">canal resolvido pela origem, nunca pelo corpo</text>
+          <text class="m" x="406" y="200">GET /vitrine/config · POST /integracoes/ll/preco-estoque</text>
+
+          <rect class="bus" x="390" y="235" width="410" height="70" rx="10"/>
+          <text class="t" x="406" y="261">Worker (pg-boss)</text>
+          <text class="s" x="406" y="283">publica a outbox no SQS, consome a inbox, busca diária do LL,</text>
+          <text class="s" x="406" y="299">exportação diária ao lake</text>
+
+          <rect class="iso" x="390" y="325" width="200" height="90" rx="10"/>
+          <text class="t" x="406" y="351">promocoes/**</text>
+          <text class="s" x="406" y="371">motor isolado, schema próprio</text>
+          <text class="s" x="406" y="389">avaliar síncrono; reservas</text>
+          <text class="s" x="406" y="405">por comando e evento</text>
+
+          <rect class="iso" x="610" y="325" width="190" height="90" rx="10"/>
+          <text class="t" x="626" y="351">pagamento/**</text>
+          <text class="s" x="626" y="371">Pagar.me, Konduto, split</text>
+          <text class="s" x="626" y="389">secrets e worker próprios</text>
+          <text class="s" x="626" y="405">lint barra import</text>
+
+          <rect class="box" x="390" y="435" width="410" height="110" rx="10"/>
+          <text class="t" x="406" y="461">Postgres (RDS compartilhado)</text>
+          <text class="s" x="406" y="483">RLS forçada por canal_id em toda tabela</text>
+          <text class="s" x="406" y="501">API sobe como mall_user, nunca como dono</text>
+          <text class="s" x="406" y="519">schemas pagamento e promocoes à parte</text>
+          <rect class="bus" x="650" y="455" width="65" height="36" rx="7"/><text class="m" x="662" y="478">outbox</text>
+          <rect class="bus" x="725" y="455" width="65" height="36" rx="7"/><text class="m" x="740" y="478">inbox</text>
+
+          <rect class="box" x="390" y="565" width="130" height="70" rx="10"/>
+          <text class="t" x="404" y="591">Typesense</text>
+          <text class="s" x="404" y="611">3 nós, ECS</text>
+          <rect class="box" x="535" y="565" width="130" height="70" rx="10"/>
+          <text class="t" x="549" y="591">S3</text>
+          <text class="s" x="549" y="611">snapshot, Parquet</text>
+          <rect class="box" x="680" y="565" width="120" height="70" rx="10"/>
+          <text class="t" x="692" y="591">OpenTelemetry</text>
+          <text class="s" x="692" y="611">CloudWatch</text>
+
+          <rect class="bus" x="835" y="235" width="80" height="320" rx="10"/>
+          <text class="t" x="851" y="263">SQS</text>
+          <text class="s" x="847" y="287">fronteira</text>
+          <text class="s" x="847" y="305">entre</text>
+          <text class="s" x="847" y="323">produtos</text>
+          <text class="s" x="847" y="349">filas</text>
+          <text class="s" x="847" y="367">padrão,</text>
+          <text class="s" x="847" y="385">não FIFO</text>
+          <text class="s" x="847" y="411">cada uma</text>
+          <text class="s" x="847" y="429">com DLQ</text>
+
+          <rect class="ext" x="940" y="50" width="240" height="605" rx="18"/>
+          <rect class="box" x="955" y="60" width="210" height="36" rx="7"/><text class="t" x="967" y="83">banco do ll_produtos</text>
+          <rect class="box" x="955" y="100" width="210" height="36" rx="7"/><text class="t" x="967" y="123">hub rock-mall</text>
+          <rect class="box" x="955" y="140" width="210" height="36" rx="7"/><text class="t" x="967" y="163">ll_produtos · sellers</text>
+          <rect class="box" x="955" y="180" width="210" height="36" rx="7"/><text class="t" x="967" y="203">ll_emails</text>
+          <rect class="box" x="955" y="245" width="210" height="45" rx="7"/><text class="t" x="967" y="265">ll_pedidos</text><text class="s" x="967" y="282">pedido do seller</text>
+          <rect class="box" x="955" y="300" width="210" height="45" rx="7"/><text class="t" x="967" y="320">ll_logisticas</text><text class="s" x="967" y="337">pacotes e rastreio</text>
+          <rect class="box" x="955" y="355" width="210" height="58" rx="7"/><text class="t" x="967" y="375">ll_processamento_canais</text><text class="s" x="967" y="392">hub de carteiras: STIX,</text><text class="s" x="967" y="407">Safra, Ambev, Rokiz</text>
+          <text class="l" x="958" y="450">LL e Rock são uma coisa só;</text>
+          <text class="l" x="958" y="468">mudança no código de produção</text>
+          <text class="l" x="958" y="486">do LL pede aprovação do</text>
+          <text class="l" x="958" y="504">Matheus (Phases 5b, 10b, 11b).</text>
+
+          <text class="zone" x="20" y="682">PARCEIROS E OUTROS PRODUTOS</text>
+          <rect class="iso" x="20" y="695" width="210" height="80" rx="10"/>
+          <text class="t" x="36" y="721">Integradores dos sellers</text>
+          <text class="s" x="36" y="741">VTEX, AnyMarket, PluggTo…</text>
+          <text class="s" x="36" y="759">cotação de frete: em conflito</text>
+          <rect class="ext" x="390" y="695" width="190" height="80" rx="10"/>
+          <text class="t" x="406" y="721">Data lake</text>
+          <text class="s" x="406" y="741">time de dados</text>
+          <text class="s" x="406" y="759">Parquet por dt e canal_id</text>
+          <rect class="ext" x="600" y="695" width="200" height="80" rx="10"/>
+          <text class="t" x="616" y="721">Pagar.me v5 + Konduto</text>
+          <text class="s" x="616" y="741">contas do LL</text>
+          <text class="s" x="616" y="759">webhook assinado de volta</text>
+          <rect class="ext" x="835" y="695" width="165" height="80" rx="10"/>
+          <text class="t" x="849" y="721">Indica Rock</text>
+          <text class="s" x="849" y="741">vínculo de indicação</text>
+          <text class="s" x="849" y="759">código digitado: HTTP</text>
+
+          <path class="ln" d="M230 110 H255" marker-end="url(#ctxA)"/>
+          <path class="ln" d="M345 110 H390" marker-end="url(#ctxA)"/>
+          <path class="lnd" d="M125 160 V185" marker-start="url(#ctxA)" marker-end="url(#ctxA)"/>
+          <text class="l" x="132" y="178">código de uso único</text>
+          <path class="ln" d="M390 140 H358 V258 H230" marker-end="url(#ctxA)"/>
+          <text class="l" x="238" y="252">exchange, selo, perfil, push</text>
+          <path class="ln" d="M125 335 V355" marker-end="url(#ctxA)"/>
+          <path class="ln" d="M230 471 H372 V190 H390" marker-end="url(#ctxA)"/>
+          <path class="ln" d="M230 551 H255" marker-end="url(#ctxA)"/>
+          <path class="ln" d="M345 551 H380 V198 H390" marker-end="url(#ctxA)"/>
+
+          <path class="ln" d="M800 78 H955" marker-end="url(#ctxA)"/><text class="l" x="806" y="72">busca diária (SELECT)</text>
+          <path class="ln" d="M955 118 H800" marker-end="url(#ctxA)"/><text class="l" x="806" y="112">preço e estoque, HMAC</text>
+          <path class="ln" d="M800 158 H955" marker-end="url(#ctxA)"/><text class="l" x="806" y="152">POST/PATCH /v1/sellers</text>
+          <path class="ln" d="M800 198 H955" marker-end="url(#ctxA)"/><text class="l" x="806" y="192">POST /sent-emails/send</text>
+
+          <path class="lnb" d="M800 270 H835" marker-start="url(#ctxB)" marker-end="url(#ctxB)"/>
+          <path class="lnb" d="M800 370 H835" marker-start="url(#ctxB)" marker-end="url(#ctxB)"/>
+          <path class="lnb" d="M915 267 H955" marker-start="url(#ctxB)" marker-end="url(#ctxB)"/>
+          <path class="lnb" d="M955 322 H915" marker-end="url(#ctxB)"/>
+          <path class="lnb" d="M915 384 H955" marker-start="url(#ctxB)" marker-end="url(#ctxB)"/>
+          <path class="lnb" d="M900 695 V555" marker-end="url(#ctxB)"/>
+          <text class="lb" x="906" y="680">indicacao.vinculada</text>
+
+          <path class="ln" d="M800 400 H826 V735 H800" marker-end="url(#ctxA)"/>
+          <path class="lnd" d="M1165 384 H1192 V745 H1000" marker-end="url(#ctxA)"/>
+          <text class="l" x="1010" y="738">crédito do Rokiz</text>
+          <path class="lnd" d="M560 635 V695" marker-end="url(#ctxA)"/>
+          <text class="l" x="566" y="668">exportação diária</text>
+        </svg>
+        <figcaption>Violeta: mensageria por SQS (pedido do seller, pacotes, carteiras, indicação e o pagamento do próprio
+          módulo isolado). Cinza: HTTP servidor a servidor. Vermelho tracejado: módulos isolados por lint e a cotação de
+          frete direto nos integradores, que está em conflito (ver abaixo). Eventos de produto da vitrine vão pelo coletor
+          do Atlas, fora deste desenho (<code>tagueamento-igual-ao-atlas</code>).</figcaption>
+      </figure>
+
+      <h2 id="integracoes">Integrações, dono e estado</h2>
+      <p>Lista de <code>.rock-pilot/contexto/contratos/README.md</code> e das decisões. "A confirmar" quer dizer que o
+        contrato é proposta nossa e ainda não foi aceito pelo outro lado; o lado do Rock Mall é construído contra simulador.</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Integração</th><th>Dono do outro lado</th><th>Direção</th><th>Transporte</th><th>Phase</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Ponte v1</td><td>Atlas</td><td>vitrine → shell do app</td><td><code>postMessage</code></td><td>4</td><td><span class="pill pill--ok">confirmado 04/11/2026</span></td></tr>
+            <tr><td>Partner handoff, alvo <code>shop</code></td><td>Atlas</td><td>API → Core do Atlas</td><td>HTTP, <code>x-partner-key</code></td><td>4</td><td><span class="pill pill--ok">confirmado 03/11/2026</span> registro do alvo: <a href="pendencias.html#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a></td></tr>
+            <tr><td>Selo do documento</td><td>Atlas</td><td>API → Core do Atlas</td><td>HTTP</td><td>9</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Perfil do cliente</td><td>Atlas</td><td>API → Core do Atlas</td><td>HTTP</td><td>4c, 9</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Push da régua</td><td>Atlas (chama o CRM)</td><td>API → Atlas → CRM</td><td>HTTP, endpoint novo</td><td>10</td><td><span class="pill pill--info">a confirmar</span> endpoint não existe</td></tr>
+            <tr><td>CPF → <code>documentRef</code> (atendimento)</td><td>Atlas</td><td>API → Core do Atlas</td><td>HTTP</td><td>10</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Busca diária do catálogo</td><td>LL (<code>ll_produtos</code>)</td><td>worker lê o banco</td><td>SELECT, réplica</td><td>5</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Preço e estoque pelo hub <code>rock-mall</code></td><td>LL (<code>ll_produtos</code>)</td><td>LL → API</td><td>HTTP, HMAC</td><td>5, 5b</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Cadastro de seller</td><td>LL (<code>ll_produtos</code>)</td><td>API → LL</td><td>HTTP, HMAC</td><td>5b, 12</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Canal do LL por <code>id_varejista</code></td><td>LL (<code>ll_configuracoes</code>)</td><td>API → LL</td><td>HTTP</td><td>3</td><td><span class="pill pill--info">existe no LL; uso a confirmar</span></td></tr>
+            <tr><td>Pedido do seller</td><td>LL (<code>ll_pedidos</code>)</td><td>nos dois sentidos</td><td>SQS</td><td>9, 10, 10b</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Pacotes e rastreio (<code>pacote.*</code>)</td><td>LL (<code>ll_logisticas</code>)</td><td>LL → Rock Mall</td><td>SQS</td><td>10, 10b</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Carteiras de benefícios</td><td>LL (<code>ll_processamento_canais</code>)</td><td>nos dois sentidos; saldo por consulta</td><td>SQS; saldo por HTTP</td><td>11, 11b</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>E-mail da régua</td><td>LL (<code>ll_emails</code>)</td><td>API → LL</td><td>HTTP</td><td>10</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Pagamento do grupo de pedido</td><td>módulo da Phase 9b; depois o time de pagamento</td><td>nos dois sentidos</td><td>SQS</td><td>9, 9b</td><td><span class="pill pill--info">a confirmar</span> contrato nosso</td></tr>
+            <tr><td>Pagar.me v5 e Konduto</td><td>parceiros externos, contas do LL</td><td><code>pagamento/**</code> ↔ parceiro</td><td>HTTP e webhook</td><td>9b</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Cupom de indicação</td><td>Indica Rock</td><td>Indica Rock → Rock Mall; Rock Mall → Indica Rock</td><td>SQS (link); HTTP (código digitado)</td><td>11c</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>API de atendimento</td><td>SmartNX</td><td>bot → API</td><td>HTTP, JWT RS256</td><td>10</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>API de ofertas para o feed</td><td>feed (MKPLACE, depois <code>rock-infinite-feed</code>), Home do Atlas</td><td>feed → API</td><td>HTTP</td><td>8</td><td><span class="pill pill--warn">lacuna</span> contrato não escrito</td></tr>
+            <tr><td>Data lake</td><td>time de dados</td><td>Rock Mall → lake</td><td>Parquet diário</td><td>13</td><td><span class="pill pill--info">a confirmar</span></td></tr>
+            <tr><td>Coletor de eventos</td><td>Atlas</td><td>vitrine → BFF do Atlas</td><td>HTTP</td><td>13</td><td><span class="pill pill--info">desenho decidido; o Atlas constrói</span></td></tr>
+            <tr><td>Cotação de frete nos integradores</td><td>VTEX, AnyMarket, Via Varejo, Netshoes, Magalu, PluggTo</td><td>API → integrador</td><td>HTTP</td><td>6b</td><td><span class="pill pill--bad">em conflito</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Substituídos. Quem topar com o texto antigo deve ler a decisão que o substituiu:</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Era</th><th>Estado</th><th>Vale agora</th></tr></thead>
+          <tbody>
+            <tr><td>Envio diário do LL ao hub do Rock Mall (<code>ll-envio-diario.md</code>)</td><td><span class="pill pill--mute">substituído em 10/11</span></td><td>busca diária no banco (<code>catalogo-lido-do-banco-do-ll</code>) e hub de preço e estoque (<code>preco-e-estoque-pelo-hub-do-ll</code>, 11/11)</td></tr>
+            <tr><td>Frete por CEP pelo <code>shippingQuote</code> do <code>ll_logisticas</code></td><td><span class="pill pill--mute">substituído em 16/11</span></td><td>motor de frete próprio e cotação nos integradores (<code>motor-de-frete-no-rock-mall</code>, <code>cotacao-de-frete-direto-nos-integradores</code>)</td></tr>
+            <tr><td>Webhook <code>Order</code> no formato MKPLACE para o Indica Rock (<code>order-compativel-com-o-indica-rock</code>)</td><td><span class="pill pill--mute">substituído em 16/11</span></td><td>crédito e indicação pela mensagem de acúmulo do hub de carteiras (<code>indicacao-pelo-acumulo-do-hub</code>)</td></tr>
+            <tr><td>Ganho previsto de Rokis consultado no Indica Rock</td><td><span class="pill pill--mute">substituído em 16/11</span></td><td>o Rock Mall calcula (<code>ganho-calculado-pelo-rock-mall</code>)</td></tr>
+            <tr><td>Rokis pela API do Indica Rock (<code>rokis-pela-api-do-indica-rock</code>)</td><td><span class="pill pill--mute">substituído em 16/11</span></td><td>todas as carteiras pelo hub <code>ll_processamento_canais</code> (<code>rokiz-no-hub-de-carteiras</code>); o resgate é orquestrado pelo Rock Mall (<code>resgate-orquestrado-pelo-rock-mall</code>). Continua: o Rock Mall não guarda saldo.</td></tr>
+            <tr><td>Pagamento e status por webhook assinado do time de Checkout e Transação</td><td><span class="pill pill--mute">substituído em 13/11 e 16/11</span></td><td>comandos e eventos no SQS (<code>pagamento-por-eventos-no-sqs</code>) e pagamento próprio até o time assumir (<code>pagamento-proprio-ate-o-time-de-pagamento</code>)</td></tr>
+            <tr><td>Retorno do <code>ll_logisticas</code> como <code>faturado</code>, <code>enviado</code>, <code>entregue</code> por pedido de seller</td><td><span class="pill pill--mute">substituído em 13/11</span></td><td>eventos por pacote <code>pacote.*</code> (<code>rastreio-por-pacote-e-item</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warn"><svg><use href="#i-alert"/></svg><div>
+        <p><b>Guardrail desatualizado.</b> O ROADMAP e o CLAUDE.md ainda dizem "checkout não é nosso" e "Rokis e carteira
+          são do Indica Rock". Desde 16/11 o Rock Mall faz o próprio pagamento num pacote isolado até o time de pagamento
+          assumir, e fala com todas as carteiras pelo hub do LL. Segue valendo: o Rock Mall nunca aceita confirmação de
+          pagamento vinda do comprador e não guarda saldo.</p>
+      </div></div>
+
+      <h2 id="mensageria">Mensageria entre produtos</h2>
+      <p>Decisões <code>pedido-do-seller-por-endpoint-novo-e-sqs</code>, <code>pagamento-por-eventos-no-sqs</code> e
+        <code>idempotencia-e-ordem-das-mensagens-sqs</code> (19/11, que unifica as regras dos contratos com o LL, o
+        pagamento e o hub de carteiras). pg-boss é a fila interna; SQS é a fronteira com outro produto.</p>
+
+      <h3 id="sqs-ou-http">SQS ou HTTP</h3>
+      <div class="grid2">
+        <div class="panel">
+          <h4>Passa por SQS</h4>
+          <ul>
+            <li><b>pagamento:</b> <code>pagamento.solicitar</code>, <code>cancelar</code>, <code>estornar</code> e os
+              eventos de volta, com o módulo da Phase 9b;</li>
+            <li><b>pedido do seller:</b> reservar, confirmar, cancelar no <code>ll_pedidos</code>, e os eventos de pedido e
+              de pacote;</li>
+            <li><b>carteiras:</b> resgate e acúmulo no <code>ll_processamento_canais</code>;</li>
+            <li><b>indicação:</b> <code>indicacao.vinculada</code>, do Indica Rock para o Rock Mall.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>Passa por HTTP (servidor a servidor)</h4>
+          <ul>
+            <li><b>hub <code>rock-mall</code>:</b> lote de preço e estoque do LL a cada 3 min, assinado;</li>
+            <li><b>consultas síncronas:</b> cotação de frete, saldo da carteira, código de indicação digitado, selo e
+              perfil no Atlas, CPF → <code>documentRef</code>;</li>
+            <li><b>chamadas pontuais:</b> cadastro de seller no LL, e-mail no <code>ll_emails</code>, push pelo Atlas;</li>
+            <li><b>quem nos chama:</b> SmartNX e o serviço do feed.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Regra geral (<code>pedido-do-seller-por-endpoint-novo-e-sqs</code>, 13/11): SQS sempre que possível; HTTP só para
+        consulta síncrona (frete, simulação) e para o hub de preço e estoque. O LL terá consumidor SQS próprio, porque o
+        driver SQS do Laravel espera payload de job.</p>
+
+      <h3 id="garantias">Garantias</h3>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Garantia</th><th>Como</th><th>Teste que prova</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nada se perde</b></td><td>Estado e comando gravados na mesma transação, na outbox.</td><td>Phase 9: checkout repetido não duplica.</td></tr>
+            <tr><td><b>Reentrega não duplica</b></td><td>A inbox deduplica pelo <code>id</code> do envelope, gerado uma vez por operação na linha da outbox; retentativa reaproveita o <code>id</code>.</td><td>Phase 10: duplicado não duplica.</td></tr>
+            <tr><td><b>Duplicata de negócio barrada duas vezes</b></td><td>Restrição única na outbox pela chave de negócio; quem consome operação que move dinheiro, pontos ou estoque confere a mesma chave.</td><td>Phase 9b: <code>solicitar</code> duplicado não cobra nem captura duas vezes.</td></tr>
+            <tr><td><b>Nada regride</b></td><td><code>versao</code> em sequência por direção e escopo; máquina de estados com UPDATE condicional; estado terminal não volta.</td><td>Phase 9: <code>pago</code> que chega depois do <code>estornado</code> não é descartado.</td></tr>
+            <tr><td><b>Lacuna aparece</b></td><td>Mensagem à frente volta para a fila com atraso; passado o <code>maxReceiveCount</code>, DLQ com alerta.</td><td>Phase 10: retry, DLQ e reprocessamento auditado.</td></tr>
+            <tr><td><b>Status só por evento</b></td><td>Comprador e front só acompanham. Erro de integrador (timeout, 5xx) nunca vira status do pedido.</td><td>Phase 9: status só muda por evento do pagamento.</td></tr>
+            <tr><td><b>Sem dado pessoal</b></td><td>Documento só selado pelo Atlas (<code>documentRef</code> + JWE); dinheiro em centavos.</td><td>Phase 9: teste de varredura sem CPF.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>As filas são SQS padrão, não FIFO. A ordem vem da <code>versao</code>, não do transporte.</p>
+
+      <h3 id="ciclo">Ciclo de vida da mensagem</h3>
+      <figure class="diagram">
+        <svg class="dg" viewBox="0 0 1200 420" role="img" aria-labelledby="lifeT lifeD">
+          <title id="lifeT">Ciclo de vida de uma mensagem entre produtos</title>
+          <desc id="lifeD">A transação de negócio grava estado e outbox juntos. O worker pg-boss publica no SQS. Quem consome deduplica na inbox e confere a chave de negócio. Pela versao: a próxima aplica, a antiga descarta, a lacuna volta à fila com atraso; passado o maxReceiveCount vai para a DLQ com alerta. O que foi aplicado gera efeitos externos de novo pela outbox. À parte, a reconciliação consulta o pagamento quando passa o prazo sem evento.</desc>
+          <defs>
+            <marker id="lifeA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6b6980"/></marker>
+            <marker id="lifeB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6b5cf0"/></marker>
+          </defs>
+          <text class="zone" x="20" y="28">QUEM PUBLICA</text>
+          <text class="zone" x="580" y="28">FRONTEIRA</text>
+          <text class="zone" x="740" y="28">QUEM CONSOME</text>
+
+          <rect class="box" x="20" y="50" width="200" height="140" rx="10"/>
+          <text class="t" x="34" y="76">1 · Transação</text>
+          <text class="s" x="34" y="98">grava o estado e a</text>
+          <text class="s" x="34" y="116">linha da outbox juntos</text>
+          <text class="s" x="34" y="138">o id nasce aqui</text>
+          <text class="s" x="34" y="156">chave única de negócio</text>
+          <text class="s" x="34" y="174">versao +1 no escopo</text>
+
+          <rect class="bus" x="245" y="90" width="95" height="60" rx="8"/><text class="m" x="268" y="125">outbox</text>
+
+          <rect class="box" x="365" y="50" width="190" height="140" rx="10"/>
+          <text class="t" x="379" y="76">2 · Publicação</text>
+          <text class="s" x="379" y="98">worker pg-boss lê</text>
+          <text class="s" x="379" y="116">a outbox e publica</text>
+          <text class="s" x="379" y="138">retentativa reusa</text>
+          <text class="s" x="379" y="156">o mesmo id</text>
+
+          <rect class="bus" x="580" y="90" width="130" height="60" rx="8"/>
+          <text class="t" x="596" y="116">Fila SQS</text>
+          <text class="s" x="596" y="136">padrão</text>
+
+          <rect class="box" x="740" y="40" width="200" height="200" rx="10"/>
+          <text class="t" x="754" y="66">3 · Inbox</text>
+          <text class="s" x="754" y="88">deduplica pelo id</text>
+          <text class="s" x="754" y="110">dinheiro, pontos ou</text>
+          <text class="s" x="754" y="128">estoque: confere de novo</text>
+          <text class="s" x="754" y="146">a chave de negócio</text>
+          <text class="t" x="754" y="180">4 · Pela versao</text>
+          <text class="s" x="754" y="202">compara com a última</text>
+          <text class="s" x="754" y="220">aplicada no escopo</text>
+
+          <rect class="box" x="970" y="40" width="210" height="60" rx="10"/>
+          <text class="t" x="984" y="64">última + 1</text>
+          <text class="s" x="984" y="84">aplica, UPDATE condicional</text>
+          <rect class="box" x="970" y="115" width="210" height="50" rx="10"/>
+          <text class="t" x="984" y="137">≤ última</text>
+          <text class="s" x="984" y="155">descarta: já aplicada</text>
+          <rect class="box" x="970" y="180" width="210" height="60" rx="10"/>
+          <text class="t" x="984" y="204">lacuna ou inválida</text>
+          <text class="s" x="984" y="224">não aplica, volta à fila</text>
+
+          <rect class="iso" x="560" y="300" width="190" height="80" rx="10"/>
+          <text class="t" x="574" y="326">5 · DLQ + alerta</text>
+          <text class="s" x="574" y="346">evento desconhecido</text>
+          <text class="s" x="574" y="364">também vai para cá</text>
+
+          <rect class="box" x="900" y="300" width="280" height="80" rx="10"/>
+          <text class="t" x="914" y="326">6 · Efeitos externos</text>
+          <text class="s" x="914" y="346">só depois do estado final,</text>
+          <text class="s" x="914" y="364">de novo pela outbox</text>
+
+          <rect class="box" x="20" y="230" width="250" height="110" rx="10"/>
+          <text class="t" x="34" y="256">7 · Reconciliação</text>
+          <text class="s" x="34" y="278">sem evento até expiraEm + margem:</text>
+          <text class="s" x="34" y="296">consulta o pagamento</text>
+          <text class="s" x="34" y="314">cancelamento manual: rotina</text>
+          <text class="s" x="34" y="332">de 2 dias úteis</text>
+
+          <path class="lnb" d="M220 120 H245" marker-end="url(#lifeB)"/>
+          <path class="lnb" d="M340 120 H365" marker-end="url(#lifeB)"/>
+          <path class="lnb" d="M555 120 H580" marker-end="url(#lifeB)"/>
+          <path class="lnb" d="M710 120 H740" marker-end="url(#lifeB)"/>
+          <path class="ln" d="M940 70 H970" marker-end="url(#lifeA)"/>
+          <path class="ln" d="M940 140 H970" marker-end="url(#lifeA)"/>
+          <path class="ln" d="M940 210 H970" marker-end="url(#lifeA)"/>
+          <path class="lnd" d="M1075 240 V268 H680 V150" marker-end="url(#lifeA)"/>
+          <text class="l" x="760" y="262">atraso crescente</text>
+          <path class="ln" d="M610 150 V300" marker-end="url(#lifeA)"/>
+          <text class="l" x="604" y="232" text-anchor="end">passou do maxReceiveCount</text>
+          <path class="ln" d="M1180 70 H1192 V340 H1180" marker-end="url(#lifeA)"/>
+          <path class="lnd" d="M1040 380 V400 H292 V150" marker-end="url(#lifeA)"/>
+          <text class="l" x="420" y="394">novo comando ou evento, nova linha da outbox</text>
+        </svg>
+        <figcaption>Violeta: o caminho feliz, da transação à inbox. Os números batem com os passos abaixo. A ordem é dada
+          pela <code>versao</code>; o SQS pode entregar fora de ordem e mais de uma vez.</figcaption>
+      </figure>
+      <div class="seq">
+        <div class="seq__step"><span class="seq__n">1</span><div><h4>Outbox, em quem publica</h4><p>A operação de negócio grava o estado e o comando na mesma transação. No checkout: grupo, pedidos de seller, reserva de cupom, <code>pagamento.solicitar</code> e <code>pedido_seller.reservar</code>. O <code>id</code> do envelope nasce uma vez nessa linha; a restrição única pela chave de negócio barra duplo clique e retentativa do orquestrador. A <code>versao</code> é a próxima da sequência daquele escopo.</p></div></div>
+        <div class="seq__step"><span class="seq__n">2</span><div><h4>Publicação</h4><p>O worker pg-boss lê a outbox e publica no SQS, fila padrão. A retentativa reaproveita o mesmo <code>id</code>.</p></div></div>
+        <div class="seq__step"><span class="seq__n">3</span><div><h4>Inbox, em quem consome</h4><p>Deduplica pelo <code>id</code>. Operação que move dinheiro, pontos ou estoque confere de novo a chave de negócio (segunda barreira).</p></div></div>
+        <div class="seq__step"><span class="seq__n">4</span><div><h4>Aplicação em sequência</h4><p><code>versao</code> = última + 1: aplica pela máquina de estados com UPDATE condicional; terminal não volta. <code>versao</code> ≤ última: descarta como já aplicada. Lacuna ou transição inválida: não aplica e devolve à fila com atraso crescente.</p></div></div>
+        <div class="seq__step"><span class="seq__n">5</span><div><h4>DLQ e alerta</h4><p>Passado o <code>maxReceiveCount</code>, a mensagem vai para a DLQ com alerta. Evento desconhecido também vai para a DLQ e nunca vira aprovado. Nada é descartado em silêncio. A Phase 10 prevê reprocessamento auditado.</p></div></div>
+        <div class="seq__step"><span class="seq__n">6</span><div><h4>Efeitos externos</h4><p>Só depois do estado final, e de novo pela outbox: despacho aos sellers, acúmulo, notificação da régua.</p></div></div>
+        <div class="seq__step"><span class="seq__n">7</span><div><h4>Reconciliação</h4><p>Sem evento até <code>expiraEm</code> + margem, o Rock Mall consulta o pagamento servidor a servidor antes de expirar. Para tarefa de cancelamento manual, rotina com prazo de 2 dias úteis, que consulta o conector quando ele permite.</p></div></div>
+      </div>
+
+      <h3 id="envelope">Envelope</h3>
+      <p>Exato, de <code>ll-pedido-do-seller.md</code>, declarado igual em todas as mensagens Rock Mall ↔ LL e Rock Mall ↔
+        pagamento. O hub de carteiras usa o mesmo envelope com <code>programa</code>.</p>
+<pre><code>{
+  <span class="k">"id"</span>: <span class="s">"uuid gerado uma vez por operação, na outbox (dedup da reentrega)"</span>,
+  <span class="k">"tipo"</span>: <span class="s">"pedido_seller.reservar"</span>,
+  <span class="k">"versao"</span>: 3,
+  <span class="k">"ocorridoEm"</span>: <span class="s">"2026-11-13T15:04:05Z"</span>,
+  <span class="k">"canalId"</span>: <span class="s">"id do canal (dono do Shop) no Rock Mall"</span>,
+  <span class="k">"idVarejistaAtlas"</span>: <span class="s">"idvarejista (chave com o LL)"</span>,
+  <span class="k">"grupoPedidoId"</span>: <span class="s">"uuid"</span>,
+  <span class="k">"pedidoSellerId"</span>: <span class="s">"uuid"</span>,
+  <span class="k">"correlacaoId"</span>: <span class="s">"uuid"</span>,
+  <span class="k">"dados"</span>: {}
+}</code></pre>
+      <p>Autenticidade com o LL: IAM na fila e, por cima, HMAC do envelope num atributo de mensagem (premissa: decidir com a
+        infra se IAM basta). Dinheiro em centavos. Nenhum CPF em claro: o documento vai selado pelo Atlas para o
+        destinatário (<code>documentRef</code> + selo JWE, <code>documento-selado-pelo-atlas</code>). Todo log e rastro leva
+        <code>canal_id</code> e, quando houver, <code>correlacaoId</code> e <code>grupoPedidoId</code>.</p>
+      <div class="callout callout--warn"><svg><use href="#i-alert"/></svg><div>
+        <p><b>Envelope do pagamento diferente.</b> <code>checkout-handoff.md</code> diz que o envelope é igual ao de
+          <code>ll-pedido-do-seller.md</code>, mas lista só <code>id</code>, <code>tipo</code>, <code>versao</code>,
+          <code>ocorridoEm</code>, <code>canalId</code>, <code>grupoPedidoId</code>, <code>correlacaoId</code> e
+          <code>dados</code>: sem <code>idVarejistaAtlas</code> nem <code>pedidoSellerId</code>. A assinatura HMAC também só
+          aparece no contrato do LL. <span class="pill pill--warn">lacuna</span></p>
+      </div></div>
+
+      <h3 id="chaves">Chaves de negócio</h3>
+      <p>Decisão <code>idempotencia-e-ordem-das-mensagens-sqs</code>. Restrição única na outbox de quem publica, conferida de
+        novo por quem consome.</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Operação</th><th>Chave única</th></tr></thead>
+          <tbody>
+            <tr><td><code>pagamento.solicitar</code>, <code>pagamento.cancelar</code></td><td><code>grupoPedidoId</code> + operação</td></tr>
+            <tr><td><code>pagamento.estornar</code></td><td><code>pedidoSellerId</code> + <code>solicitacaoId</code> (motivo fora da chave)</td></tr>
+            <tr><td><code>pedido_seller.reservar</code>, <code>confirmar</code></td><td><code>pedidoSellerId</code> + operação</td></tr>
+            <tr><td><code>pedido_seller.cancelar</code></td><td><code>pedidoSellerId</code> + <code>solicitacaoId</code></td></tr>
+            <tr><td><code>resgate.reservar</code>, <code>confirmar</code></td><td><code>pedidoSellerId</code> + <code>programa</code> + operação</td></tr>
+            <tr><td><code>resgate.devolver</code></td><td><code>pedidoSellerId</code> + <code>programa</code> + <code>solicitacaoId</code></td></tr>
+            <tr><td><code>acumulo.provisionar</code>, <code>liberar</code></td><td><code>pedidoSellerId</code> + <code>programa</code> + <code>itemId</code> + operação</td></tr>
+            <tr><td><code>acumulo.estornar</code></td><td><code>pedidoSellerId</code> + <code>programa</code> + <code>itemId</code> + <code>solicitacaoId</code></td></tr>
+            <tr><td><code>pedido_seller.cancelamento_confirmado_manualmente</code></td><td><span class="pill pill--warn">lacuna</span> sem chave definida</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>pagamento.estornar</code> lista nos <code>dados</code> só <code>pedidoSellerId</code>, valor e motivo; a chave
+        exige <code>solicitacaoId</code>, que não está nos campos. <span class="pill pill--warn">lacuna</span></p>
+      <div class="callout"><svg><use href="#i-info"/></svg><div>
+        <p><b>Nome do comando.</b> A decisão <code>pagamento-por-eventos-no-sqs</code> (13/11) escreve
+          <code>pagamento.solicitado</code>; o contrato, a Phase 9 e a decisão de idempotência usam
+          <code>pagamento.solicitar</code>. Vale <code>pagamento.solicitar</code>: comando no imperativo, evento no
+          particípio. A chave "id do grupo" de 13/11 também foi revista para <code>grupoPedidoId</code> + operação, e o
+          "descarta versão antiga" virou aplicação em sequência.</p>
+      </div></div>
+
+      <h3 id="versao">Versão e escopos</h3>
+      <p><code>versao</code> é uma sequência sem lacunas por direção e por escopo, gerada por quem publica.</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Mensagens</th><th>Escopo da <code>versao</code></th><th>Exemplo de espera</th></tr></thead>
+          <tbody>
+            <tr><td>pedido do seller</td><td><code>pedidoSellerId</code></td><td><code>confirmado</code> antes do <code>reservado</code> espera na fila.</td></tr>
+            <tr><td>pacote</td><td><code>pacoteId</code></td><td>Etapa só avança; <code>entregue</code> sem <code>enviado</code> é aceito e completa a lacuna; etapa anterior que chega depois é descartada.</td></tr>
+            <tr><td>pagamento</td><td><code>grupoPedidoId</code></td><td><code>estornado</code> antes do <code>pago</code> volta para a fila com atraso.</td></tr>
+            <tr><td>carteira</td><td><code>pedidoSellerId</code> + <code>programa</code></td><td><code>acumulo.estornar</code> antes do <code>acumulo.provisionar</code> espera.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Campo ausente em <code>pacote.*</code> não apaga valor publicado: o Rock Mall não sobrescreve conhecido com nulo.</p>
+
+      <h3 id="dlq">DLQ e alerta</h3>
+      <p>Cada fila tem DLQ e <code>maxReceiveCount</code> definido. "Mensagem na DLQ ou parada além do limite" está na lista
+        fechada de alertas do piloto, que vão ao Teams do time de infra com plantão semanal
+        (<code>alertas-no-teams-com-plantao-da-infra</code>). Cada alerta tem limite, janela e um passo do runbook.</p>
+      <p>Valores de <code>maxReceiveCount</code>, do atraso crescente e da janela do alerta não estão definidos.
+        <span class="pill pill--warn">lacuna</span></p>
+
+      <h3 id="ttl">TTL e reconciliação</h3>
+      <ul>
+        <li>O grupo em <code>aguardando_pagamento</code> expira pelo TTL do meio de pagamento; a reserva no seller tem
+          validade maior ou igual a esse TTL (<code>reserva-de-estoque-no-pedido-pendente</code>). O selo do Atlas vale mais
+          que pagamento + reserva; vencido, pede outro e republica.</li>
+        <li>Sem evento até <code>expiraEm</code> + margem, o Rock Mall consulta o status antes de expirar. Premissa do
+          contrato: <code>GET /pagamentos/{grupoPedidoId}</code>, servidor a servidor.</li>
+        <li>"Grupo de pedido sem evento de pagamento depois da validade" é alerta da lista fechada.</li>
+        <li>Premissa: recusa e expiração do pagamento viram solicitação de origem <code>sistema</code>, para a devolução de
+          reserva ter <code>solicitacaoId</code>.</li>
+      </ul>
+      <p>Sem valor definido: validade do PIX, da autorização do cartão, da reserva por conector e a margem do
+        <code>expiraEm</code> (pergunta 4 de <code>checkout-handoff.md</code> e 2 de <code>ll-pedido-do-seller.md</code>).
+        <span class="pill pill--warn">lacuna</span></p>
+
+      <h2 id="catalogo">Comandos e eventos por fila</h2>
+      <p>Só nomes e quem publica. Campos e respostas ficam na <a href="api.html#sqs">proposta de API</a>. Os nomes das filas
+        estão nos contratos e serão fechados com a infra.</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Fila</th><th>Publica</th><th>Consome</th><th>Tipos</th></tr></thead>
+          <tbody>
+            <tr><td><code>rock-mall-para-pagamento</code></td><td>Rock Mall</td><td>módulo de pagamento</td><td><code>pagamento.solicitar</code>, <code>pagamento.cancelar</code>, <code>pagamento.estornar</code></td></tr>
+            <tr><td><code>pagamento-para-rock-mall</code></td><td>módulo de pagamento</td><td>Rock Mall</td><td><code>pagamento.pendente</code>, <code>pago</code>, <code>recusado</code>, <code>expirado</code>, <code>estornado</code>, <code>chargeback</code></td></tr>
+            <tr><td><code>rock-mall-para-ll-pedidos</code></td><td>Rock Mall</td><td><code>ll_pedidos</code></td><td><code>pedido_seller.reservar</code>, <code>confirmar</code>, <code>cancelar</code>, <code>cancelamento_confirmado_manualmente</code></td></tr>
+            <tr><td><code>ll-pedidos-para-rock-mall</code></td><td>LL</td><td>Rock Mall</td><td><code>pedido_seller.reservado</code>, <code>recusado_pelo_seller</code>, <code>reserva_expirada</code>, <code>confirmado</code>, <code>cancelado</code>, <code>cancelamento_manual_necessario</code>, <code>cancelado_pelo_seller</code>; <code>pacote.faturado</code>, <code>pacote.enviado</code>, <code>pacote.entregue</code></td></tr>
+            <tr><td><code>rock-mall-para-carteiras</code></td><td>Rock Mall</td><td>hub de carteiras</td><td><code>resgate.reservar</code>, <code>confirmar</code>, <code>devolver</code>; <code>acumulo.provisionar</code>, <code>liberar</code>, <code>estornar</code></td></tr>
+            <tr><td><code>carteiras-para-rock-mall</code></td><td>hub de carteiras</td><td>Rock Mall</td><td><code>resgate.reservado</code>, <code>recusado</code>, <code>confirmado</code>, <code>devolvido</code>; <code>acumulo.provisionado</code>, <code>liberado</code>, <code>estornado</code></td></tr>
+            <tr><td>sem nome <span class="pill pill--warn">lacuna</span></td><td>Indica Rock</td><td>Rock Mall</td><td><code>indicacao.vinculada</code></td></tr>
+            <tr><td>outbox interna (pg-boss)</td><td>Rock Mall</td><td>motor de promoções, régua</td><td><code>cliente.cadastrado</code> e os eventos de pedido que disparam a régua</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Erro técnico do parceiro (timeout, 5xx) é retentativa, não vira evento. Eventos de domínio da outbox também podem ir
+        ao data lake para quem precisa de tempo quase real, com o mesmo envelope (<code>mall-data-pelo-time-de-dados</code>).</p>
+
+      <h2 id="oferta">Produto, oferta e oferta eleita</h2>
+      <p>Produto e variante (EAN, eixos, NCM) são catálogo. Oferta é seller × variante, com preço em centavos, de/por,
+        estoque e limite por compra. Publicação por canal decide o que aparece: publicar não é existir
+        (<code>produto-e-oferta-separados</code>). Busca e feed nunca autorizam preço nem estoque: o carrinho revalida.</p>
+      <ul>
+        <li><b>Origem:</b> busca diária no banco do <code>ll_produtos</code> por um único adaptador
+          (<code>FonteDeCatalogo</code>) e preço e estoque pelo hub <code>rock-mall</code> em cerca de 3 min
+          (<code>catalogo-lido-do-banco-do-ll</code>, <code>preco-e-estoque-pelo-hub-do-ll</code>).</li>
+        <li><b>Agrupamento:</b> SKUs de sellers diferentes viram o mesmo produto só por EAN válido; cada SKU é uma oferta
+          (<code>matching-por-ean-na-v1</code>).</li>
+        <li><b>Preço:</b> o do seller, como chega pelo hub; mudança por canal só por promoção
+          (<code>preco-por-canal-so-por-promocao</code>). Desconto do seller só no de/por
+          (<code>desconto-do-seller-so-pelo-de-por</code>).</li>
+        <li><b>Oferta eleita:</b> com vários sellers, aparece a de menor preço final para o CEP (preço com promoção + frete
+          estimado pela tabela). Sem CEP, menor preço com promoção. Desempate: menor prazo, depois seller por ordem fixa. A
+          PDP mostra "outros vendedores"; o motivo da escolha fica registrado com a versão da regra
+          (<code>oferta-eleita-por-menor-preco-final</code>). A ordem fixa de sellers não está definida.
+          <span class="pill pill--warn">lacuna</span></li>
+        <li><b>Busca:</b> Typesense atrás da porta <code>MotorDeBusca</code>; índice derivado do Postgres, documento por
+          produto agrupado por EAN, filtro de canal sempre no adaptador (<code>motor-de-busca-typesense</code>).</li>
+      </ul>
+
+      <h2 id="canal">Isolamento por canal</h2>
+      <p>O canal é o dono do Shop: varejo, banco ou qualquer app (<code>canal-e-o-dono-do-shop</code>). Canal é dado, nunca
+        código (<code>canal-e-dado</code>).</p>
+      <ul>
+        <li><code>canal_id</code> not null com RLS forçada em toda tabela desde a primeira migration, preenchido por
+          <code>comCanal</code> em toda transação (<code>varejista-do-atlas-e-rls</code>).</li>
+        <li>Dois papéis: <code>mall_admin</code> (dono do schema) e <code>mall_user</code> (só DML, preso à RLS). A API
+          recusa subir como dono ou superusuário.</li>
+        <li><code>idvarejista</code> do Atlas = <code>canal.id_atlas</code> = <code>id_varejista</code> do LL: mesmo valor,
+          sem de-para (<code>id-varejista-e-a-chave-com-o-ll</code>).</li>
+        <li>O canal da requisição vem da origem e da sessão, nunca do corpo. Teste A × B em toda phase que cria tabela.</li>
+        <li>Nasce com uma célula, em pool. Depois, tier Plus (banco próprio) e Dedicado (célula própria pela mesma IaC),
+          como configuração e pipeline, quando alguém pedir (<code>uma-celula-em-pool</code>).</li>
+      </ul>
+
+      <h2 id="modulos">Módulos isolados e frete</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h4>Pagamento</h4>
+          <p><code>api/src/pagamento/**</code>, schema <code>pagamento</code>, worker e filas próprios, secrets que só ele vê
+            (Pagar.me, Konduto), lint que barra import nos dois sentidos. Fala com o pedido só por
+            <code>checkout-handoff.md</code>. Na entrega, a pasta vai para um repositório do time de pagamento e a fila aponta
+            para o novo consumidor, sem mudar o core (<code>pagamento-em-pacote-isolado</code>,
+            <code>pagamento-proprio-ate-o-time-de-pagamento</code>). Private Label por uma porta única de provedor de cartão
+            (<code>barramento-de-private-label</code>).</p>
+        </div>
+        <div class="panel">
+          <h4>Promoções</h4>
+          <p><code>api/src/promocoes/**</code>, schema <code>promocoes</code>, mesmo molde. <code>avaliar</code> é síncrono
+            (função hoje, HTTP quando virar produto); reservar, confirmar e liberar por comando e evento. O motor não
+            conhece o Rock Mall: recebe um contexto genérico e devolve desconto rateado por item, quem paga e acúmulo extra
+            (<code>motor-de-promocoes-isolado</code>).</p>
+        </div>
+      </div>
+      <h3>Frete</h3>
+      <p>Motor próprio (<code>motor-de-frete-no-rock-mall</code>). PDP e carrinho usam só a estimativa da tabela aprendida
+        por seller (<code>tabela-de-frete-aprendida</code>). No checkout, cotação real: uma chamada por seller, sellers em
+        paralelo, tempo limite curto, circuit breaker por integrador. O frete escolhido vira cotação congelada; o LL não
+        recota no envio.</p>
+      <div class="callout callout--bad"><svg><use href="#i-alert"/></svg><div>
+        <p><b>Conflito: quem fala com o integrador.</b> <code>cotacao-de-frete-direto-nos-integradores</code> (16/11) manda
+          cotar direto nas APIs de VTEX, AnyMarket e outros, com credenciais por seller migradas do LL para os secrets do
+          Rock Mall. <code>seller-cadastrado-no-ll</code> (20/11) diz que o Rock Mall não guarda credencial de seller nem
+          fala direto com o integrador. Nenhuma cita a outra; a Phase 6b e o README de contratos seguem a de 16/11. Falta
+          decisão explícita: como o motor cota sem credencial.</p>
+      </div></div>
+
+      <h2 id="falhas">Quando algo falha</h2>
+      <p>Só os comportamentos já decididos.</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Falha</th><th>O que acontece</th><th>Fonte</th></tr></thead>
+          <tbody>
+            <tr><td>Hub de carteiras fora</td><td>A página não quebra: saldo e ganho previsto somem, a compra em dinheiro segue. <code>resgate.recusado</code> antes do pagamento cancela o grupo ou pede outro meio; nunca cobra o restante sem reserva confirmada.</td><td>ROADMAP Phase 11; <code>carteira-de-beneficios.md</code></td></tr>
+            <tr><td>Indica Rock fora</td><td>O código digitado não é aceito naquele momento, com mensagem clara; o resto do carrinho segue.</td><td><code>indica-rock-cupom-de-indicacao.md</code></td></tr>
+            <tr><td>Cotação real de frete falha</td><td>Usa a estimativa da tabela quando confiável (célula com menos de 7 dias, mesma região e faixa, SKUs com dimensão real, seller sem divergência alta); o seller recebe esse valor. Sem estimativa confiável, trava só os itens daquele seller; o resto do carrinho segue.</td><td><code>fallback-da-cotacao-de-frete</code></td></tr>
+            <tr><td>Push da régua sem endpoint no Atlas</td><td>Push da régua desligado; o e-mail pelo <code>ll_emails</code> segue.</td><td><code>destinatario-e-variaveis-da-regua</code></td></tr>
+            <tr><td>Erro de integrador no pedido do seller</td><td>Timeout ou 5xx do conector: o LL tenta de novo e só publica o resultado; nunca vira status.</td><td><code>status-separado-da-etapa</code></td></tr>
+            <tr><td>Lote do hub de preço e estoque recusado</td><td>401, 400, 5xx ou timeout marcam o lote todo como <code>ERROR</code> no LL; a busca diária corrige.</td><td><code>ll-hub-rock-mall.md</code></td></tr>
+            <tr><td>Conector não cancela</td><td><code>cancelamento_manual_necessario</code> vira tarefa do atendimento da Rock no backoffice, com prazo de 2 dias úteis e alerta; nada é estornado antes.</td><td><code>estorno-depois-do-cancelamento-efetivo</code></td></tr>
+            <tr><td>Mensagem fora de ordem, duplicada ou desconhecida</td><td>Duplicada descarta, à frente espera, desconhecida e esgotada vão para a DLQ com alerta.</td><td><code>idempotencia-e-ordem-das-mensagens-sqs</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Os alertas da lista fechada e o monitor sintético estão em <a href="fluxos.html#f31">F31</a>.</p>
+    </article>
+  </div>
+
+</main>
+<!--FOOTER--><footer class="foot"><div class="foot__in"><span>Documentação gerada a partir de <code>.rock-pilot/</code> e <code>ROADMAP.md</code>, estado de 24/11/2026 (decisão mais recente lida).</span><span>Fonte de verdade: o repositório. Se este HTML divergir, vale o <code>.rock-pilot/</code>.</span></div></footer><!--/FOOTER-->
+</body>
+</html>

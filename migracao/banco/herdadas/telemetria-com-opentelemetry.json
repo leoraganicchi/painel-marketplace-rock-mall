@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "backend-de-observabilidade pendente.",
+  "data": "",
+  "estudo": "E02",
+  "id": "telemetria-com-opentelemetry",
+  "onde": "tecnico/estrutura › Observabilidade e alertas; tecnico/fluxos › F31",
+  "ordem": 88,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Todo log e rastro leva canal_id e correlacaoId; nunca CPF, token, endereço ou telefone, com teste que varre os logs. Rastros, métricas e logs estruturados com canal_id e correlacaoId; exportador OTLP configurável. Nenhum CPF, token, endereço ou telefone em log, com teste que varre os logs. Eventos de produto pelo coletor do Atlas, que o Atlas constrói primeiro.",
+  "titulo": "OpenTelemetry desde a Phase 2; logs no CloudWatch até haver backend"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "curadoria-de-sellers-por-varejista",
+  "ordem": 4,
+  "origem": "Estudo 24/11",
+  "pergunta": "Qual a lista real de sellers ativos e por qual conector cada um entra?",
+  "quem": "Banco de produção do LL",
+  "trava": [
+    "ingestao-catalogo",
+    "habilitar-seller"
+  ]
+}

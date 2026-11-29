@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "seguranca-das-integracoes-do-ll",
+  "onde": "tecnico/pendencias › Segurança das integrações do LL; tecnico/api › Convenções",
+  "ordem": 104,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O Rock Mall exigirá autenticação por canal e webhook assinado nas integrações que consumir. O restante é pendência.",
+  "titulo": "Há uma decisão de segurança sobre integrações com o LL"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "P04",
+  "motivo": "Pedido do Leonardo em 28/11. Antes estava registrado como decisão D05, tomada só por ele; agora precisa do Matheus.",
+  "opcoes": [
+    "Sim, no escopo, priorizadas no roadmap de habilitação",
+    "Não agora; reavaliar depois do MVP"
+  ],
+  "ordem": 3,
+  "pergunta": "Habilitar e desabilitar seller, categoria, marca e produto por canal, e configurar por grupo de canais, entram no escopo?",
+  "recomendacao": 0,
+  "status": "aberta"
+}

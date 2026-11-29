@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Contrato ainda é proposta.",
+  "data": "",
+  "estudo": "E02",
+  "id": "pedido-do-seller-por-endpoint-novo-e-sqs",
+  "onde": "tecnico/fluxos › F13; tecnico/api › Pedido do seller",
+  "ordem": 97,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Filas rock-mall-para-ll-pedidos e ll-pedidos-para-rock-mall; o LL não recota o frete.",
+  "titulo": "Pedido de seller ao LL por endpoint novo e filas SQS, não pelo buildOrder"
+}

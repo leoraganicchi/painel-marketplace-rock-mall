@@ -1,0 +1,16 @@
+{
+  "id": "sylius",
+  "nome": "Sylius",
+  "notas": {
+    "canal": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Produto habilitado por canal e channel pricing."
+    }
+  },
+  "ordem": 6,
+  "resumo": "Symfony, canais e preço por canal.",
+  "rodada": 2,
+  "tipo": "open source",
+  "url": "https://github.com/Sylius/Sylius"
+}

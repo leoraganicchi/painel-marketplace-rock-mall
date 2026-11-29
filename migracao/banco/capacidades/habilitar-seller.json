@@ -1,0 +1,30 @@
+{
+  "contexto": "",
+  "depende": [
+    "elegibilidade"
+  ],
+  "descricao": "Status global (novo, ativo, pausado) e lista de sellers por canal, que começa vazia. Só a Rock mexe. Pausar vale na hora em todos os shops.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "habilitar-seller",
+  "lado": "admin",
+  "mercado": "Mercur e Vendure multivendor têm aprovação de seller.",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 16,
+  "origem": "Estudo 24/11 · Phases 5 e 12",
+  "problemas": [
+    "curadoria-sem-visibilidade"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Operação mínima do marketplace."
+  },
+  "refs": [
+    "mercur",
+    "vendure"
+  ],
+  "titulo": "Habilitar, pausar e tirar seller (global e por canal)"
+}

@@ -1,0 +1,21 @@
+{
+  "agente": {
+    "estudo": "Carga do estudo de 24/11",
+    "modelo": "claude-opus-5-5"
+  },
+  "alvo": {
+    "colecao": "capacidades",
+    "id": "offer-center",
+    "titulo": "Offer Center"
+  },
+  "area": [
+    "solucoes"
+  ],
+  "campo": "problemas",
+  "de": "—",
+  "em": "2026-11-28T20:37:55.662Z",
+  "evidencia": "Ligação proposta a partir do estudo de 24/11; só vale quando a solução for aprovada por Leonardo e Matheus.",
+  "executor": "agente",
+  "para": "receita-alem-comissao",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

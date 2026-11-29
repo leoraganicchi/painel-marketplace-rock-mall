@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "O guardrail \"Checkout não é nosso\" do ROADMAP/CLAUDE.md ainda diz que pagamento é do time de Checkout e Transação e não foi ajustado.; Guardrail 'Checkout não é nosso' e checkout-handoff.md dão pagamento ao time de Checkout e Transação.",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "pagamento-proprio-ate-o-time-de-pagamento",
+  "onde": "produto/visao › Regras que não se negociam; tecnico/estrutura › Módulos isolados; tecnico/fluxos › F12, F14; tecnico/pedido-e-dinheiro › Cobrança única",
+  "ordem": 63,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Cobrança pela Pagar.me, antifraude (Konduto), split, estorno e conciliação ficam no Rock Mall num pacote isolado (Phase 9b), que sai para o time de pagamento na entrega. O comprador nunca confirma pagamento.",
+  "titulo": "Rock Mall faz o próprio pagamento até o time de pagamento assumir"
+}

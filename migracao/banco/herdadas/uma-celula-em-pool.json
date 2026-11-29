@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "uma-celula-em-pool",
+  "onde": "tecnico/arquitetura › Isolamento por canal; produto/visao › Próximas fases",
+  "ordem": 74,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Todos os canais no mesmo banco, desenhado para separar depois em banco próprio ou célula dedicada pela mesma IaC.",
+  "titulo": "Uma célula em pool; tiers Plus e Dedicado só quando alguém pedir"
+}

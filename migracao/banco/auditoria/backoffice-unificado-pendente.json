@@ -1,0 +1,15 @@
+{
+  "data": "2026-11-11",
+  "id": "backoffice-unificado-pendente",
+  "ordem": 11,
+  "pergunta": "As referências trazem admin pronto; isso muda a decisão?",
+  "refs": [
+    "saleor",
+    "medusa",
+    "vendure",
+    "shopware"
+  ],
+  "tema": "backoffice-unificado (pendente)",
+  "texto": "Casa do backoffice em aberto.",
+  "veredito": "a-auditar"
+}

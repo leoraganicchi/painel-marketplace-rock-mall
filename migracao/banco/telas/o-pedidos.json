@@ -1,0 +1,129 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F18",
+    "F19",
+    "F20",
+    "F28"
+  ],
+  "id": "o-pedidos",
+  "notas": {
+    "Comportamento": [
+      "Status financeiro e etapa da jornada aparecem separados; erro de integrador nunca vira status (status-separado-da-etapa).",
+      "Se o conector permitir consultar o status, a rotina tenta confirmar o cancelamento sozinha antes de escalar.",
+      "Pedido de cancelamento feito no bot da SmartNX vira atendimento humano aqui (atendimento-pela-smartnx).",
+      "Não há tela de lançar nota ou rastreio pelo atendimento (seller-manual-fora-do-piloto)."
+    ],
+    "Regra de negócio": [
+      "Cancelamento e devolução são uma solicitação por item e quantidade, com motivo, origem, quem e quando (cancelamento-e-devolucao-por-solicitacao). O atendimento pode abrir em nome do cliente.",
+      "Quando o conector não cancela, o atendimento da Rock cancela no seller e confirma aqui; não é tarefa do canal (cancelamento-no-seller-pelo-atendimento-rock). Prazo de 2 dias úteis com alerta (estorno-depois-do-cancelamento-efetivo).",
+      "Devolução: o atendimento aprova, combina coleta com o seller fora do sistema e marca \"produto recebido\"; o estorno sai sozinho por componente (devolucao-conduzida-pelo-atendimento-no-piloto).",
+      "Cancelamento parcial devolve o frete só com o último item do seller; o atendimento pode forçar a devolução do frete informando o motivo (frete-no-cancelamento-e-devolucao)."
+    ],
+    "Risco": [
+      "O alerta da tarefa de cancelamento manual não está na lista fechada de alertas do piloto, que só aceita alerta novo por decisão (alertas-no-teams-com-plantao-da-infra) (lacuna).",
+      "A regra de frete em arrependimento e defeito aguarda validação do jurídico, sem pendência registrada (lacuna). O contrato smartnx-atendimento.md está (a confirmar)."
+    ]
+  },
+  "ordem": 106,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 10 e 10c · fluxos F18, F19, F20 e F28. Atendimento da Rock, alcance plataforma.",
+  "telas": [
+    {
+      "barra": "Backoffice · Pedidos",
+      "elementos": [
+        {
+          "texto": "id do pedido",
+          "tipo": "busca"
+        },
+        {
+          "texto": "Grupo [id] · 2 pedidos de seller",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Pedido de seller",
+            "Status",
+            "Etapa",
+            "Ação"
+          ],
+          "linhas": [
+            [
+              "Loja A",
+              "pago",
+              "enviado",
+              "Abrir devolução"
+            ],
+            [
+              "Loja B",
+              "pago",
+              "aguardando faturamento",
+              "Cancelar itens"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "texto": "Linha do tempopago → confirmado no seller → pacote 1 faturado → enviado …",
+          "tipo": "seller"
+        },
+        {
+          "texto": "Tarefas de cancelamento manual",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Pedido de seller",
+            "Prazo",
+            ""
+          ],
+          "linhas": [
+            [
+              "Loja B · [id]",
+              "2 dias úteis",
+              "Confirmar cancelamento no seller"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": true,
+              "texto": "Aprovar devolução"
+            },
+            {
+              "linha": true,
+              "texto": "Produto recebido"
+            },
+            {
+              "linha": true,
+              "texto": "Forçar devolução de frete"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "O atendente chega pelo id que a SmartNX passa.",
+      "menu": [
+        {
+          "on": true,
+          "texto": "Buscar pedido"
+        },
+        {
+          "on": false,
+          "texto": "Tarefas de cancelamento"
+        },
+        {
+          "on": false,
+          "texto": "Devoluções"
+        }
+      ],
+      "titulo": "A mesma linha do tempo do cliente."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Pedidos e atendimento"
+}

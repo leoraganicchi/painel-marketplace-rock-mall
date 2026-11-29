@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "contratos/README diz ll-envio-diario substituído, mas o cabeçalho do arquivo ainda diz 'a confirmar'; 'vendável' é só proposta.",
+  "data": "2026-11-10",
+  "estudo": "E02",
+  "id": "catalogo-lido-do-banco-do-ll",
+  "onde": "produto/visao › O que as decisões corrigiram; tecnico/arquitetura › Integrações (Substituídos); tecnico/fluxos › F06; tecnico/pendencias › Modelo de consumo do LL",
+  "ordem": 65,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O worker lê o banco do ll_produtos (réplica) por um único adaptador (FonteDeCatalogo). Substitui o envio diário do LL a um hub novo. Adaptador FonteDeCatalogo faz SELECT no MySQL e Postgres do ll_produtos (de preferência na réplica), agenda diária, upsert idempotente. Revisa catalogo-pelo-hub-do-ll. Responde a pendência modelo-de-consumo-do-ll (nem push nem só pull).",
+  "titulo": "Catálogo é lido do banco do LL uma vez por dia"
+}

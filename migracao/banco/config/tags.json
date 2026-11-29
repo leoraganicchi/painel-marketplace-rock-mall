@@ -1,0 +1,741 @@
+{
+  "itens": {
+    "capacidades": {
+      "acesso-papeis": [
+        "admin",
+        "seguranca"
+      ],
+      "acoes-em-massa": [
+        "admin",
+        "operacao"
+      ],
+      "api-feed": [
+        "integracoes",
+        "arquitetura"
+      ],
+      "apps-proprios": [
+        "integracoes",
+        "ux"
+      ],
+      "atendimento": [
+        "operacao",
+        "admin",
+        "integracoes"
+      ],
+      "base-tecnica": [
+        "arquitetura"
+      ],
+      "beneficios": [
+        "negocio",
+        "ux",
+        "integracoes"
+      ],
+      "busca": [
+        "ux",
+        "arquitetura"
+      ],
+      "cadastro-seller": [
+        "admin",
+        "integracoes"
+      ],
+      "canal-isolado": [
+        "arquitetura",
+        "seguranca"
+      ],
+      "cancelamento-devolucao": [
+        "negocio",
+        "ux",
+        "operacao"
+      ],
+      "carrinho": [
+        "ux",
+        "arquitetura"
+      ],
+      "checkout": [
+        "ux",
+        "arquitetura"
+      ],
+      "colecoes": [
+        "admin",
+        "ux"
+      ],
+      "composicao-pagina": [
+        "arquitetura",
+        "ux"
+      ],
+      "conciliacao": [
+        "negocio",
+        "operacao"
+      ],
+      "config-vigencia": [
+        "admin",
+        "arquitetura"
+      ],
+      "csv-curadoria": [
+        "admin",
+        "operacao"
+      ],
+      "cupom-boas-vindas": [
+        "negocio",
+        "ux"
+      ],
+      "curadoria-busca": [
+        "admin"
+      ],
+      "dois-meios": [
+        "negocio",
+        "ux"
+      ],
+      "elegibilidade": [
+        "negocio",
+        "arquitetura"
+      ],
+      "eventos-lake": [
+        "dados"
+      ],
+      "favoritos": [
+        "ux"
+      ],
+      "grupos-de-canais": [
+        "admin",
+        "operacao"
+      ],
+      "habilitar-categoria": [
+        "admin",
+        "negocio"
+      ],
+      "habilitar-marca": [
+        "admin"
+      ],
+      "habilitar-produto": [
+        "admin"
+      ],
+      "habilitar-seller": [
+        "admin",
+        "operacao"
+      ],
+      "indicacao": [
+        "negocio",
+        "integracoes"
+      ],
+      "ingestao-catalogo": [
+        "integracoes",
+        "arquitetura"
+      ],
+      "login-atlas": [
+        "integracoes",
+        "seguranca",
+        "ux"
+      ],
+      "marcas": [
+        "admin",
+        "operacao"
+      ],
+      "matching-ean": [
+        "arquitetura",
+        "negocio"
+      ],
+      "mercado-1p": [
+        "negocio"
+      ],
+      "motor-frete": [
+        "arquitetura",
+        "integracoes",
+        "negocio"
+      ],
+      "motor-promocoes": [
+        "negocio",
+        "arquitetura"
+      ],
+      "observabilidade": [
+        "operacao",
+        "arquitetura"
+      ],
+      "oferta-regiao": [
+        "negocio",
+        "ux"
+      ],
+      "offer-center": [
+        "negocio"
+      ],
+      "onboarding-termos": [
+        "ux",
+        "seguranca"
+      ],
+      "pagamento": [
+        "arquitetura",
+        "integracoes",
+        "negocio"
+      ],
+      "pagina-produto": [
+        "ux"
+      ],
+      "pedidos-linha-do-tempo": [
+        "ux"
+      ],
+      "ponte-atlas": [
+        "integracoes"
+      ],
+      "por-que-nao-aparece": [
+        "admin",
+        "operacao"
+      ],
+      "portal-seller": [
+        "admin",
+        "negocio"
+      ],
+      "private-label": [
+        "negocio",
+        "integracoes"
+      ],
+      "propagar": [
+        "admin",
+        "operacao"
+      ],
+      "regua-transacional": [
+        "admin",
+        "ux",
+        "integracoes"
+      ],
+      "resumo-shop": [
+        "dados",
+        "admin"
+      ],
+      "rock-ads": [
+        "negocio"
+      ],
+      "saude-seller": [
+        "dados",
+        "operacao"
+      ],
+      "taxonomia": [
+        "admin",
+        "arquitetura"
+      ],
+      "tema-por-canal": [
+        "ux",
+        "arquitetura"
+      ],
+      "testes-ab": [
+        "dados",
+        "ux"
+      ],
+      "trilha-auditoria": [
+        "admin",
+        "seguranca"
+      ],
+      "troca-aba": [
+        "operacao",
+        "integracoes"
+      ],
+      "variantes-componente": [
+        "ux",
+        "arquitetura"
+      ],
+      "white-label-ll": [
+        "negocio",
+        "integracoes"
+      ]
+    },
+    "decisoes": {},
+    "herdadas": {
+      "acesso-ao-backoffice-por-alcance-e-papel": [
+        "admin",
+        "seguranca"
+      ],
+      "acumulo-em-tres-passos": [
+        "negocio",
+        "integracoes"
+      ],
+      "api-de-ofertas-para-o-feed": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "aprovacao-humana-para-acoes-sensiveis": [
+        "operacao",
+        "seguranca"
+      ],
+      "atendimento-pela-smartnx": [
+        "operacao",
+        "integracoes",
+        "admin"
+      ],
+      "autenticacao-do-shop-igual-ao-mgm": [
+        "arquitetura",
+        "seguranca"
+      ],
+      "backoffice-unificado-pendente": [
+        "admin"
+      ],
+      "bandeira-fora-do-modelo": [
+        "negocio"
+      ],
+      "barramento-de-private-label": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "beneficio-acertado-pelo-financeiro": [
+        "negocio"
+      ],
+      "beneficios-por-programa": [
+        "negocio"
+      ],
+      "cadastro-de-seller-pelo-backoffice-no-ll": [
+        "admin",
+        "integracoes",
+        "seguranca"
+      ],
+      "cadastro-do-canal-por-cli-e-backoffice": [
+        "operacao",
+        "admin"
+      ],
+      "campanha-promocional-no-crm-no-piloto": [
+        "operacao",
+        "integracoes"
+      ],
+      "canal-e-dado": [
+        "arquitetura",
+        "admin"
+      ],
+      "canal-e-o-dono-do-shop": [
+        "negocio"
+      ],
+      "cancelamento-manual-pelo-atendimento": [
+        "operacao",
+        "integracoes",
+        "admin"
+      ],
+      "carrinho-abandonado-por-acao": [
+        "ux",
+        "negocio"
+      ],
+      "carrinho-no-servidor": [
+        "ux"
+      ],
+      "cartao-autoriza-antifraude-captura": [
+        "arquitetura",
+        "integracoes",
+        "seguranca"
+      ],
+      "catalogo-lido-do-banco-do-ll": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "categorias-bloqueadas-por-canal": [
+        "negocio",
+        "admin",
+        "ux"
+      ],
+      "cep-pelo-endereco-do-cliente": [
+        "ux",
+        "integracoes"
+      ],
+      "checkout-cobranca-unica-com-split": [
+        "ux",
+        "negocio"
+      ],
+      "cliente-cancela-ate-o-faturamento": [
+        "ux",
+        "negocio"
+      ],
+      "complemento-de-beneficios-ao-seller": [
+        "negocio",
+        "operacao"
+      ],
+      "conciliacao-automatica-com-a-pagarme": [
+        "operacao",
+        "integracoes"
+      ],
+      "cotacao-real-de-frete-no-checkout": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "cpf-em-memoria-na-api-de-atendimento": [
+        "seguranca",
+        "integracoes"
+      ],
+      "cupom-de-boas-vindas": [
+        "ux",
+        "negocio"
+      ],
+      "cupom-de-indicacao-pelo-indica-rock": [
+        "ux",
+        "integracoes"
+      ],
+      "data-lake-pelo-time-de-dados": [
+        "dados",
+        "seguranca"
+      ],
+      "desconto-do-seller-so-pelo-de-por": [
+        "negocio"
+      ],
+      "devolucao-conduzida-pelo-atendimento-no-piloto": [
+        "operacao"
+      ],
+      "erro-vira-alerta-com-dono": [
+        "operacao"
+      ],
+      "esqueleto-proprio": [
+        "arquitetura"
+      ],
+      "estorno-depois-do-cancelamento-efetivo": [
+        "negocio"
+      ],
+      "exportacao-em-todos-os-relatorios": [
+        "admin",
+        "dados",
+        "seguranca"
+      ],
+      "favoritos-avise-me-e-vistos-no-piloto": [
+        "ux"
+      ],
+      "feed-segue-com-mkplace-no-piloto": [
+        "ux",
+        "integracoes"
+      ],
+      "frete-no-cancelamento-e-devolucao": [
+        "negocio"
+      ],
+      "idempotencia-e-ordem-sqs": [
+        "arquitetura"
+      ],
+      "infra-em-ecs-nas-contas-rock-360": [
+        "arquitetura"
+      ],
+      "isolamento-por-canal-com-rls": [
+        "arquitetura",
+        "seguranca"
+      ],
+      "livro-de-valores-do-pedido-de-seller": [
+        "arquitetura",
+        "negocio"
+      ],
+      "ll-e-a-rock": [
+        "operacao",
+        "integracoes"
+      ],
+      "login-pelo-partner-handoff-do-atlas": [
+        "integracoes",
+        "seguranca",
+        "ux"
+      ],
+      "mall-data-pelo-time-de-dados": [
+        "negocio",
+        "dados"
+      ],
+      "marca-como-entidade": [
+        "admin"
+      ],
+      "matching-por-ean-na-v1": [
+        "arquitetura",
+        "negocio"
+      ],
+      "meios-de-pagamento-do-shop": [
+        "ux",
+        "negocio"
+      ],
+      "mensageria-sqs-outbox-inbox": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "mercado-1p-fora-do-escopo": [
+        "negocio"
+      ],
+      "monitor-sintetico-sem-compra": [
+        "operacao"
+      ],
+      "motor-de-busca-typesense": [
+        "arquitetura"
+      ],
+      "motor-de-frete-no-rock-mall": [
+        "arquitetura",
+        "negocio"
+      ],
+      "motor-de-promocoes-isolado": [
+        "arquitetura"
+      ],
+      "nada-de-404-seco": [
+        "ux"
+      ],
+      "nenhum-cpf-guardado-documentref": [
+        "seguranca",
+        "integracoes"
+      ],
+      "nota-de-servico-e-cbs-fora-do-piloto": [
+        "negocio"
+      ],
+      "oferta-eleita-por-menor-preco-final": [
+        "negocio",
+        "ux"
+      ],
+      "onboarding-com-aceite-no-primeiro-acesso": [
+        "ux",
+        "seguranca"
+      ],
+      "pagamento-em-pacote-isolado": [
+        "arquitetura"
+      ],
+      "pagamento-por-eventos-no-sqs": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "pagamento-proprio-ate-o-time-de-pagamento": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "pedido-do-seller-por-endpoint-novo-e-sqs": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "perfil-do-atlas-livro-de-enderecos": [
+        "ux",
+        "integracoes",
+        "seguranca"
+      ],
+      "piloto-encantech-shop-no-atlas": [
+        "negocio"
+      ],
+      "ponte-do-atlas-v1": [
+        "integracoes"
+      ],
+      "preco-e-estoque-pelo-hub-do-ll": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "preco-por-canal-so-por-promocao": [
+        "negocio"
+      ],
+      "primeira-arvore-de-categorias": [
+        "operacao",
+        "admin"
+      ],
+      "produto-e-oferta-separados": [
+        "arquitetura"
+      ],
+      "promocao-registra-quem-paga": [
+        "negocio"
+      ],
+      "promocoes-e-cupons-regras": [
+        "negocio",
+        "admin"
+      ],
+      "propagar-copiar-de-para": [
+        "admin",
+        "operacao"
+      ],
+      "proximas-fases-fora-do-piloto": [
+        "negocio"
+      ],
+      "qualidade-e-entrega-por-phase": [
+        "operacao"
+      ],
+      "rastreio-por-pacote-e-item": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "regra-do-ganho-de-pontos": [
+        "negocio"
+      ],
+      "regua-envio-push-pelo-atlas-email-pelo-ll": [
+        "integracoes",
+        "seguranca"
+      ],
+      "regua-transacional-do-shop-no-backoffice": [
+        "admin",
+        "ux",
+        "integracoes"
+      ],
+      "repos-no-padrao-do-atlas": [
+        "arquitetura"
+      ],
+      "reserva-de-estoque-no-pedido-pendente": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "resgate-orquestrado-pelo-rock-mall": [
+        "negocio",
+        "integracoes"
+      ],
+      "resumo-do-shop-no-backoffice": [
+        "admin",
+        "dados"
+      ],
+      "rock-pilot-como-metodo": [
+        "operacao"
+      ],
+      "rokiz-no-hub-de-carteiras": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "seguranca-das-integracoes-do-ll": [
+        "seguranca",
+        "integracoes"
+      ],
+      "seller-cadastrado-no-ll": [
+        "integracoes",
+        "seguranca"
+      ],
+      "seller-manual-fora-do-piloto": [
+        "operacao",
+        "negocio"
+      ],
+      "sellers-por-canal-pela-rock": [
+        "operacao",
+        "admin"
+      ],
+      "shop-so-de-sellers": [
+        "negocio"
+      ],
+      "stack-da-casa": [
+        "arquitetura"
+      ],
+      "status-separado-da-etapa": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "tagueamento-igual-ao-atlas": [
+        "dados",
+        "integracoes"
+      ],
+      "taxonomia-propria-do-rock-mall": [
+        "admin",
+        "operacao"
+      ],
+      "telemetria-com-opentelemetry": [
+        "arquitetura",
+        "dados",
+        "seguranca"
+      ],
+      "termos-por-varejista-pelo-juridico-da-rock": [
+        "operacao",
+        "seguranca"
+      ],
+      "todo-produto-vendavel-no-hub": [
+        "arquitetura",
+        "integracoes"
+      ],
+      "troca-fora-do-escopo": [
+        "ux",
+        "negocio"
+      ],
+      "troca-por-app-com-volta": [
+        "operacao",
+        "integracoes"
+      ],
+      "uma-celula-em-pool": [
+        "arquitetura"
+      ],
+      "vitrine-unica-por-configuracao": [
+        "arquitetura",
+        "ux"
+      ]
+    },
+    "problemas": {
+      "beneficio-diferencial": [
+        "negocio",
+        "ux"
+      ],
+      "card-sem-preco": [
+        "ux"
+      ],
+      "catalogo-qualidade": [
+        "integracoes",
+        "operacao"
+      ],
+      "curadoria-sem-visibilidade": [
+        "admin",
+        "operacao"
+      ],
+      "dados-fora-da-rock": [
+        "dados",
+        "seguranca"
+      ],
+      "dependencia-mkplace": [
+        "negocio",
+        "arquitetura"
+      ],
+      "erro-404-seco": [
+        "ux"
+      ],
+      "frescor-preco-estoque": [
+        "integracoes",
+        "arquitetura"
+      ],
+      "front-pouco-atrativo": [
+        "ux",
+        "admin"
+      ],
+      "grandes-desligaram": [
+        "negocio"
+      ],
+      "jornada-sem-dono": [
+        "operacao",
+        "arquitetura"
+      ],
+      "operacao-canal-a-canal": [
+        "operacao",
+        "admin"
+      ],
+      "personalizacao-sem-fork": [
+        "arquitetura",
+        "negocio"
+      ],
+      "pos-venda-multi-seller": [
+        "negocio",
+        "ux",
+        "operacao"
+      ],
+      "receita-alem-comissao": [
+        "negocio"
+      ],
+      "sessao-expirada": [
+        "ux",
+        "seguranca",
+        "integracoes"
+      ],
+      "varios-admins": [
+        "admin",
+        "operacao"
+      ],
+      "vender-ponta-a-ponta": [
+        "negocio",
+        "arquitetura"
+      ]
+    }
+  },
+  "lista": [
+    {
+      "id": "negocio",
+      "nome": "Regra de negócio"
+    },
+    {
+      "id": "arquitetura",
+      "nome": "Arquitetura"
+    },
+    {
+      "id": "admin",
+      "nome": "Admin"
+    },
+    {
+      "id": "ux",
+      "nome": "UX - Cliente"
+    },
+    {
+      "id": "operacao",
+      "nome": "Operação"
+    },
+    {
+      "id": "integracoes",
+      "nome": "Integrações"
+    },
+    {
+      "id": "dados",
+      "nome": "Dados e métricas"
+    },
+    {
+      "id": "seguranca",
+      "nome": "Segurança e LGPD"
+    }
+  ],
+  "nota": "Tags definidas por Leonardo em 28/11. Classificação inicial feita pelo Claude; ajuste na tela."
+}

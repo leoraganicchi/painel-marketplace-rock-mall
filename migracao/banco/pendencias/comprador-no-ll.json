@@ -1,0 +1,10 @@
+{
+  "id": "comprador-no-ll",
+  "ordem": 8,
+  "origem": "Estudo 24/11",
+  "pergunta": "Como o comprador (documentRef, sem CPF) vira cliente no LL?",
+  "quem": "Não dito",
+  "trava": [
+    "checkout"
+  ]
+}

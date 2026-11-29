@@ -1,0 +1,12 @@
+{
+  "descricao": "A visibilidade depende de seller, categoria, marca, produto, estoque e região; sem uma regra única e visível, cada caso vira investigação.",
+  "evidencia": "A confirmar com a operação (quantos chamados de 'produto não aparece').",
+  "id": "curadoria-sem-visibilidade",
+  "impacto": 4,
+  "lado": "admin",
+  "ordem": 5,
+  "origem": "Nova · 28/11",
+  "status": "hipotese",
+  "titulo": "Operador não sabe por que um produto aparece ou não",
+  "urgencia": 3
+}

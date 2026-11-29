@@ -1,0 +1,30 @@
+{
+  "contexto": "Pendências backoffice-unificado e papeis-do-backoffice bloqueiam.",
+  "depende": [
+    "canal-isolado"
+  ],
+  "descricao": "Alcance plataforma (Rock) ou canal; um usuário com vínculos em vários canais, papel por vínculo, checado na API.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "acesso-papeis",
+  "lado": "admin",
+  "mercado": "Saleor e Medusa têm permissões por canal/grupo.",
+  "modulo": "Backoffice e acesso",
+  "ordem": 48,
+  "origem": "Estudo 24/11 · Phase 12",
+  "problemas": [
+    "varios-admins"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "No MVP só a operação da Rock entra; os papéis do canal podem vir na Fase 2, mas o modelo nasce agora."
+  },
+  "refs": [
+    "saleor",
+    "medusa"
+  ],
+  "titulo": "Usuários, vínculos, alcance e papéis"
+}

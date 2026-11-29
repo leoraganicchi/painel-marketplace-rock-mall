@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Contrato atlas-perfil-e-loja diz que o Rock Mall grava nome, e-mail, telefone e endereço; destinatario-e-variaveis-da-regua (24/11) diz que o e-mail não é guardado. Campos persistidos a decidir.; Rota a confirmar; comprador-no-ll pendente; grafia do documentRef oscila.",
+  "data": "2026-11-24",
+  "estudo": "E02",
+  "id": "nenhum-cpf-guardado-documentref",
+  "onde": "produto/visao › Regras que não se negociam; tecnico/estrutura › Identidade; tecnico/fluxos › F12; tecnico/api › Atlas: selo",
+  "ordem": 77,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Quando LL ou pagamento precisam do CPF, ele viaja selado pelo Atlas (JWE) e o Rock Mall não abre o selo. Exceção: a API de atendimento da SmartNX recebe o CPF, troca por documentRef e descarta, só em memória.",
+  "titulo": "Nenhum CPF guardado nem logado; a pessoa é o documentRef do Atlas"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Se o propagar fica no backoffice do Rock Mall ou no Custom do Atlas está em aberto (admin-do-shop-no-custom).; admin-do-shop-no-custom (pendente) pergunta se 'propagar' existe no Custom.",
+  "data": "",
+  "estudo": "E02",
+  "id": "propagar-copiar-de-para",
+  "onde": "tecnico/estrutura › Configuração por canal; produto/backoffice › Configuração por canal e propagar; tecnico/fluxos › F05",
+  "ordem": 45,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "copiar --de --para é o propagar mínimo e não leva dado de A para B. No backoffice, propagar vale para vários canais, com prévia da diferença e trilha, só no alcance plataforma.",
+  "titulo": "Propagar configuração: CLI copiar na Phase 3, tela no backoffice na Phase 12"
+}

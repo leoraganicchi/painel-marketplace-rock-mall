@@ -1,0 +1,19 @@
+{
+  "sobre": "Dúvidas abertas que dependem de alguém de fora do painel. As que travam capacidades estão ligadas a elas. Fonte: estudo de 24/11 (31 pendências; aqui as que pesam no roadmap).",
+  "itens": [
+    { "id": "alvo-shop-no-atlas", "pergunta": "O Atlas registra o Rock Mall como parceiro do alvo shop no lugar da MKPLACE?", "trava": ["login-atlas", "troca-aba"], "quem": "Time do Atlas", "origem": "Estudo 24/11" },
+    { "id": "backoffice-unificado", "pergunta": "Qual é a casa do backoffice: Custom do Atlas, backoffice novo da Rock ou o do Rock Mall?", "trava": ["acesso-papeis", "composicao-pagina"], "quem": "Não dito", "origem": "Estudo 24/11" },
+    { "id": "papeis-do-backoffice", "pergunta": "Quais papéis o backoffice tem e o que o canal nunca faz, nem como administrador?", "trava": ["acesso-papeis"], "quem": "Matheus Gomes (em estudo)", "origem": "Estudo 24/11" },
+    { "id": "personalizacao-dos-varejos-grandes", "pergunta": "Quais personalizações os varejos maiores têm hoje na MKPLACE?", "trava": ["variantes-componente"], "quem": "Não dito", "origem": "Estudo 24/11" },
+    { "id": "curadoria-de-sellers-por-varejista", "pergunta": "Qual a lista real de sellers ativos e por qual conector cada um entra?", "trava": ["ingestao-catalogo", "habilitar-seller"], "quem": "Banco de produção do LL", "origem": "Estudo 24/11" },
+    { "id": "onboarding-de-conector-por-api", "pergunta": "Como cada conector aceita o onboarding pelo endpoint de cadastro de seller?", "trava": ["cadastro-seller"], "quem": "Não dito", "origem": "Estudo 24/11" },
+    { "id": "frescor-de-preco-e-estoque-do-ll", "pergunta": "Como o carrinho revalida na origem e qual a idade máxima aceitável do preço?", "trava": ["carrinho"], "quem": "Não dito", "origem": "Estudo 24/11" },
+    { "id": "cartao-private-label", "pergunta": "Como liquidar e repassar ao seller quando o dinheiro vem do emissor?", "trava": ["private-label"], "quem": "Não dito", "origem": "Estudo 24/11" },
+    { "id": "comprador-no-ll", "pergunta": "Como o comprador (documentRef, sem CPF) vira cliente no LL?", "trava": ["checkout"], "quem": "Não dito", "origem": "Estudo 24/11" },
+    { "id": "rotas-do-push-sem-navigate", "pergunta": "Como o Atlas leva a pessoa a uma rota da vitrine sem deeplink?", "trava": ["regua-transacional", "favoritos"], "quem": "Time do Atlas", "origem": "Estudo 24/11" },
+    { "id": "backend-de-observabilidade", "pergunta": "Para onde vão rastros, métricas e logs?", "trava": ["observabilidade"], "quem": "Time de infra", "origem": "Estudo 24/11" },
+    { "id": "metricas-do-piloto", "pergunta": "Quais métricas e limites decidem o go/no-go e o segundo canal?", "trava": ["troca-aba"], "quem": "Não dito; painel pelo time de dados", "origem": "Estudo 24/11" },
+    { "id": "checklist-de-paridade-com-a-mkplace", "pergunta": "O que a MKPLACE faz hoje que o Rock Mall precisa fazer antes da troca?", "trava": ["troca-aba"], "quem": "Matheus Gomes", "origem": "Estudo 24/11" },
+    { "id": "seguranca-das-integracoes-do-ll", "pergunta": "Quem cuida das rotas do LL achadas sem autenticação antes de o Rock Mall consumi-las?", "trava": ["ingestao-catalogo", "checkout"], "quem": "Não dito", "origem": "Estudo 24/11" }
+  ]
+}

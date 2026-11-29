@@ -1,0 +1,471 @@
+{
+  "sobre": "Capacidades (entregas) do Rock Mall. Esforço em semanas-dev, estimativa inicial a revisar com o time. A recomendação de fase é do Claude, com base no estudo de 24/11/2026 e em conhecimento de mercado ainda a confirmar nos estudos de REA (confiança indica isso).",
+  "modulos": ["Plataforma", "Canal e configuração", "Catálogo e curadoria", "Sellers", "Vitrine e descoberta", "Produto e oferta", "Carrinho e checkout", "Pagamento e financeiro", "Pedidos e pós-venda", "Promoções e benefícios", "Comunicação", "Backoffice e acesso", "Dados e observabilidade", "Lançamento"],
+  "itens": [
+    {
+      "id": "base-tecnica", "titulo": "Base técnica", "modulo": "Plataforma", "lado": "plataforma",
+      "descricao": "Repositórios, API e worker, Postgres com migrations imutáveis, audit_log, /health, pipeline de qualidade e OpenTelemetry.",
+      "problemas": [], "esforco": { "min": 3, "max": 5 }, "depende": [],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Tudo depende dela." },
+      "mercado": "Todas as referências entregam isso pronto; no esqueleto próprio é custo inicial inevitável.",
+      "contexto": "Stack da casa (Node 22, Fastify, Postgres, pg-boss, React/Vite), padrão Atlas e Indica Rock.",
+      "origem": "Estudo 24/11 · Phase 2", "refs": []
+    },
+    {
+      "id": "canal-isolado", "titulo": "Canal como dado e isolamento por canal", "modulo": "Canal e configuração", "lado": "plataforma",
+      "descricao": "Tabela canal, canal_id em toda linha com RLS forçada, resolvedor do canal pela origem. Canal novo entra por configuração, sem código.",
+      "problemas": ["operacao-canal-a-canal", "personalizacao-sem-fork"], "esforco": { "min": 3, "max": 4 }, "depende": ["base-tecnica"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "É o que permite 100 shops com um código só; mudar depois é migração cara." },
+      "mercado": "Saleor e Medusa v2 modelam 'channel'/'sales channel' como entidade de primeira classe; Vendure isola por Channel. A confirmar no REA se alguém usa RLS no banco.",
+      "contexto": "Canal = dono do Shop (varejo, banco, outra estrutura), 1:1 com o Shop. Sem bandeira nem loja física.",
+      "origem": "Estudo 24/11 · Phase 3", "refs": ["saleor", "medusa", "vendure"]
+    },
+    {
+      "id": "config-vigencia", "titulo": "Configuração por canal com vigência", "modulo": "Canal e configuração", "lado": "admin",
+      "descricao": "Tudo que muda por canal (termos, meios de pagamento, promoções, régua, tema) vale sem deploy, com data de início e histórico.",
+      "problemas": ["operacao-canal-a-canal"], "esforco": { "min": 2, "max": 3 }, "depende": ["canal-isolado"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Base para tudo que é por canal." },
+      "mercado": "Magento tem escopos de configuração (global, website, store view); Shopware configura por sales channel.",
+      "contexto": "Modelar já com o campo de escopo (plataforma, grupo, canal) para os grupos de canais não exigirem migração.",
+      "origem": "Estudo 24/11 · Phase 3", "refs": ["magento", "shopware"]
+    },
+    {
+      "id": "grupos-de-canais", "titulo": "Grupos de canais com herança e exceção", "modulo": "Canal e configuração", "lado": "admin",
+      "descricao": "Configurar e curar por grupo (ex.: 'bancos: sem bebida alcoólica', 'supermercados padrão'), com o canal herdando e podendo ter exceção. Substitui o 'propagar' por cópia.",
+      "problemas": ["operacao-canal-a-canal"], "esforco": { "min": 3, "max": 5 }, "depende": ["config-vigencia"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "No piloto há um canal só. Vira essencial antes do 2º ao 11º canal; o escopo já nasce modelado no MVP." },
+      "mercado": "Magento: herança 'usar padrão' entre escopos. Akeneo: regras aplicadas por canal. A confirmar no REA rodada 2.",
+      "contexto": "Pedido do Leonardo em 28/11: operar 100 shops canal a canal não escala.",
+      "origem": "Nova · 28/11", "refs": ["magento", "akeneo"]
+    },
+    {
+      "id": "propagar", "titulo": "Propagar configuração com prévia da diferença", "modulo": "Canal e configuração", "lado": "admin",
+      "descricao": "Copiar configuração de um canal para outros, mostrando a diferença antes e registrando quem, quando e o quê.",
+      "problemas": ["operacao-canal-a-canal"], "esforco": { "min": 1, "max": 2 }, "depende": ["config-vigencia"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Útil quando houver mais de um canal; com grupos de canais, vira o caso simples de aplicar a um grupo." },
+      "mercado": "O admin da MKPLACE é elogiado pelo 'propagar' (ideação).",
+      "contexto": "No estudo é só cópia por CLI (Phase 3) e tela na Phase 12.",
+      "origem": "Estudo 24/11 · Phases 3 e 12", "refs": ["mkplace"]
+    },
+    {
+      "id": "login-atlas", "titulo": "Login pelo partner handoff do Atlas e modo anônimo", "modulo": "Plataforma", "lado": "cliente",
+      "descricao": "Navegação anônima; login sem senha quando a ação pede identidade, sessão curta em cookie, token nunca na URL.",
+      "problemas": ["sessao-expirada"], "esforco": { "min": 3, "max": 4 }, "depende": ["base-tecnica"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Sem login não há compra; resolve o 'sessão expirada' do caso de 21/10." },
+      "mercado": "Padrão de mercado para WebView em superapp: troca de código de uso único servidor a servidor.",
+      "contexto": "Depende da pendência alvo-shop-no-atlas para o login real.",
+      "origem": "Estudo 24/11 · Phase 4", "refs": []
+    },
+    {
+      "id": "ponte-atlas", "titulo": "Ponte com o Atlas e simulador", "modulo": "Plataforma", "lado": "plataforma",
+      "descricao": "HostAdapter da ponte v1 (tema, fechar WebView, eventos) e simulador do Atlas para desenvolver sem o app.",
+      "problemas": [], "esforco": { "min": 2, "max": 3 }, "depende": ["base-tecnica"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "O piloto roda dentro do Atlas." },
+      "mercado": "", "contexto": "A ponte v1 não tem 'voltar' nem navigate (pendência de deeplink).",
+      "origem": "Estudo 24/11 · Phase 4", "refs": []
+    },
+    {
+      "id": "tema-por-canal", "titulo": "Tema por canal em tokens", "modulo": "Vitrine e descoberta", "lado": "cliente",
+      "descricao": "Cores, logo, fonte, raio e textos por canal; no Atlas vem do app.getTheme, fora dele da configuração.",
+      "problemas": ["personalizacao-sem-fork"], "esforco": { "min": 1, "max": 2 }, "depende": ["config-vigencia"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "A vitrine precisa ter a cara do canal desde o piloto." },
+      "mercado": "White label por tokens é o padrão (Shopware themes, storefronts headless).",
+      "contexto": "Padrão rock-encantech como fallback.",
+      "origem": "Estudo 24/11 · Phase 4b", "refs": ["shopware"]
+    },
+    {
+      "id": "composicao-pagina", "titulo": "Composição da página pelo servidor", "modulo": "Vitrine e descoberta", "lado": "admin",
+      "descricao": "Seções, vitrines e banners vêm do servidor e são editados no backoffice, sem deploy.",
+      "problemas": ["personalizacao-sem-fork", "front-pouco-atrativo"], "esforco": { "min": 3, "max": 5 }, "depende": ["config-vigencia"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "É o que torna a vitrine dinâmica sem release; no MVP pode começar com poucos tipos de seção." },
+      "mercado": "Shopware Shopping Experiences; o feed da MKPLACE tem cinco tipos de card (mídia, carrossel, deck, row, oferta).",
+      "contexto": "Dá à operação o poder de mexer na vitrine de vários shops sem time de dev.",
+      "origem": "Estudo 24/11 · Phase 4b", "refs": ["shopware", "mkplace"]
+    },
+    {
+      "id": "variantes-componente", "titulo": "Catálogo fechado de variantes de componente", "modulo": "Vitrine e descoberta", "lado": "admin",
+      "descricao": "Cabeçalho, card de produto e filtros escolhidos num catálogo fechado por canal. Personalização que não cabe vira variante para todos.",
+      "problemas": ["personalizacao-sem-fork", "grandes-desligaram"], "esforco": { "min": 3, "max": 4 }, "depende": ["tema-por-canal"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Os varejos grandes pedem personalização; o primeiro catálogo depende de exemplos reais deles (pendência)." },
+      "mercado": "", "contexto": "Pendência personalizacao-dos-varejos-grandes.",
+      "origem": "Estudo 24/11 · Phase 4b", "refs": []
+    },
+    {
+      "id": "onboarding-termos", "titulo": "Onboarding e aceite de termos por canal", "modulo": "Vitrine e descoberta", "lado": "cliente",
+      "descricao": "No primeiro acesso ao Shop do canal: termos versionados, privacidade, uso dos dados do superapp e opt-in opcional.",
+      "problemas": [], "esforco": { "min": 2, "max": 3 }, "depende": ["login-atlas", "config-vigencia"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Exigência jurídica e de LGPD para vender." },
+      "mercado": "", "contexto": "Textos do jurídico da Rock.",
+      "origem": "Estudo 24/11 · Phase 4c", "refs": []
+    },
+    {
+      "id": "ingestao-catalogo", "titulo": "Ingestão do catálogo do LL", "modulo": "Catálogo e curadoria", "lado": "plataforma",
+      "descricao": "Catálogo lido do banco do LL uma vez por dia; preço e estoque pelo hub rock-mall a cada 3 minutos; relatório de lidos, criados, alterados e rejeitados.",
+      "problemas": ["catalogo-qualidade", "frescor-preco-estoque"], "esforco": { "min": 4, "max": 6 }, "depende": ["canal-isolado"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Sem catálogo não há Shop." },
+      "mercado": "Mercur e Medusa recebem catálogo por API ou importação; a leitura direta do banco é escolha nossa (a auditar).",
+      "contexto": "LL é da Rock; mudança no código de produção do LL precisa de aprovação.",
+      "origem": "Estudo 24/11 · Phases 5 e 5b", "refs": ["mercur", "medusa"]
+    },
+    {
+      "id": "taxonomia", "titulo": "Taxonomia própria com de-para e fila 'a classificar'", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Árvore própria (base Google pt-BR), de-para da categoria de origem, produto sem categoria fora da vitrine, eixos de variação e facetas por categoria.",
+      "problemas": ["catalogo-qualidade", "curadoria-sem-visibilidade"], "esforco": { "min": 3, "max": 5 }, "depende": ["ingestao-catalogo"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Busca, facetas e bloqueio por categoria dependem dela." },
+      "mercado": "Akeneo trata família e atributos obrigatórios por categoria; Saleor tem product types com atributos.",
+      "contexto": "Mantida pelo time de operações da Rock.",
+      "origem": "Estudo 24/11 · Phases 5 e 12", "refs": ["akeneo", "saleor"]
+    },
+    {
+      "id": "marcas", "titulo": "Marcas canônicas com apelidos", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Marca (fabricante) como entidade, com nome canônico, apelidos e fila de juntar ou criar.",
+      "problemas": ["catalogo-qualidade"], "esforco": { "min": 1, "max": 2 }, "depende": ["ingestao-catalogo"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Pré-requisito para habilitar e desabilitar marca por canal e para facetas." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 5", "refs": []
+    },
+    {
+      "id": "matching-ean", "titulo": "Produto × oferta: agrupar ofertas pelo EAN", "modulo": "Produto e oferta", "lado": "plataforma",
+      "descricao": "Produto e variante como identidade do catálogo; oferta = seller × variante, com preço e estoque próprios. Na v1, SKUs de sellers diferentes se agrupam pelo EAN.",
+      "problemas": ["catalogo-qualidade"], "esforco": { "min": 2, "max": 3 }, "depende": ["ingestao-catalogo"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Modelo central de marketplace; difícil de mudar depois." },
+      "mercado": "Mercur: oferta = seller × variante. Padrão em marketplaces com buy box.",
+      "contexto": "No LL o EAN é opcional: SKU sem EAN vira produto com oferta única.",
+      "origem": "Estudo 24/11 · Phase 5", "refs": ["mercur"]
+    },
+    {
+      "id": "elegibilidade", "titulo": "Motor único de elegibilidade por canal", "modulo": "Catálogo e curadoria", "lado": "plataforma",
+      "descricao": "Uma regra só decide se um item aparece no canal: seller ativo → seller no canal → categoria → marca → produto → oferta com estoque e entrega no CEP. Aplicada igual em busca, feed, vitrine, página de produto e carrinho.",
+      "problemas": ["curadoria-sem-visibilidade", "card-sem-preco", "operacao-canal-a-canal"], "esforco": { "min": 2, "max": 4 }, "depende": ["canal-isolado", "matching-ean"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Sem uma regra única, cada tela decide diferente e volta o card sem preço; é o alicerce de todo liga/desliga." },
+      "mercado": "Saleor: ProductChannelListing (publicado, disponível para compra, visível na listagem). Medusa: produto ligado a sales channel. A confirmar no REA.",
+      "contexto": "Consolida as decisões sellers-por-canal-pela-rock e categorias-bloqueadas-por-canal e as capacidades novas de marca e produto.",
+      "origem": "Nova · 28/11", "refs": ["saleor", "medusa"]
+    },
+    {
+      "id": "habilitar-seller", "titulo": "Habilitar, pausar e tirar seller (global e por canal)", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Status global (novo, ativo, pausado) e lista de sellers por canal, que começa vazia. Só a Rock mexe. Pausar vale na hora em todos os shops.",
+      "problemas": ["curadoria-sem-visibilidade"], "esforco": { "min": 1, "max": 2 }, "depende": ["elegibilidade"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Operação mínima do marketplace." },
+      "mercado": "Mercur e Vendure multivendor têm aprovação de seller.", "contexto": "",
+      "origem": "Estudo 24/11 · Phases 5 e 12", "refs": ["mercur", "vendure"]
+    },
+    {
+      "id": "habilitar-categoria", "titulo": "Bloquear categoria por canal (com as filhas)", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Categoria bloqueada some da busca, das facetas, das vitrines, do feed e da página de produto do canal; o carrinho recusa.",
+      "problemas": ["curadoria-sem-visibilidade"], "esforco": { "min": 1, "max": 2 }, "depende": ["elegibilidade", "taxonomia"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Exigência de canais como banco (sem bebida alcoólica)." },
+      "mercado": "", "contexto": "'Bloquear a categoria bloqueia as filhas' ainda é proposta no estudo.",
+      "origem": "Estudo 24/11 · Phase 12", "refs": []
+    },
+    {
+      "id": "habilitar-marca", "titulo": "Habilitar e desabilitar marca por canal", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Lista de marcas bloqueadas por canal (e por grupo de canais na Fase 2), aplicada pelo motor de elegibilidade.",
+      "problemas": ["curadoria-sem-visibilidade"], "esforco": { "min": 1, "max": 1.5 }, "depende": ["elegibilidade", "marcas"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Custo marginal baixo se feito junto com seller e categoria; pedido explícito da operação." },
+      "mercado": "", "contexto": "Não existe no estudo de 24/11; pedido do Leonardo em 28/11.",
+      "origem": "Nova · 28/11", "refs": []
+    },
+    {
+      "id": "habilitar-produto", "titulo": "Habilitar e desabilitar produto por canal", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Tirar ou devolver um produto (ou variante) de um canal, com motivo e trilha, sem afetar os outros canais.",
+      "problemas": ["curadoria-sem-visibilidade"], "esforco": { "min": 1, "max": 1.5 }, "depende": ["elegibilidade"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Necessário para tratar produto problemático no piloto sem pausar o seller inteiro." },
+      "mercado": "Saleor e Medusa publicam produto por canal.", "contexto": "Não existe no estudo de 24/11; pedido do Leonardo em 28/11.",
+      "origem": "Nova · 28/11", "refs": ["saleor", "medusa"]
+    },
+    {
+      "id": "por-que-nao-aparece", "titulo": "\"Por que este produto não aparece no canal X?\"", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Busca um produto e mostra, canal a canal, qual regra da elegibilidade o tira (seller pausado, categoria bloqueada, sem estoque, sem entrega no CEP…).",
+      "problemas": ["curadoria-sem-visibilidade", "jornada-sem-dono"], "esforco": { "min": 1, "max": 2 }, "depende": ["elegibilidade"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Barato se o motor de elegibilidade devolver o motivo; vira essencial com vários canais." },
+      "mercado": "Sem paralelo conhecido nas referências; a confirmar no REA.",
+      "contexto": "Reduz chamado e tempo de diagnóstico da operação.",
+      "origem": "Nova · 28/11", "refs": []
+    },
+    {
+      "id": "acoes-em-massa", "titulo": "Ações em massa por filtro, com prévia de impacto", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Selecionar por filtro (seller, marca, categoria, canal, grupo) e aplicar habilitar, desabilitar ou classificar, com prévia ('tira 1.240 produtos de 37 shops'), execução em job e relatório.",
+      "problemas": ["operacao-canal-a-canal"], "esforco": { "min": 3, "max": 5 }, "depende": ["elegibilidade", "grupos-de-canais"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Com um canal, a tela simples resolve; com 11 ou mais, sem isso a operação para." },
+      "mercado": "Akeneo: mass edit e rules engine assíncronos com relatório. A confirmar no REA rodada 2.",
+      "contexto": "", "origem": "Nova · 28/11", "refs": ["akeneo"]
+    },
+    {
+      "id": "csv-curadoria", "titulo": "Importar e exportar curadoria por CSV", "modulo": "Catálogo e curadoria", "lado": "admin",
+      "descricao": "Exportar qualquer lista com os filtros da tela e importar listas de habilitação ou de-para, com validação e prévia.",
+      "problemas": ["operacao-canal-a-canal"], "esforco": { "min": 1, "max": 2 }, "depende": ["acoes-em-massa"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "A exportação já é regra do estudo; a importação acelera a carga dos 11 canais." },
+      "mercado": "", "contexto": "Decisão exportacao-em-todos-os-relatorios.",
+      "origem": "Estudo 24/11 · Phase 12 (exportação) + nova (importação)", "refs": []
+    },
+    {
+      "id": "cadastro-seller", "titulo": "Cadastro e edição de seller pelo backoffice (executado no LL)", "modulo": "Sellers", "lado": "admin",
+      "descricao": "Formulário no Rock Mall; o LL grava seller, loja e conector. A credencial passa adiante sem ser guardada.",
+      "problemas": ["varios-admins"], "esforco": { "min": 2, "max": 3 }, "depende": ["ingestao-catalogo"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "No piloto entram poucos sellers, que podem ser cadastrados no admin do LL; o endpoint no LL ainda não existe e depende de pendência de conectores." },
+      "mercado": "", "contexto": "O estudo põe na Phase 5b; aqui a recomendação diverge para aliviar o MVP.",
+      "origem": "Estudo 24/11 · Phases 5b e 12", "refs": []
+    },
+    {
+      "id": "saude-seller", "titulo": "Painel de saúde do seller", "modulo": "Sellers", "lado": "admin",
+      "descricao": "Por seller: pedidos sem faturar ou entregar no prazo, recusas, cancelamentos, divergência de frete, ofertas sem estoque.",
+      "problemas": ["jornada-sem-dono"], "esforco": { "min": 2, "max": 3 }, "depende": ["pedidos-linha-do-tempo"],
+      "recomendacao": { "fase": "f3", "confianca": "media", "motivo": "Com 150+ sellers em 100 shops, a curadoria precisa de dado de desempenho." },
+      "mercado": "Padrão em marketplaces grandes (reputação do vendedor).", "contexto": "Estudo: decidido para depois do piloto.",
+      "origem": "Estudo 24/11 · Próximas fases", "refs": []
+    },
+    {
+      "id": "portal-seller", "titulo": "Portal do seller", "modulo": "Sellers", "lado": "admin",
+      "descricao": "Pedidos do próprio seller e extrato de repasse, começando só leitura, com login próprio.",
+      "problemas": [], "esforco": { "min": 6, "max": 10 }, "depende": ["conciliacao"],
+      "recomendacao": { "fase": "depois", "confianca": "media", "motivo": "Sellers chegam pelo LL e operam no conector; o portal é pré-requisito de Rock Ads." },
+      "mercado": "Mercur e Vendure multivendor já trazem vendor portal.", "contexto": "",
+      "origem": "Estudo 24/11 · Próximas fases", "refs": ["mercur", "vendure"]
+    },
+    {
+      "id": "api-feed", "titulo": "API de ofertas para o feed", "modulo": "Vitrine e descoberta", "lado": "plataforma",
+      "descricao": "O feed segue na MKPLACE no piloto; o Rock Mall entrega a oferta e o preço na hora, e card sem oferta some ou avisa antes do clique.",
+      "problemas": ["card-sem-preco"], "esforco": { "min": 1, "max": 2 }, "depende": ["elegibilidade"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Resolve o card sem preço do caso de 21/10." },
+      "mercado": "", "contexto": "Conflito no estudo: quem renderiza o feed no piloto.",
+      "origem": "Estudo 24/11 · Phase 8", "refs": []
+    },
+    {
+      "id": "busca", "titulo": "Busca com facetas e filtros do canal", "modulo": "Vitrine e descoberta", "lado": "cliente",
+      "descricao": "Typesense atrás de uma porta; filtra por canal, sellers da lista, categorias bloqueadas e região antes do ranking; facetas por categoria.",
+      "problemas": ["front-pouco-atrativo"], "esforco": { "min": 4, "max": 6 }, "depende": ["elegibilidade", "taxonomia"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Busca é a principal entrada de compra em catálogo de cauda longa." },
+      "mercado": "Medusa e Vendure usam motor externo (Meilisearch, Elastic, Typesense) por plugin.",
+      "contexto": "Meta de p95 ainda sem número.",
+      "origem": "Estudo 24/11 · Phase 7", "refs": ["medusa", "vendure"]
+    },
+    {
+      "id": "curadoria-busca", "titulo": "Curadoria de busca: sinônimos, fixar e esconder", "modulo": "Vitrine e descoberta", "lado": "admin",
+      "descricao": "Sinônimos e regras de fixar ou esconder resultados, editados no backoffice.",
+      "problemas": ["front-pouco-atrativo"], "esforco": { "min": 1, "max": 2 }, "depende": ["busca"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Melhora conversão, mas o piloto vive sem; ganha valor com volume." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 12", "refs": []
+    },
+    {
+      "id": "colecoes", "titulo": "Coleções e gôndolas por canal", "modulo": "Vitrine e descoberta", "lado": "admin",
+      "descricao": "Listas curadas ou por regra (categoria, marca, preço) para montar vitrines, por cima da taxonomia.",
+      "problemas": ["front-pouco-atrativo"], "esforco": { "min": 2, "max": 3 }, "depende": ["busca", "composicao-pagina"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Sem coleções a home não tem o que mostrar." },
+      "mercado": "Saleor e Shopware têm coleções e product streams por regra.", "contexto": "",
+      "origem": "Estudo 24/11 · Phase 7", "refs": ["saleor", "shopware"]
+    },
+    {
+      "id": "pagina-produto", "titulo": "Página de produto sem 404 e com outros vendedores", "modulo": "Produto e oferta", "lado": "cliente",
+      "descricao": "Oferta eleita, outros vendedores e estimativa de frete; sem oferta mostra 'indisponível' com alternativas e avise-me, nunca 404.",
+      "problemas": ["erro-404-seco"], "esforco": { "min": 2, "max": 3 }, "depende": ["oferta-regiao"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Resolve o 404 do caso de 21/10." },
+      "mercado": "Buy box com 'outros vendedores' é o padrão de marketplace.", "contexto": "",
+      "origem": "Estudo 24/11 · Phase 8", "refs": []
+    },
+    {
+      "id": "oferta-regiao", "titulo": "Oferta eleita e disponibilidade por CEP", "modulo": "Produto e oferta", "lado": "plataforma",
+      "descricao": "O CEP define quais sellers entregam; com vários, aparece a oferta de menor preço final.",
+      "problemas": ["card-sem-preco"], "esforco": { "min": 3, "max": 4 }, "depende": ["matching-ean", "motor-frete"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Mostrar só o que entrega é regra de paridade com a MKPLACE." },
+      "mercado": "", "contexto": "Conflito no estudo: CEP fora da área tira a oferta × frete calculado no checkout.",
+      "origem": "Estudo 24/11 · Phase 6", "refs": []
+    },
+    {
+      "id": "motor-frete", "titulo": "Motor de frete", "modulo": "Carrinho e checkout", "lado": "plataforma",
+      "descricao": "Cotação nos integradores, tabela aprendida, fallback, frete congelado no pedido e frete grátis como desconto.",
+      "problemas": ["catalogo-qualidade"], "esforco": { "min": 4, "max": 6 }, "depende": ["ingestao-catalogo"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Não há pedido sem frete; no MVP pode ser cotação + fallback, sem tabela aprendida." },
+      "mercado": "", "contexto": "Conflito no estudo sobre credencial do seller para cotar.",
+      "origem": "Estudo 24/11 · Phase 6b", "refs": []
+    },
+    {
+      "id": "favoritos", "titulo": "Favoritos, avise-me e vistos recentemente", "modulo": "Vitrine e descoberta", "lado": "cliente",
+      "descricao": "Por pessoa e canal; avise-me dispara uma vez quando o estoque volta.",
+      "problemas": ["front-pouco-atrativo"], "esforco": { "min": 2, "max": 3 }, "depende": ["login-atlas"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "O estudo põe no piloto, mas não é essencial para comprar; o avise-me depende de push que ainda não existe no Atlas." },
+      "mercado": "", "contexto": "Diverge do estudo (Phase 8).",
+      "origem": "Estudo 24/11 · Phase 8", "refs": []
+    },
+    {
+      "id": "carrinho", "titulo": "Carrinho multi-seller no servidor", "modulo": "Carrinho e checkout", "lado": "cliente",
+      "descricao": "Por pessoa e canal, agrupado por seller com total e frete de cada um; item indisponível fica marcado com 'trocar de vendedor'.",
+      "problemas": [], "esforco": { "min": 3, "max": 4 }, "depende": ["oferta-regiao", "login-atlas"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Compra ponta a ponta." },
+      "mercado": "Mercur: carrinho único com split por seller no checkout.", "contexto": "",
+      "origem": "Estudo 24/11 · Phase 9", "refs": ["mercur"]
+    },
+    {
+      "id": "checkout", "titulo": "Checkout idempotente com pedido por seller", "modulo": "Carrinho e checkout", "lado": "plataforma",
+      "descricao": "Grupo de pedido com um pedido por seller, reserva de estoque, outbox, SQS e inbox, máquina de estados; status só por evento.",
+      "problemas": [], "esforco": { "min": 4, "max": 6 }, "depende": ["carrinho"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Compra ponta a ponta sem duplicar pedido nem cobrança." },
+      "mercado": "Mercur: order set com um pedido por seller.", "contexto": "Pedido do seller vai ao LL por SQS (Phase 10b).",
+      "origem": "Estudo 24/11 · Phases 9 e 10b", "refs": ["mercur"]
+    },
+    {
+      "id": "pagamento", "titulo": "Pagamento próprio: PIX, cartão, split e antifraude", "modulo": "Pagamento e financeiro", "lado": "plataforma",
+      "descricao": "Pacote isolado com Pagar.me v5 e Konduto, cobrança única com split por seller, pronto para sair para o time de pagamento.",
+      "problemas": [], "esforco": { "min": 6, "max": 8 }, "depende": ["checkout"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "Sem pagamento não há piloto; avaliar se o MVP aceita só PIX e cartão à vista para reduzir esforço." },
+      "mercado": "", "contexto": "Conflito com o guardrail 'checkout não é nosso'.",
+      "origem": "Estudo 24/11 · Phase 9b", "refs": []
+    },
+    {
+      "id": "dois-meios", "titulo": "Dois meios de pagamento no mesmo pedido", "modulo": "Pagamento e financeiro", "lado": "cliente",
+      "descricao": "Ex.: parte no cartão e parte no PIX.", "problemas": [], "esforco": { "min": 2, "max": 3 }, "depende": ["pagamento"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Aumenta complexidade de estorno e conciliação; não é essencial no piloto." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 9b", "refs": []
+    },
+    {
+      "id": "private-label", "titulo": "Cartão Private Label do canal", "modulo": "Pagamento e financeiro", "lado": "cliente",
+      "descricao": "Adaptadores DMCard e RPE.", "problemas": [], "esforco": { "min": 4, "max": 6 }, "depende": ["pagamento"],
+      "recomendacao": { "fase": "f3", "confianca": "baixa", "motivo": "Muitas perguntas abertas (liquidação, repasse ao seller); só faz sentido com canais que têm o cartão." },
+      "mercado": "", "contexto": "Pendência cartao-private-label.", "origem": "Estudo 24/11 · Phase 9b", "refs": []
+    },
+    {
+      "id": "conciliacao", "titulo": "Livro de valores e conciliação diária", "modulo": "Pagamento e financeiro", "lado": "admin",
+      "descricao": "Livro por pedido de seller, só cresce, em centavos; conciliação com a Pagar.me, divergência vira fila e alerta.",
+      "problemas": [], "esforco": { "min": 3, "max": 4 }, "depende": ["pagamento"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Dinheiro de terceiros (split) exige rastro desde o primeiro pedido." },
+      "mercado": "Mercur: comissão e payout por seller.", "contexto": "",
+      "origem": "Estudo 24/11 · Phase 9b", "refs": ["mercur"]
+    },
+    {
+      "id": "pedidos-linha-do-tempo", "titulo": "Meus pedidos e linha do tempo por pacote", "modulo": "Pedidos e pós-venda", "lado": "cliente",
+      "descricao": "Etapa de cada pedido de seller e pacote (nota, rastreio, entrega), separada do status financeiro.",
+      "problemas": [], "esforco": { "min": 3, "max": 4 }, "depende": ["checkout"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "O cliente precisa acompanhar o que comprou." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 10", "refs": []
+    },
+    {
+      "id": "cancelamento-devolucao", "titulo": "Cancelamento, devolução e estorno por item", "modulo": "Pedidos e pós-venda", "lado": "ambos",
+      "descricao": "Cliente cancela sozinho até o faturamento; depois, devolução conduzida pelo atendimento; estorno por componente.",
+      "problemas": ["pos-venda-multi-seller"], "esforco": { "min": 4, "max": 5 }, "depende": ["pedidos-linha-do-tempo", "conciliacao"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Direito de arrependimento (CDC, art. 49) é obrigatório desde a primeira venda." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 10c", "refs": []
+    },
+    {
+      "id": "atendimento", "titulo": "Pedidos no backoffice para o atendimento e API da SmartNX", "modulo": "Pedidos e pós-venda", "lado": "admin",
+      "descricao": "Busca do pedido, linha do tempo, tarefas de cancelamento manual e devoluções; bot da SmartNX consulta por API.",
+      "problemas": ["pos-venda-multi-seller", "varios-admins"], "esforco": { "min": 3, "max": 4 }, "depende": ["pedidos-linha-do-tempo"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Sem isso o atendimento não consegue resolver o pedido do piloto." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phases 10 e 10c", "refs": []
+    },
+    {
+      "id": "regua-transacional", "titulo": "Régua transacional por canal (e-mail e push)", "modulo": "Comunicação", "lado": "ambos",
+      "descricao": "Oito fluxos fixos (pedido criado, aprovado, saiu para entrega, entregue, pontos, cancelado, estorno, carrinho abandonado), conteúdo por canal.",
+      "problemas": [], "esforco": { "min": 2, "max": 3 }, "depende": ["pedidos-linha-do-tempo", "config-vigencia"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "No MVP bastam os e-mails de pedido; push e carrinho abandonado podem vir na Fase 2 (push depende do Atlas)." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phases 10 e 12", "refs": []
+    },
+    {
+      "id": "cupom-boas-vindas", "titulo": "Cupom de boas-vindas", "modulo": "Promoções e benefícios", "lado": "cliente",
+      "descricao": "Criado no aceite do primeiro acesso, vale na primeira compra no canal.",
+      "problemas": [], "esforco": { "min": 1, "max": 2 }, "depende": ["onboarding-termos", "checkout"],
+      "recomendacao": { "fase": "mvp", "confianca": "baixa", "motivo": "Ajuda a ativar o piloto com pouco esforço se feito como cupom simples, sem o motor completo." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 11c", "refs": []
+    },
+    {
+      "id": "motor-promocoes", "titulo": "Motor de promoções e cupons", "modulo": "Promoções e benefícios", "lado": "admin",
+      "descricao": "Promoções automáticas e por cupom, condições, quem paga, acúmulo, prévia por carrinho simulado e relatório de custo.",
+      "problemas": ["front-pouco-atrativo"], "esforco": { "min": 5, "max": 7 }, "depende": ["checkout"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Grande e com conflitos abertos no estudo; o piloto valida a compra sem ele." },
+      "mercado": "Medusa e Saleor têm motor de promoções com regras; avaliar reuso do modelo.",
+      "contexto": "Diverge do estudo, que põe na Phase 11c do piloto.",
+      "origem": "Estudo 24/11 · Phases 11c e 12", "refs": ["medusa", "saleor"]
+    },
+    {
+      "id": "beneficios", "titulo": "Pontos e cashback: resgate e acúmulo", "modulo": "Promoções e benefícios", "lado": "cliente",
+      "descricao": "Programas por canal, fator em cascata, resgate e acúmulo pelo hub de carteiras do LL.",
+      "problemas": ["beneficio-diferencial"], "esforco": { "min": 5, "max": 7 }, "depende": ["checkout", "conciliacao"],
+      "recomendacao": { "fase": "f2", "confianca": "baixa", "motivo": "É o diferencial que 'só a Rock tem' (56 de 77 supermercados com cashback), mas depende do hub de carteiras e de contrato não confirmado. Decidir se o piloto precisa provar isso." },
+      "mercado": "", "contexto": "Candidato forte a subir para o MVP se o hub estiver pronto.",
+      "origem": "Estudo 24/11 · Phases 11 e 11b", "refs": []
+    },
+    {
+      "id": "indicacao", "titulo": "Cupom de indicação (Indica Rock)", "modulo": "Promoções e benefícios", "lado": "cliente",
+      "descricao": "Código do rocker substitui o de boas-vindas.", "problemas": [], "esforco": { "min": 1, "max": 2 }, "depende": ["motor-promocoes"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "Depende do motor de promoções." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 11c", "refs": []
+    },
+    {
+      "id": "acesso-papeis", "titulo": "Usuários, vínculos, alcance e papéis", "modulo": "Backoffice e acesso", "lado": "admin",
+      "descricao": "Alcance plataforma (Rock) ou canal; um usuário com vínculos em vários canais, papel por vínculo, checado na API.",
+      "problemas": ["varios-admins"], "esforco": { "min": 2, "max": 3 }, "depende": ["canal-isolado"],
+      "recomendacao": { "fase": "mvp", "confianca": "media", "motivo": "No MVP só a operação da Rock entra; os papéis do canal podem vir na Fase 2, mas o modelo nasce agora." },
+      "mercado": "Saleor e Medusa têm permissões por canal/grupo.", "contexto": "Pendências backoffice-unificado e papeis-do-backoffice bloqueiam.",
+      "origem": "Estudo 24/11 · Phase 12", "refs": ["saleor", "medusa"]
+    },
+    {
+      "id": "trilha-auditoria", "titulo": "Trilha de auditoria e exportação em todas as telas", "modulo": "Backoffice e acesso", "lado": "admin",
+      "descricao": "Toda mudança de configuração e curadoria com quem, quando e o quê; CSV com os filtros da tela.",
+      "problemas": ["jornada-sem-dono"], "esforco": { "min": 1, "max": 2 }, "depende": ["base-tecnica"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Operar 1 ou 100 shops sem saber quem mudou o quê é inviável." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 12", "refs": []
+    },
+    {
+      "id": "resumo-shop", "titulo": "Resumo do Shop", "modulo": "Backoffice e acesso", "lado": "admin",
+      "descricao": "Vendas, clientes novos e recorrentes, top 10, cancelamento, devolução, atraso, cupons e benefícios, por canal e comparando canais.",
+      "problemas": ["dados-fora-da-rock"], "esforco": { "min": 2, "max": 3 }, "depende": ["pedidos-linha-do-tempo"],
+      "recomendacao": { "fase": "f2", "confianca": "media", "motivo": "No piloto, o painel do time de dados cobre o go/no-go; o resumo é para o canal operar." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 12", "refs": []
+    },
+    {
+      "id": "observabilidade", "titulo": "Alertas por canal e monitor sintético", "modulo": "Dados e observabilidade", "lado": "plataforma",
+      "descricao": "404, sessão e handoff viram métrica por canal com alerta no Teams e plantão; monitor sintético percorre feed, produto e carrinho.",
+      "problemas": ["jornada-sem-dono"], "esforco": { "min": 2, "max": 3 }, "depende": ["base-tecnica"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "É o problema número 1 da ideação: hoje há 0 alertas quando o Shop quebra." },
+      "mercado": "", "contexto": "Backend de observabilidade pendente.", "origem": "Estudo 24/11 · Phase 13", "refs": []
+    },
+    {
+      "id": "eventos-lake", "titulo": "Eventos de produto para o data lake", "modulo": "Dados e observabilidade", "lado": "plataforma",
+      "descricao": "Funil, clique e conversão no desenho do Atlas, sem GA4 nem Clarity próprios.",
+      "problemas": ["dados-fora-da-rock"], "esforco": { "min": 2, "max": 3 }, "depende": ["base-tecnica"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "Sem medir, não há go/no-go do piloto." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Phase 13", "refs": []
+    },
+    {
+      "id": "troca-aba", "titulo": "Publicação e troca da aba com volta", "modulo": "Lançamento", "lado": "plataforma",
+      "descricao": "sdbox, DEV e PROD, checklist de paridade, troca da aba pelo Atlas com volta em menos de 5 min e go/no-go.",
+      "problemas": ["dependencia-mkplace"], "esforco": { "min": 2, "max": 3 }, "depende": ["observabilidade", "eventos-lake"],
+      "recomendacao": { "fase": "mvp", "confianca": "alta", "motivo": "É o fim do piloto." },
+      "mercado": "", "contexto": "Pendências de paridade e métricas do piloto.", "origem": "Estudo 24/11 · Phase 14", "refs": []
+    },
+    {
+      "id": "apps-proprios", "titulo": "Login nos apps próprios (STIX, DMCard)", "modulo": "Plataforma", "lado": "cliente",
+      "descricao": "Provedor de identidade para Shops fora do Atlas.", "problemas": [], "esforco": { "min": 3, "max": 4 }, "depende": ["login-atlas"],
+      "recomendacao": { "fase": "f3", "confianca": "media", "motivo": "Necessário para chegar aos canais fora do Atlas." },
+      "mercado": "", "contexto": "Pendência login-dos-apps-proprios.", "origem": "Estudo 24/11 · Próximas fases", "refs": []
+    },
+    {
+      "id": "white-label-ll", "titulo": "Canais white label do LL por configuração", "modulo": "Canal e configuração", "lado": "plataforma",
+      "descricao": "Itaú, C6, TIM, Safra entrando como canal por configuração.", "problemas": ["operacao-canal-a-canal"], "esforco": { "min": 3, "max": 5 }, "depende": ["grupos-de-canais", "apps-proprios"],
+      "recomendacao": { "fase": "f3", "confianca": "baixa", "motivo": "Escala de canais; depende de grupos de canais e login próprio." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Próximas fases", "refs": []
+    },
+    {
+      "id": "offer-center", "titulo": "Offer Center", "modulo": "Promoções e benefícios", "lado": "admin",
+      "descricao": "Ofertas negociadas com sellers, verba por seller com corte automático.", "problemas": [], "esforco": { "min": 4, "max": 6 }, "depende": ["motor-promocoes"],
+      "recomendacao": { "fase": "depois", "confianca": "media", "motivo": "Receita e margem depois de escalar." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Próximas fases", "refs": []
+    },
+    {
+      "id": "rock-ads", "titulo": "Rock Ads (retail media)", "modulo": "Promoções e benefícios", "lado": "ambos",
+      "descricao": "Produto patrocinado na busca e na categoria, vitrine patrocinada, banner.", "problemas": [], "esforco": { "min": 8, "max": 12 }, "depende": ["portal-seller", "testes-ab"],
+      "recomendacao": { "fase": "depois", "confianca": "media", "motivo": "Depende de portal do seller, data lake e testes A/B." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · Próximas fases", "refs": []
+    },
+    {
+      "id": "testes-ab", "titulo": "Testes A/B no servidor", "modulo": "Dados e observabilidade", "lado": "admin",
+      "descricao": "Sorteio fixo por pessoa, exposição registrada, resultado com amostra mínima.", "problemas": ["front-pouco-atrativo"], "esforco": { "min": 3, "max": 4 }, "depende": ["eventos-lake", "composicao-pagina"],
+      "recomendacao": { "fase": "f3", "confianca": "media", "motivo": "Com 100 shops há volume para testar vitrine; antes disso a amostra é pequena." },
+      "mercado": "", "contexto": "Estudo: nada no piloto.", "origem": "Estudo 24/11 · Próximas fases", "refs": []
+    },
+    {
+      "id": "mercado-1p", "titulo": "Mercado 1P do varejista (loja física, pesável, retirada)", "modulo": "Produto e oferta", "lado": "cliente",
+      "descricao": "Sortimento próprio da loja, preço e estoque por loja, pesável, entrega por janela.", "problemas": [], "esforco": { "min": 20, "max": 30 }, "depende": [],
+      "recomendacao": { "fase": "fora", "confianca": "alta", "motivo": "Decidido fora do escopo (shop-so-de-sellers, mercado-1p-fora-do-escopo)." },
+      "mercado": "", "contexto": "", "origem": "Estudo 24/11 · decisão de 19/11", "refs": []
+    }
+  ]
+}

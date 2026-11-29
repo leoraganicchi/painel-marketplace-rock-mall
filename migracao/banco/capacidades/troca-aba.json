@@ -1,0 +1,28 @@
+{
+  "contexto": "Pendências de paridade e métricas do piloto.",
+  "depende": [
+    "observabilidade",
+    "eventos-lake"
+  ],
+  "descricao": "sdbox, DEV e PROD, checklist de paridade, troca da aba pelo Atlas com volta em menos de 5 min e go/no-go.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "troca-aba",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Lançamento",
+  "ordem": 53,
+  "origem": "Estudo 24/11 · Phase 14",
+  "problemas": [
+    "dependencia-mkplace"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "É o fim do piloto."
+  },
+  "refs": [],
+  "titulo": "Publicação e troca da aba com volta"
+}

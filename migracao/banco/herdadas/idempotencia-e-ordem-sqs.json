@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "idempotencia-e-ordem-sqs",
+  "onde": "tecnico/pedido-e-dinheiro › Estado financeiro; tecnico/api › Convenções",
+  "ordem": 94,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Idempotency-Key no HTTP e chave de negócio mais id do envelope no SQS; mesma chave com corpo diferente dá 409. Financeiro muda só por evento do pagamento, via inbox com UPDATE condicional; evento desconhecido vai para a DLQ.",
+  "titulo": "Toda escrita é idempotente; estado terminal não volta"
+}

@@ -1,0 +1,110 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [
+    "F08"
+  ],
+  "id": "o-cadastro",
+  "notas": {
+    "Comportamento": [
+      "A chamada é assinada e idempotente pelo id do pedido de cadastro: repetir não cria outro seller.",
+      "A resposta traz os ids do LL e o estado do conector (conectado ou pendente). O Rock Mall cria o espelho na hora como novo; a loja já sai ligada ao hub rock-mall.",
+      "A busca diária continua espelhando e pega sellers criados por outros caminhos sem duplicar.",
+      "Credencial recusada pelo integrador volta como erro, sem ecoar o valor."
+    ],
+    "Regra de negócio": [
+      "A operação da Rock cadastra e edita seller e loja no backoffice; a execução é no LL, por um endpoint novo na API de produtos (cadastro-de-seller-pelo-backoffice-no-ll, endpoint-de-seller-na-api-de-produtos).",
+      "Dados de seller, loja e conector continuam no LL. A credencial passa adiante na mesma chamada, sem gravar e sem logar.",
+      "Edição cobre nome, logos e credencial nova do conector. Split e frete da loja seguem no admin do LL.",
+      "Só o alcance plataforma cadastra seller. A credencial não fica em banco, log, rastro, fila nem relatório."
+    ],
+    "Risco": [
+      "O contrato ll-cadastro-de-seller.md está (a confirmar) e o endpoint não existe hoje. Mudança no LL precisa de aprovação. O corpo e a resposta da edição não estão definidos (lacuna).",
+      "Os campos de cada conector e se a conexão é imediata ou fica pendente estão em aberto (onboarding-de-conector-por-api). O contrato aceita o tipo manual, mas seller manual não entra no piloto: não está dito se o formulário oferece esse tipo (lacuna)."
+    ]
+  },
+  "ordem": 102,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 5b e 12 · fluxo F08. O formulário é do Rock Mall; quem grava é o LL.",
+  "telas": [
+    {
+      "barra": "Backoffice · Novo seller (plataforma)",
+      "elementos": [
+        {
+          "texto": "Novo seller",
+          "tipo": "h4"
+        },
+        {
+          "texto": "Empresanome · CNPJ",
+          "tipo": "campo"
+        },
+        {
+          "texto": "Lojanome em \"vendido e entregue por\" · logos",
+          "tipo": "campo"
+        },
+        {
+          "texto": "Conectortipo (vtex, anymarket, pluggto…) · credenciais do tipo",
+          "tipo": "campo"
+        },
+        {
+          "texto": "A credencial vai direto ao LL. O Rock Mall não grava nem mostra de novo.",
+          "tipo": "aviso"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Cadastrar no LL"
+            }
+          ],
+          "tipo": "acoes"
+        },
+        {
+          "tipo": "sep"
+        },
+        {
+          "cab": [
+            "Resultado",
+            "Conector",
+            "Espelho"
+          ],
+          "linhas": [
+            [
+              "ids do LL recebidos",
+              "conectado · pendente",
+              "criado como novo"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "texto": "Split e frete da loja: no admin do LL.",
+          "tipo": "nota"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "A tela devolve o estado do conector, nunca a credencial.",
+      "menu": [
+        {
+          "on": false,
+          "texto": "Canais"
+        },
+        {
+          "on": true,
+          "texto": "Sellers"
+        },
+        {
+          "on": false,
+          "texto": "Sellers por canal"
+        },
+        {
+          "on": false,
+          "texto": "Catálogo"
+        }
+      ],
+      "titulo": "Só de passagem."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Cadastro e edição de seller, executados no LL"
+}

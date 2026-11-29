@@ -1,0 +1,12 @@
+{
+  "id": "P05",
+  "motivo": "Pedido do Leonardo em 28/11. Antes estava registrado como decisão D06, tomada só por ele; agora precisa do Matheus.",
+  "opcoes": [
+    "1 PM, 1 Tech Lead (50% em código), 2 devs e 1 QA, 100% AI powered com Claude, 30% de sustentação, fator de IA 2× e margem de 20% (premissas a calibrar)",
+    "Outro time ou outras premissas (descreva no comentário)"
+  ],
+  "ordem": 4,
+  "pergunta": "Que time e premissas usamos para calcular o prazo?",
+  "recomendacao": 0,
+  "status": "aberta"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Private Label sem liquidação nem repasse definidos; Pagar.me v5 com dois pagamentos é premissa a confirmar.; Dois pagamentos no mesmo pedido da Pagar.me v5 é premissa; meios-de-pagamento-do-shop ainda trata como pendência.",
+  "data": "",
+  "estudo": "E02",
+  "id": "meios-de-pagamento-do-shop",
+  "onde": "produto/telas › Pagamento na vitrine; produto/backoffice › Configuração por canal; tecnico/fluxos › F14; tecnico/pedido-e-dinheiro › Dois meios",
+  "ordem": 29,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Dois meios é tudo ou nada. Benefício é reservado primeiro e o pagamento cobra só o resto; piloto com um programa no resgate. Cartão é tokenizado no navegador. Valor mínimo por canal, total e por meio. Uma cobrança com dois pagamentos. Cartão + Pix: pré-autoriza e captura quando o Pix cai. Parcelamento por cartão; valor mínimo por canal e por meio. Estorno rateado entre meios pela fração paga, resto de centavo no maior.",
+  "titulo": "Meios de pagamento: cartão, Pix, dois meios e Private Label; pontos antes"
+}

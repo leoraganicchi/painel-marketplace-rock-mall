@@ -1,0 +1,27 @@
+{
+  "contexto": "Decisão exportacao-em-todos-os-relatorios.",
+  "depende": [
+    "acoes-em-massa"
+  ],
+  "descricao": "Exportar qualquer lista com os filtros da tela e importar listas de habilitação ou de-para, com validação e prévia.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "csv-curadoria",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Catálogo e curadoria",
+  "ordem": 22,
+  "origem": "Estudo 24/11 · Phase 12 (exportação) + nova (importação)",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "A exportação já é regra do estudo; a importação acelera a carga dos 11 canais."
+  },
+  "refs": [],
+  "titulo": "Importar e exportar curadoria por CSV"
+}

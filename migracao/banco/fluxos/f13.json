@@ -1,0 +1,18 @@
+{
+  "codigo": "F13",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "comprador-no-ll; seguranca-das-integracoes-do-ll. Perguntas do contrato: onde fica o saldo da reserva lógica e quem desconta do estoque do hub; validade da reserva por conector; consumidor no ll_pedidos ou no ll_integracoes. lacuna recusa de um só seller antes do pago: o contrato diz \"pede estorno parcial\", mas antes da captura não há o que estornar, e o ajuste do valor autorizado não está descrito.",
+  "eventos": "Na fila ll-pedidos-para-rock-mall: pedido_seller.reservado, pedido_seller.recusado_pelo_seller, pedido_seller.reserva_expirada.",
+  "gatilho": "O grupo entra em aguardando_pagamento.",
+  "id": "f13",
+  "ordem": 13,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "pedido_seller.reservar na fila rock-mall-para-ll-pedidos: seller, itens (external_sku, quantidade, preço unitário), frete da cotação congelada (valor, modalidade, id do serviço, prazo; o LL não recota), endereço, reservaValidaAte (no mínimo o prazo do pagamento) e comprador (documentRef e selo)."
+  ],
+  "phase": "9 (Rock Mall), 10b (consumidor no LL).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Pedido de seller reservado. Recusa de um seller cancela só aquele pedido; se todos recusam, sai pagamento.cancelar.",
+  "status": "a confirmar",
+  "titulo": "Reserva no seller"
+}

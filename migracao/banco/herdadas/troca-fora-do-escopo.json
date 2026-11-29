@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "troca-fora-do-escopo",
+  "onde": "produto/visao › O que não é; produto/telas › Cancelamento e devolução",
+  "ordem": 26,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Só cancelamento e devolução; sem troca.",
+  "titulo": "Troca de produto fica fora do escopo"
+}

@@ -1,0 +1,30 @@
+{
+  "contexto": "Modelar já com o campo de escopo (plataforma, grupo, canal) para os grupos de canais não exigirem migração.",
+  "depende": [
+    "canal-isolado"
+  ],
+  "descricao": "Tudo que muda por canal (termos, meios de pagamento, promoções, régua, tema) vale sem deploy, com data de início e histórico.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "config-vigencia",
+  "lado": "admin",
+  "mercado": "Magento tem escopos de configuração (global, website, store view); Shopware configura por sales channel.",
+  "modulo": "Canal e configuração",
+  "ordem": 2,
+  "origem": "Estudo 24/11 · Phase 3",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Base para tudo que é por canal."
+  },
+  "refs": [
+    "magento",
+    "shopware"
+  ],
+  "titulo": "Configuração por canal com vigência"
+}

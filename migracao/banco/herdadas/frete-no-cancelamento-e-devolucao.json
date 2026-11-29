@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "A regra aguarda validação do jurídico, sem pendência registrada.",
+  "data": "",
+  "estudo": "E02",
+  "id": "frete-no-cancelamento-e-devolucao",
+  "onde": "produto/backoffice › Pedidos e atendimento; produto/telas › Cancelamento e devolução; tecnico/pedido-e-dinheiro › Estorno por componente",
+  "ordem": 6,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Cancelamento parcial devolve o frete só com o último item do seller. Arrependimento ou defeito devolvem o frete inteiro na devolução total e proporcional na parcial. O atendimento pode forçar a devolução do frete com motivo. No cancelamento parcial o frete volta quando o último item do seller cai (atendimento pode forçar com motivo). Arrependimento (CDC, 7 dias da entrega) estorna tudo, inclusive frete. Arrependimento e defeito ainda precisam de validação do jurídico.",
+  "titulo": "Regra de frete no cancelamento e devolução"
+}

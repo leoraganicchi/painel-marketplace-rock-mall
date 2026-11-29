@@ -1,0 +1,12 @@
+{
+  "descricao": "Sem oferta para o SKU (estoque, região ou produto desativado), o card fica sem preço e leva a erro.",
+  "evidencia": "Caso de 21/10/2026.",
+  "id": "card-sem-preco",
+  "impacto": 4,
+  "lado": "cliente",
+  "ordem": 1,
+  "origem": "Estudo 24/11 · Visão",
+  "status": "validado",
+  "titulo": "Card sem preço continua clicável",
+  "urgencia": 4
+}

@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "Granularidade da liberação (por programa e canal vs. só por programa) não fechada.",
+  "data": "",
+  "estudo": "E02",
+  "id": "beneficios-por-programa",
+  "onde": "produto/backoffice › Configuração por canal; produto/telas › Início e feed",
+  "ordem": 8,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Fator por canal, categoria, marca e produto (o mais específico vence). Liberação contada da entrega, recomendado pelo menos 7 dias. Ganho previsto calculado pelo Rock Mall; o Rock Mall não guarda saldo.",
+  "titulo": "Programas de benefício com fator de pontos em cascata e liberação configurável"
+}

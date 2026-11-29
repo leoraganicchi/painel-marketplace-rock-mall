@@ -1,0 +1,27 @@
+{
+  "contexto": "Diverge do estudo (Phase 8).",
+  "depende": [
+    "login-atlas"
+  ],
+  "descricao": "Por pessoa e canal; avise-me dispara uma vez quando o estoque volta.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "favoritos",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 33,
+  "origem": "Estudo 24/11 · Phase 8",
+  "problemas": [
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "O estudo põe no piloto, mas não é essencial para comprar; o avise-me depende de push que ainda não existe no Atlas."
+  },
+  "refs": [],
+  "titulo": "Favoritos, avise-me e vistos recentemente"
+}

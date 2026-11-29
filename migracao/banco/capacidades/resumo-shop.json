@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [
+    "pedidos-linha-do-tempo"
+  ],
+  "descricao": "Vendas, clientes novos e recorrentes, top 10, cancelamento, devolução, atraso, cupons e benefícios, por canal e comparando canais.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "resumo-shop",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Backoffice e acesso",
+  "ordem": 50,
+  "origem": "Estudo 24/11 · Phase 12",
+  "problemas": [
+    "dados-fora-da-rock"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "No piloto, o painel do time de dados cobre o go/no-go; o resumo é para o canal operar."
+  },
+  "refs": [],
+  "titulo": "Resumo do Shop"
+}

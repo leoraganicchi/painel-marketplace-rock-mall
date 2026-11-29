@@ -1,0 +1,16 @@
+{
+  "id": "magento",
+  "nome": "Magento / Adobe Commerce",
+  "notas": {
+    "escopo-config": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Escopos global, website, store e store view, com 'usar padrão' herdando do escopo acima."
+    }
+  },
+  "ordem": 5,
+  "resumo": "Referência em escopo de configuração.",
+  "rodada": 2,
+  "tipo": "open source",
+  "url": "https://github.com/magento/magento2"
+}

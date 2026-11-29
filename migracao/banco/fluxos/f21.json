@@ -1,0 +1,21 @@
+{
+  "codigo": "F21",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna a liberação é configurada \"por programa (e por varejista)\" numa decisão e \"por programa\" no ROADMAP; valor de N por programa.",
+  "eventos": "acumulo.provisionado, acumulo.liberado, acumulo.estornado.",
+  "gatilho": "Grupo pago (provisionar); entregue mais N dias do programa (liberar); cancelamento ou devolução de item (estornar).",
+  "id": "f21",
+  "ordem": 21,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Ganho por item = base (valor depois dos descontos, sem frete, contando a parte paga com benefício) × fator em cascata (canal → categoria → marca → produto) + acúmulo extra das promoções. Inteiro, arredondado para baixo.",
+    "acumulo.provisionar por item (itemId, externalSku, base em centavos, unidades, liberaEm).",
+    "acumulo.liberar depois do prazo.",
+    "acumulo.estornar com solicitacaoId. Se chegar antes do provisionar, espera na fila."
+  ],
+  "phase": "10 (gatilhos), 11 (Rock Mall), 11b (hub no LL).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Sem estornoDeProvisao (caso da STIX), item cancelado antes da liberação não é liberado; depois de liberado, o estorno é manual, com alerta. Canal com Indica Rock sempre manda Rokiz, mesmo com ganho 0, e o Indica Rock credita comprador e indicador na mesma transação.",
+  "status": "a confirmar",
+  "titulo": "Acúmulo em três passos"
+}

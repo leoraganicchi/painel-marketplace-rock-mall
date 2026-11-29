@@ -1,0 +1,37 @@
+{
+  "sobre": "decisoes: o que nós decidimos neste painel. auditoria: decisões do estudo de 24/11 confrontadas com o mercado (veredito: a-auditar, aderente, divergente, sem-paralelo). propostas: decisões que esperam resposta, com opções e recomendação.",
+  "decisoes": [
+    { "id": "D01", "data": "2026-11-28", "tema": "Painel como base de estratégia", "texto": "Este repositório é o painel de estratégia e conhecimento do Rock Mall: estudos, benchmarks, problemas, soluções e roadmap de habilitação com MVP. O código do Rock Mall nasce depois.", "motivo": "Refinar o negócio antes de construir." },
+    { "id": "D02", "data": "2026-11-28", "tema": "Estudo de 24/11 como base", "texto": "O estudo em HTML de 24/11/2026 é a única fonte do Rock Mall (não há repositório rock-mall-core-api). Fica em contexto/estudo-rock-mall/.", "motivo": "Conferido em 28/11/2026." },
+    { "id": "D03", "data": "2026-11-28", "tema": "Replicável sem dependências", "texto": "Painel e orquestrador rodam só com Node 18+: sem npm install, build, banco ou outro binário. Copiar a pasta e rodar node painel/server.mjs.", "motivo": "Pedido do Leonardo: extremamente simples de replicar em outro computador." },
+    { "id": "D04", "data": "2026-11-28", "tema": "REA audita o estudo", "texto": "O REA colhe boas práticas e audita se o que o estudo decidiu faz sentido para o negócio e segue o mercado. Rodada 1: Saleor, Medusa v2, Mercur, Vendure, Shopware. Rodada 2: Magento, Sylius, Akeneo.", "motivo": "" },
+    { "id": "D05", "data": "2026-11-28", "tema": "Capacidades no escopo", "texto": "Habilitar e desabilitar seller, categoria, marca e produto por canal e configurar por grupo de canais são capacidades no escopo, priorizadas no roadmap de habilitação.", "motivo": "Pedido do Leonardo em 28/11." },
+    { "id": "D06", "data": "2026-11-28", "tema": "Capacidade do time", "texto": "Prazo calculado com 1 PM, 1 Tech Lead (50% em código), 2 devs e 1 QA, 100% AI powered com Claude, reservando 30% para sustentação. Fator de IA inicial 2× e margem de 20%, ambos premissas a calibrar.", "motivo": "Pedido do Leonardo em 28/11." },
+    { "id": "D07", "data": "2026-11-28", "tema": "Orquestrador no projeto", "texto": "O orquestrador segue o guia de orquestracao-agentes, com scripts dentro deste repositório e sem empacotar plugin agora; lê a fila de dados/estudos.json.", "motivo": "O empacotamento como plugin nunca foi provado." }
+  ],
+  "propostas": [
+    { "id": "P01", "pergunta": "O MVP precisa provar pontos e cashback (o diferencial que 'só a Rock tem')?", "status": "aberta",
+      "opcoes": ["Sim, no MVP, mesmo atrasando o piloto", "Não, Fase 2; o MVP prova a compra multi-seller", "Só resgate de saldo no MVP, acúmulo na Fase 2"],
+      "recomendacao": 1, "motivo": "Depende do hub de carteiras do LL e de contrato não confirmado; somaria 5 a 7 semanas-dev ao MVP." },
+    { "id": "P02", "pergunta": "Qual é o fator de produtividade do time AI powered?", "status": "aberta",
+      "opcoes": ["2× (premissa inicial)", "1,5× (conservador)", "3× (agressivo)", "Medir em 2 sprints e calibrar"],
+      "recomendacao": 3, "motivo": "O prazo do MVP muda de 30 a 46 semanas (2×) para 20 a 31 (3×) ou 41 a 61 (1,5×); vale medir antes de prometer data." },
+    { "id": "P03", "pergunta": "Motor de promoções completo no MVP ou só o cupom de boas-vindas?", "status": "aberta",
+      "opcoes": ["Só o cupom de boas-vindas no MVP", "Motor completo no MVP (como no estudo)", "Nada de promoção no MVP"],
+      "recomendacao": 0, "motivo": "O motor tem 5 a 7 semanas-dev e conflitos abertos no estudo; o cupom simples ativa o piloto." }
+  ],
+  "auditoria": [
+    { "tema": "esqueleto-proprio", "data": "2026-11-11", "texto": "Esqueleto próprio no padrão do Indica Rock, sem Mercur nem Medusa; só copiar ideias de modelo.", "veredito": "a-auditar", "pergunta": "O custo de reconstruir catálogo, promoções, pedido e admin compensa contra adotar Medusa v2 + Mercur? Quanto do MVP já viria pronto?", "refs": ["medusa", "mercur"] },
+    { "tema": "shop-so-de-sellers", "data": "2026-11-10", "texto": "O Shop vende só produtos de sellers (3P); 1P fora.", "veredito": "a-auditar", "pergunta": "Coerente com 90% do uso em supermercado e atacarejo?", "refs": [] },
+    { "tema": "sellers-por-canal-pela-rock", "data": "2026-11-19", "texto": "Lista de sellers por canal começa vazia e só a Rock mexe.", "veredito": "a-auditar", "pergunta": "Escala para 100 shops sem grupos de canais?", "refs": ["vendure", "mercur"] },
+    { "tema": "categorias-bloqueadas-por-canal", "data": "", "texto": "Cada canal tem lista de categorias bloqueadas.", "veredito": "a-auditar", "pergunta": "Mercado usa bloqueio (lista negra) ou publicação (lista branca) por canal?", "refs": ["saleor", "shopware"] },
+    { "tema": "vitrine-unica-por-configuracao", "data": "", "texto": "Um código e um build para todos; tema, variantes e composição por configuração.", "veredito": "a-auditar", "pergunta": "", "refs": ["shopware"] },
+    { "tema": "propagar (copiar --de --para)", "data": "", "texto": "Propagar configuração entre canais por cópia com prévia.", "veredito": "a-auditar", "pergunta": "Cópia × herança por escopo: o que o mercado faz?", "refs": ["magento"] },
+    { "tema": "catalogo-lido-do-banco-do-ll", "data": "2026-11-10", "texto": "Catálogo lido do banco do LL uma vez por dia; preço e estoque pelo hub a cada 3 min.", "veredito": "a-auditar", "pergunta": "Leitura direta de banco de outro sistema é acoplamento; o mercado usa API ou eventos.", "refs": ["mercur"] },
+    { "tema": "matching-por-ean-na-v1", "data": "2026-11-11", "texto": "SKUs de sellers diferentes se agrupam pelo EAN.", "veredito": "a-auditar", "pergunta": "", "refs": ["mercur"] },
+    { "tema": "oferta-eleita-por-menor-preco-final", "data": "", "texto": "Com vários sellers, aparece a oferta de menor preço final para o CEP.", "veredito": "a-auditar", "pergunta": "Buy box só por preço ou também por prazo e reputação?", "refs": [] },
+    { "tema": "motor-de-busca-typesense", "data": "", "texto": "Busca no Typesense atrás de uma porta.", "veredito": "a-auditar", "pergunta": "", "refs": ["medusa", "vendure"] },
+    { "tema": "pagamento-proprio-ate-o-time-de-pagamento", "data": "2026-11-16", "texto": "Pagamento próprio (Pagar.me, split, antifraude) em pacote isolado.", "veredito": "a-auditar", "pergunta": "", "refs": [] },
+    { "tema": "backoffice-unificado (pendente)", "data": "2026-11-11", "texto": "Casa do backoffice em aberto.", "veredito": "a-auditar", "pergunta": "As referências trazem admin pronto; isso muda a decisão?", "refs": ["saleor", "medusa", "vendure", "shopware"] }
+  ]
+}

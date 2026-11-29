@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Corpo de carrinho-abandonado.md ainda descreve destinos atlas e crm; N e o limite de 1 a cada 24 h são proposta.",
+  "data": "2026-11-24",
+  "estudo": "E02",
+  "id": "carrinho-abandonado-por-acao",
+  "onde": "tecnico/fluxos › F27",
+  "ordem": 40,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Dispara após N horas por canal; carrinho anônimo não dispara. Mexer no carrinho ou fechar pedido cancela a ação. Ligar é contratação de recurso pago e exige aprovação. Parcialmente substituída em 24/11 (caíram destino por canal e chamada direta ao CRM).",
+  "titulo": "Carrinho abandonado vira ação da régua, só para dono identificado e com opt-in"
+}

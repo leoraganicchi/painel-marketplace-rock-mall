@@ -1,0 +1,11 @@
+{
+  "id": "alvo-shop-no-atlas",
+  "ordem": 0,
+  "origem": "Estudo 24/11",
+  "pergunta": "O Atlas registra o Rock Mall como parceiro do alvo shop no lugar da MKPLACE?",
+  "quem": "Time do Atlas",
+  "trava": [
+    "login-atlas",
+    "troca-aba"
+  ]
+}

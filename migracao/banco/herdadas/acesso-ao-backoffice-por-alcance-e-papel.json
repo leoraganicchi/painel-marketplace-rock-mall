@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "A lista de papéis não está aprovada.",
+  "data": "",
+  "estudo": "E02",
+  "id": "acesso-ao-backoffice-por-alcance-e-papel",
+  "onde": "produto/backoffice › Alcance, papéis e vínculos; tecnico/pendencias › Papéis do backoffice; tecnico/fluxos › F05",
+  "ordem": 46,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Não há alcance por loja. Permissão checada na API a cada chamada, não só escondendo menu. Um usuário tem vários vínculos, cada um com alcance e papel, cadastrados no próprio backoffice (não vêm dos grupos do Custom). Só a plataforma cadastra canal e seller, propaga e edita a régua.",
+  "titulo": "Backoffice com dois alcances (plataforma e varejista) e papel por vínculo"
+}

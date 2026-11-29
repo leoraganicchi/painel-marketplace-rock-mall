@@ -1,0 +1,20 @@
+{
+  "codigo": "F33",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "checklist-de-paridade-com-a-mkplace e metricas-do-piloto definem o go/no-go. Também: alvo-shop-no-atlas, rotas-do-push-sem-navigate, transicao-com-a-mkplace, sellers-do-encantech-shop. lacuna a proposta ao comitê fala em piloto \"ao lado da MKPLACE\"; troca-por-app-com-volta troca a aba. O texto diz \"a esclarecer\".",
+  "eventos": "Nenhum definido.",
+  "gatilho": "Go/no-go assinado por Matheus Gomes e pelo dono do canal piloto, depois de sdbox → DEV → PROD provados (versão no /health, smoke ponta a ponta).",
+  "id": "f33",
+  "ordem": 33,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "O Rock Mall entrega o endereço de cada ambiente.",
+    "O time do Atlas muda o endereço da aba Shop do Encantech Shop. O meio da troca fica com o Atlas.",
+    "A volta para a MKPLACE é ensaiada em DEV com o time do Atlas, em menos de 5 min."
+  ],
+  "phase": "14.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Encantech Shop no Rock Mall; a MKPLACE segue nos outros apps até haver paridade. Os hubs da MKPLACE no LL só desligam depois da Phase 14. O \"Pronto quando\" inclui o Indica Rock creditando Rokis de compra feita no Rock Mall.",
+  "status": "pendente",
+  "titulo": "Troca da aba do piloto"
+}

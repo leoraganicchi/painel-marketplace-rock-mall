@@ -1,0 +1,18 @@
+{
+  "codigo": "F32",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "As 5 perguntas do contrato: onde gravar (conta, bucket, Glue) e com qual credencial; formato e particionamento que o time já usa; se a exportação diária basta no piloto; retenção e quem apaga quando o cliente sai do Shop (o documentRef é pseudônimo, não anônimo); quem monta o painel do go/no-go e com qual linha de base. metricas-do-piloto.",
+  "eventos": "Eventos de domínio da outbox, no mesmo envelope do SQS.",
+  "gatilho": "Rotina diária. Para tempo quase real, os eventos de domínio da outbox.",
+  "id": "f32",
+  "ordem": 32,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Exportação em Parquet por dt e canal_id, uma pasta por entidade: grupo_pedido, pedido_seller, pacote, livro_pedido_seller, uso_promocao, envio_regua, divergencia_conciliacao, oferta_diaria, seller_canal. Manifesto com linhas, hash e versão do schema. Reexportar o mesmo dia substitui a partição inteira."
+  ],
+  "phase": "13.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Só documentRef, CEP truncado em 5 dígitos; nenhum CPF, e-mail, telefone, nome ou endereço. Schema versionado; mudança que quebra vira versão nova, com as duas em paralelo por um período. O time de dados não lê o banco.",
+  "status": "a confirmar",
+  "titulo": "Exportação ao data lake"
+}

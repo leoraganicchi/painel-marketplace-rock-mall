@@ -1,0 +1,29 @@
+{
+  "contexto": "Padrão rock-encantech como fallback.",
+  "depende": [
+    "config-vigencia"
+  ],
+  "descricao": "Cores, logo, fonte, raio e textos por canal; no Atlas vem do app.getTheme, fora dele da configuração.",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "tema-por-canal",
+  "lado": "cliente",
+  "mercado": "White label por tokens é o padrão (Shopware themes, storefronts headless).",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 7,
+  "origem": "Estudo 24/11 · Phase 4b",
+  "problemas": [
+    "personalizacao-sem-fork"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "A vitrine precisa ter a cara do canal desde o piloto."
+  },
+  "refs": [
+    "shopware"
+  ],
+  "titulo": "Tema por canal em tokens"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Exemplos de e-mail usam variáveis fora do catálogo.; Mapeamento fluxo → evento quase todo indefinido; se exigem opt-in não está decidido.",
+  "data": "2026-11-24",
+  "estudo": "E02",
+  "id": "regua-transacional-do-shop-no-backoffice",
+  "onde": "produto/backoffice › Régua transacional; produto/telas › E-mails da régua; tecnico/fluxos › F26",
+  "ordem": 55,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Fluxos: pedido criado, aprovado, saiu para entrega, entregue, pontos recebidos, cancelado, estorno feito e carrinho abandonado. Por fluxo e canal: HTML, assunto, push e ativo/inativo. E-mail pelo ll_emails com endereço buscado no Atlas na hora, sem guardar; push pelo Atlas (desligado sem o endpoint novo).",
+  "titulo": "Régua transacional de 8 fluxos fixos, editada pela Rock por canal"
+}

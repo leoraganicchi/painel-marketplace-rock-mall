@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "README e CLAUDE.md ainda dizem que o spike Mercur decide; a decisão de 06/11 cita Mercur como alternativa. Vale o esqueleto próprio.; README, CLAUDE.md e stack-da-casa ainda citam Mercur.",
+  "data": "2026-11-11",
+  "estudo": "E02",
+  "id": "esqueleto-proprio",
+  "onde": "tecnico/estrutura › Stack; Mapa das phases; tecnico/fluxos › Resumo; tecnico/pendencias › Textos desatualizados",
+  "ordem": 86,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "A Phase 1 (spike) foi dispensada sem código. Do Mercur ficam só ideias de modelo. O blueprint MaaS virou só referência.",
+  "titulo": "Esqueleto próprio no padrão do Indica Rock, sem Mercur nem Medusa"
+}

@@ -1,0 +1,29 @@
+{
+  "contexto": "",
+  "depende": [
+    "checkout"
+  ],
+  "descricao": "Etapa de cada pedido de seller e pacote (nota, rastreio, entrega), separada do status financeiro.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "pedidos-linha-do-tempo",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Pedidos e pós-venda",
+  "ordem": 40,
+  "origem": "Estudo 24/11 · Phase 10",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "O cliente precisa acompanhar o que comprou."
+  },
+  "refs": [],
+  "titulo": "Meus pedidos e linha do tempo por pacote"
+}

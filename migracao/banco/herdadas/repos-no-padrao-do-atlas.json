@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Repositórios do backoffice não confirmados.",
+  "data": "2026-11-06",
+  "estudo": "E02",
+  "id": "repos-no-padrao-do-atlas",
+  "onde": "tecnico/estrutura › Repositórios",
+  "ordem": 84,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Separados no padrão do Atlas e do Indica Rock, porque separar o monorepo custou 3 sessões na Phase 21 do Indica Rock.",
+  "titulo": "Dois repositórios desde o início: rock-mall-core-api e rock-mall-vitrine"
+}

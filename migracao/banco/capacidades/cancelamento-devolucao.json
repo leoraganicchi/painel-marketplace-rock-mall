@@ -1,0 +1,28 @@
+{
+  "contexto": "",
+  "depende": [
+    "pedidos-linha-do-tempo",
+    "conciliacao"
+  ],
+  "descricao": "Cliente cancela sozinho até o faturamento; depois, devolução conduzida pelo atendimento; estorno por componente.",
+  "esforco": {
+    "max": 5,
+    "min": 4
+  },
+  "id": "cancelamento-devolucao",
+  "lado": "ambos",
+  "mercado": "",
+  "modulo": "Pedidos e pós-venda",
+  "ordem": 41,
+  "origem": "Estudo 24/11 · Phase 10c",
+  "problemas": [
+    "pos-venda-multi-seller"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Direito de arrependimento (CDC, art. 49) é obrigatório desde a primeira venda."
+  },
+  "refs": [],
+  "titulo": "Cancelamento, devolução e estorno por item"
+}

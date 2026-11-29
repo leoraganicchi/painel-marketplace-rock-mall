@@ -1,0 +1,30 @@
+{
+  "contexto": "",
+  "depende": [
+    "portal-seller",
+    "testes-ab"
+  ],
+  "descricao": "Produto patrocinado na busca e na categoria, vitrine patrocinada, banner.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 12,
+    "min": 8
+  },
+  "id": "rock-ads",
+  "lado": "ambos",
+  "mercado": "",
+  "modulo": "Promoções e benefícios",
+  "ordem": 57,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "receita-alem-comissao"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "depois",
+    "motivo": "Depende de portal do seller, data lake e testes A/B."
+  },
+  "refs": [],
+  "titulo": "Rock Ads (retail media)"
+}

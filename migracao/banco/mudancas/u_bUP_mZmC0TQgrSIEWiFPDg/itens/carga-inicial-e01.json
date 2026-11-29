@@ -1,0 +1,25 @@
+{
+  "agente": {
+    "estudo": "E01",
+    "modelo": "opus"
+  },
+  "alvo": {
+    "colecao": "painel",
+    "id": "carga-inicial",
+    "titulo": "Carga inicial do estudo de 24/11"
+  },
+  "area": [
+    "solucoes",
+    "roadmap",
+    "benchmark",
+    "auditoria",
+    "problemas"
+  ],
+  "campo": "carga inicial",
+  "de": "painel vazio",
+  "em": "2026-11-28T15:07:08Z",
+  "evidencia": "Estudo Rock Mall de 24/11/2026 (contexto/estudo-rock-mall). Notas de benchmark ainda são hipótese até os estudos E03–E07.",
+  "executor": "agente",
+  "para": "60 capacidades (com recomendação de fase), 16 problemas, 9 referências de benchmark (notas como hipótese), 12 decisões do estudo a auditar, 14 pendências, 12 estudos na fila, roadmap com 5 fases",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

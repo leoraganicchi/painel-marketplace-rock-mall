@@ -1,0 +1,12 @@
+{
+  "descricao": "Sem reserva na origem, a oferta é só promessa; preço chega a cada 3 min e a idade máxima aceitável não está definida.",
+  "evidencia": "Pendência frescor-de-preco-e-estoque-do-ll.",
+  "id": "frescor-preco-estoque",
+  "impacto": 4,
+  "lado": "cliente",
+  "ordem": 13,
+  "origem": "Estudo 24/11 · Pendências",
+  "status": "validado",
+  "titulo": "Preço e estoque desatualizados",
+  "urgencia": 3
+}

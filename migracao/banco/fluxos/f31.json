@@ -1,0 +1,21 @@
+{
+  "codigo": "F31",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "backend-de-observabilidade trava painéis e alertas fora do CloudWatch. lacuna limiares por canal; alertas que o ROADMAP prevê e a lista fechada não tem (divergência da conciliação, tarefa de cancelamento manual, pedido sem entregar, falha da cotação de frete); rota dos erros de JavaScript.",
+  "eventos": "Alertas da lista fechada do piloto, por canal, no Teams do time de infra (plantão semanal), cada um com limite, janela e passo do runbook: 404 de produto; falha de handoff ou de sessão; leitura diária do LL que falhou; lote do hub com erro; mensagem na DLQ ou parada além do limite; grupo de pedido sem evento de pagamento depois da validade; pedido de seller sem faturar no prazo; estorno parado; memória do Typesense. Monitor falhando por 2 ciclos também alerta.",
+  "gatilho": "Toda requisição e mensagem; uma condição de alerta; a agenda do monitor (a cada poucos minutos, por canal, em PROD).",
+  "id": "f31",
+  "ordem": 31,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "OpenTelemetry desde a Phase 2: rastros, métricas e logs estruturados com o id do rastro, canal_id e, quando houver, correlacaoId e grupoPedidoId. Logs no CloudWatch; exportador OTLP configurável.",
+    "Erros de JavaScript da vitrine por uma rota própria da API, como log e métrica por canal.",
+    "Eventos de produto pelo coletor do Atlas (POST <BFF>/events → Firehose → S3 em Parquet).",
+    "Monitor sintético anônimo: feed → produto → carrinho, sem compra."
+  ],
+  "phase": "2 (telemetria), 13 (alertas, monitor, runbook).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Dá para dizer em que parte (catálogo, vitrine, login, checkout) uma jornada quebrou. Nenhum CPF, token, endereço ou telefone em log; um teste varre os logs. O checkout é provado no ensaio da Phase 14, não em produção.",
+  "status": "decidido",
+  "titulo": "Observabilidade, alertas e monitor sintético"
+}

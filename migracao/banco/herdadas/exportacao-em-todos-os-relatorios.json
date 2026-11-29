@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "exportacao-em-todos-os-relatorios",
+  "onde": "produto/backoffice › Resumo do Shop e exportação",
+  "ordem": 47,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "CSV com os filtros da tela, dentro do alcance e do papel, sem dado pessoal além do que a tela mostra. Cada exportação registra quem, quando, qual relatório e filtros. Acompanhar envios da régua fica de fora por ora.",
+  "titulo": "Todo relatório e fila exporta CSV, com trilha de cada exportação"
+}

@@ -1,0 +1,27 @@
+{
+  "contexto": "Depende da pendência alvo-shop-no-atlas para o login real.",
+  "depende": [
+    "base-tecnica"
+  ],
+  "descricao": "Navegação anônima; login sem senha quando a ação pede identidade, sessão curta em cookie, token nunca na URL.",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "login-atlas",
+  "lado": "cliente",
+  "mercado": "Padrão de mercado para WebView em superapp: troca de código de uso único servidor a servidor.",
+  "modulo": "Plataforma",
+  "ordem": 5,
+  "origem": "Estudo 24/11 · Phase 4",
+  "problemas": [
+    "sessao-expirada"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Sem login não há compra; resolve o 'sessão expirada' do caso de 21/10."
+  },
+  "refs": [],
+  "titulo": "Login pelo partner handoff do Atlas e modo anônimo"
+}

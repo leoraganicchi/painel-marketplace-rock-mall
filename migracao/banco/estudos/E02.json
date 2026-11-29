@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/decisoes.json → auditoria",
+  "id": "E02",
+  "modelo": "sonnet",
+  "objetivo": "Listar todas as decisões citadas no estudo (tema, data, o que diz, onde aparece) e os conflitos entre elas.",
+  "ordem": 1,
+  "resultado": "",
+  "status": "pronto",
+  "titulo": "Catálogo completo das decisões do estudo"
+}

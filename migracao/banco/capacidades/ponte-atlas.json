@@ -1,0 +1,30 @@
+{
+  "contexto": "A ponte v1 não tem 'voltar' nem navigate (pendência de deeplink).",
+  "depende": [
+    "base-tecnica"
+  ],
+  "descricao": "HostAdapter da ponte v1 (tema, fechar WebView, eventos) e simulador do Atlas para desenvolver sem o app.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "habilitador": true,
+  "id": "ponte-atlas",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Plataforma",
+  "ordem": 6,
+  "origem": "Estudo 24/11 · Phase 4",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "O piloto roda dentro do Atlas."
+  },
+  "refs": [],
+  "titulo": "Ponte com o Atlas e simulador"
+}

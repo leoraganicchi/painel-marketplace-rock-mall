@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Divergência da conciliação é alerta fora da lista fechada; chargeback sem dono.",
+  "data": "",
+  "estudo": "E02",
+  "id": "conciliacao-automatica-com-a-pagarme",
+  "onde": "tecnico/fluxos › F29; tecnico/pedido-e-dinheiro › Conciliação",
+  "ordem": 61,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Webhook atualiza o livro; rotina diária confere recebíveis; divergência vira fila e alerta; livro e divergências exportados todo dia; ajuste só por lançamento novo.",
+  "titulo": "Conciliação automática com a Pagar.me: webhook, rotina diária e fila de divergências"
+}

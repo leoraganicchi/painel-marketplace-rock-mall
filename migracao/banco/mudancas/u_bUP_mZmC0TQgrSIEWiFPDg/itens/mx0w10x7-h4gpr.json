@@ -1,0 +1,18 @@
+{
+  "alvo": {
+    "colecao": "capacidades",
+    "id": "base-tecnica",
+    "titulo": "Base técnica"
+  },
+  "area": [
+    "roadmap",
+    "mvp"
+  ],
+  "campo": "fase",
+  "de": "Não classificado",
+  "em": "2026-11-28T20:53:42.763Z",
+  "evidencia": "Recomendação dos estudos: Tudo depende dela.",
+  "executor": "pessoa",
+  "para": "MVP",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

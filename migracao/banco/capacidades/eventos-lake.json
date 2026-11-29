@@ -1,0 +1,27 @@
+{
+  "contexto": "",
+  "depende": [
+    "base-tecnica"
+  ],
+  "descricao": "Funil, clique e conversão no desenho do Atlas, sem GA4 nem Clarity próprios.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "eventos-lake",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Dados e observabilidade",
+  "ordem": 52,
+  "origem": "Estudo 24/11 · Phase 13",
+  "problemas": [
+    "dados-fora-da-rock"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Sem medir, não há go/no-go do piloto."
+  },
+  "refs": [],
+  "titulo": "Eventos de produto para o data lake"
+}

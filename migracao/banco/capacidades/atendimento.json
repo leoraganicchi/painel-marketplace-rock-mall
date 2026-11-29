@@ -1,0 +1,28 @@
+{
+  "contexto": "",
+  "depende": [
+    "pedidos-linha-do-tempo"
+  ],
+  "descricao": "Busca do pedido, linha do tempo, tarefas de cancelamento manual e devoluções; bot da SmartNX consulta por API.",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "atendimento",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Pedidos e pós-venda",
+  "ordem": 42,
+  "origem": "Estudo 24/11 · Phases 10 e 10c",
+  "problemas": [
+    "pos-venda-multi-seller",
+    "varios-admins"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Sem isso o atendimento não consegue resolver o pedido do piloto."
+  },
+  "refs": [],
+  "titulo": "Pedidos no backoffice para o atendimento e API da SmartNX"
+}

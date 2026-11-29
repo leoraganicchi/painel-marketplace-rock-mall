@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "2026-11-11",
+  "estudo": "E02",
+  "id": "matching-por-ean-na-v1",
+  "onde": "tecnico/estrutura › Catálogo e taxonomia; tecnico/arquitetura › Produto, oferta e oferta eleita; tecnico/fluxos › F06; tecnico/pendencias › Matching de produto",
+  "ordem": 68,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "EAN válido: só dígitos, 8/12/13/14 posições, não tudo zero, dígito verificador certo, comparado em 14 posições. Sem EAN válido, vira produto próprio com uma oferta. Sem similaridade de título ou imagem na v1.",
+  "titulo": "SKUs de sellers diferentes se agrupam só por EAN válido na v1"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "checklist-de-paridade-com-a-mkplace",
+  "ordem": 12,
+  "origem": "Estudo 24/11",
+  "pergunta": "O que a MKPLACE faz hoje que o Rock Mall precisa fazer antes da troca?",
+  "quem": "Matheus Gomes",
+  "trava": [
+    "troca-aba"
+  ]
+}

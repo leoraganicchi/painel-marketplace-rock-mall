@@ -1,0 +1,31 @@
+{
+  "contexto": "Meta de p95 ainda sem número.",
+  "depende": [
+    "elegibilidade",
+    "taxonomia"
+  ],
+  "descricao": "Typesense atrás de uma porta; filtra por canal, sellers da lista, categorias bloqueadas e região antes do ranking; facetas por categoria.",
+  "esforco": {
+    "max": 6,
+    "min": 4
+  },
+  "id": "busca",
+  "lado": "cliente",
+  "mercado": "Medusa e Vendure usam motor externo (Meilisearch, Elastic, Typesense) por plugin.",
+  "modulo": "Vitrine e descoberta",
+  "ordem": 27,
+  "origem": "Estudo 24/11 · Phase 7",
+  "problemas": [
+    "front-pouco-atrativo"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Busca é a principal entrada de compra em catálogo de cauda longa."
+  },
+  "refs": [
+    "medusa",
+    "vendure"
+  ],
+  "titulo": "Busca com facetas e filtros do canal"
+}

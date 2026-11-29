@@ -1,0 +1,13 @@
+{
+  "alvo": "teste-e2e-1",
+  "em": "2026-11-28T21:40:00Z",
+  "fim": "2026-11-28T21:42:00.000Z",
+  "id": "teste-e2e-1",
+  "inicio": "2026-11-28T21:40:40.000Z",
+  "instrucoes": "",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Orquestrador e agente responderam.",
+  "status": "feito",
+  "tipo": "teste",
+  "titulo": "Teste de conexão"
+}

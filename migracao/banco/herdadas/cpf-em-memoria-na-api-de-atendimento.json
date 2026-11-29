@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "cpf-em-memoria-na-api-de-atendimento",
+  "onde": "tecnico/fluxos › F28; tecnico/api › Convenções",
+  "ordem": 95,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Única exceção ao 'nenhum CPF guardado': nunca em banco, log, métrica, fila, cache ou erro.",
+  "titulo": "CPF só em memória, e só na rota de atendimento da SmartNX"
+}

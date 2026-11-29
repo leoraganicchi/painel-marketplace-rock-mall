@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Duração da sessão não definida; registro do alvo shop no Atlas ainda não feito.; Registro do alvo shop no Atlas está pendente (bloqueia o login real); duração da sessão sem número.",
+  "data": "2026-11-03",
+  "estudo": "E02",
+  "id": "login-pelo-partner-handoff-do-atlas",
+  "onde": "produto/visao › Regras que não se negociam; tecnico/estrutura › Identidade; tecnico/fluxos › F04; tecnico/api › Login pelo Atlas",
+  "ordem": 75,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Código de uso único (~60 s) trocado no Core do Atlas por identidade, que vira sessão própria curta em cookie HttpOnly; o código sai da URL logo após a troca. A vitrine abre anônima e só pede login quando a ação exige identidade. A vitrine pede login só quando precisa. Código de uso único (~60 s) trocado no Core do Atlas; o Rock Mall abre sessão própria curta em cookie HttpOnly, com sub = documentRef, renovada em silêncio. Contrato do Atlas confirmado em 03/11/2026.",
+  "titulo": "Login pelo partner handoff do Atlas, sem token na URL"
+}

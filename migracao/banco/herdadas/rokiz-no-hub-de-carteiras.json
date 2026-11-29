@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "ROADMAP e CLAUDE.md ainda dizem \"Rokis e carteira são do Indica Rock\".; Guardrail 'Rokis e carteira são do Indica Rock' e rokis-pela-api-do-indica-rock ficaram para trás.",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "rokiz-no-hub-de-carteiras",
+  "onde": "produto/visao › O que as decisões corrigiram; tecnico/arquitetura › Integrações (Substituídos); tecnico/fluxos › F15; tecnico/pedido-e-dinheiro › Benefícios; tecnico/api › Carteiras",
+  "ordem": 81,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Resgate orquestrado pelo Rock Mall, acúmulo por mensagem no hub (ll_processamento_canais). Substitui o consumo pela API do Indica Rock. Hub fora do ar: saldo some e a compra em dinheiro segue. Hub ll_processamento_canais (Rokiz, STIX, Safra, Ambev), consultando capacidades do programa antes de oferecer resgate. Sem a capacidade, o resgate não é oferecido. Hub fora: saldo e ganho somem, a compra em dinheiro segue.",
+  "titulo": "Todas as carteiras (Rokiz inclusive) só pelo hub de carteiras do LL"
+}

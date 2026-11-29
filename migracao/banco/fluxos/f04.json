@@ -1,0 +1,23 @@
+{
+  "codigo": "F04",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "alvo-shop-no-atlas trava o login real. login-dos-apps-proprios trata o outro provedor de identidade, fora do piloto. lacuna duração da sessão (\"curta\", sem número).",
+  "eventos": "Nenhum de domínio. Falha de handoff ou de sessão é um alerta da lista fechada (F31).",
+  "gatilho": "Uma ação que precisa de identidade. A vitrine só pede login quando precisa.",
+  "id": "f04",
+  "ordem": 4,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Ponte: auth.getHandoffCode devolve {code, expiresAt, target}, de uso único, com cerca de 60 s.",
+    "API: POST /api/partner-login-codes/exchange no Core do Atlas, com {\"code\"} e a x-partner-key do alvo shop.",
+    "Valida o identityToken HS256 (iss, aud, exp, jti único). Código reutilizado, expirado ou de outro canal é recusado.",
+    "Abre sessão própria curta em cookie HttpOnly, com sub = documentRef.",
+    "replaceState tira o código da URL.",
+    "A renovação é silenciosa, por um código novo; a sessão não vence no meio da compra."
+  ],
+  "phase": "4.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Sessão identificada. O carrinho anônimo é somado ao da pessoa, respeitando os limites. Quem não é cliente do canal segue para F03. Só api/src/auth/** lê cookie e token.",
+  "status": "pendente",
+  "titulo": "Login pelo partner handoff"
+}

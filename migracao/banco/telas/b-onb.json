@@ -1,0 +1,62 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F03"
+  ],
+  "id": "b-onb",
+  "notas": {
+    "Comportamento": [
+      "O app manda a versão que mostrou; se não for a vigente, a API responde \"mudou\" e a tela reabre.",
+      "Aceitar duas vezes não cria dois clientes nem dois eventos.",
+      "\"Sair do Shop\" revoga o aceite; pedidos em andamento seguem; dados guardados pelo prazo legal."
+    ],
+    "Regra de negócio": [
+      "Sem aceite, toda rota identificada fora do onboarding responde cadastro_pendente com o que mostrar; nunca 404. A vitrine anônima segue aberta (onboarding-com-aceite-no-primeiro-acesso).",
+      "Termos, regras e privacidade são por canal, escritos pelo jurídico da Rock e versionados com hash no backoffice (termos-por-varejista-pelo-juridico-da-rock).",
+      "Versão nova só reabre a tela se estiver marcada \"exige aceite\". Histórico de aceites só cresce, sem CPF.",
+      "Aceite cria o cliente do Shop e publica cliente.cadastrado (cupom de boas-vindas, cupom-de-boas-vindas)."
+    ]
+  },
+  "ordem": 4,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 4c · fluxo F03. Na primeira ação identificada, quem ainda não é cliente do Shop daquele canal passa pelo aceite. O Atlas não tem essa tela; a autorização é toda do Rock Mall.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "[Canal] Shop",
+      "elementos": [
+        {
+          "texto": "apresentação do Shop",
+          "tipo": "img"
+        },
+        {
+          "texto": "Antes de comprar",
+          "tipo": "h2"
+        },
+        {
+          "texto": "Leia e aceite as regras do Shop.",
+          "tipo": "p"
+        },
+        {
+          "texto": "Li e aceito os Termos de uso, as Regras e a Política de privacidade (obrigatório)",
+          "tipo": "check"
+        },
+        {
+          "texto": "Autorizo o uso dos meus dados do app [Canal] no Shop (obrigatório)",
+          "tipo": "check"
+        },
+        {
+          "texto": "Quero receber comunicações e ofertas por push e e-mail (opcional)",
+          "tipo": "check"
+        },
+        {
+          "texto": "Aceitar e continuar",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Obrigatório e opcional separados. O opt-in nunca vem marcado e muda no perfil a qualquer momento."
+    }
+  ],
+  "titulo": "Onboarding e aceite"
+}

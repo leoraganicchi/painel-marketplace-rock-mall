@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Endpoint do Atlas que troca CPF por documentRef não definido.",
+  "data": "",
+  "estudo": "E02",
+  "id": "atendimento-pela-smartnx",
+  "onde": "produto/visao › O que não é; produto/backoffice › Pedidos e atendimento; tecnico/fluxos › F28; tecnico/api › Atendimento SmartNX",
+  "ordem": 51,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O bot consulta pedidos por API e pedido de cancelamento no bot vira atendimento humano no backoffice. Abrir solicitação pelo bot fica para Próximas fases. Bot consulta pedidos por API com JWT RS256 e canal_id nas claims. Para cancelamento ou devolução, o bot passa o id e o atendente vê a linha do tempo no backoffice. Abrir solicitação pelo bot fica para as próximas fases.",
+  "titulo": "Atendimento é pela SmartNX; sem central própria"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rotas-do-push-sem-navigate",
+  "ordem": 9,
+  "origem": "Estudo 24/11",
+  "pergunta": "Como o Atlas leva a pessoa a uma rota da vitrine sem deeplink?",
+  "quem": "Time do Atlas",
+  "trava": [
+    "regua-transacional",
+    "favoritos"
+  ]
+}

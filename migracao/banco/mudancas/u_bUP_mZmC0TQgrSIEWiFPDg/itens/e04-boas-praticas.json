@@ -1,0 +1,22 @@
+{
+  "agente": {
+    "estudo": "E04 · REA · Medusa v2",
+    "modelo": "sonnet"
+  },
+  "alvo": {
+    "colecao": "config",
+    "id": "catalogo",
+    "titulo": "Boas práticas de mercado"
+  },
+  "area": [
+    "benchmark"
+  ],
+  "campo": "boas práticas",
+  "de": "5",
+  "em": "2026-11-28T21:58:00Z",
+  "evidencia": "estudos/E04-medusa.md",
+  "executor": "agente",
+  "id": "e04-boas-praticas",
+  "para": "10 (5 novas do Medusa: canal como escopo, workflow com compensação, lote com prévia, promoção em regra + campanha, busca por evento)",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

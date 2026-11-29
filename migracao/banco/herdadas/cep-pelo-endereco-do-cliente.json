@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "2026-11-19",
+  "estudo": "E02",
+  "id": "cep-pelo-endereco-do-cliente",
+  "onde": "tecnico/fluxos › F11",
+  "ordem": 34,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Ordem: endereço do livro, CEP digitado, 'informe seu CEP'. O servidor confere o CEP (ViaCEP e BrasilAPI, uma reserva da outra).",
+  "titulo": "CEP vem do livro de endereços, depois digitado, nunca um padrão"
+}

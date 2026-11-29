@@ -1,0 +1,121 @@
+{
+  "sobre": "Fila de estudos. O orquestrador lê esta fila: cada estudo diz o que o agente faz, com que modelo e onde grava o resultado. status: ideia, pronto, rodando, feito, bloqueado. modelo: haiku (mecânico), sonnet (padrão), opus (síntese, conflito, decisão cara).",
+  "itens": [
+    {
+      "id": "E01",
+      "titulo": "Estruturar o estudo de 24/11",
+      "status": "feito",
+      "modelo": "opus",
+      "objetivo": "Extrair problemas, capacidades e pendências do estudo para o painel.",
+      "entrega": "dados/problemas.json, dados/capacidades.json, dados/pendencias.json (primeira versão, 28/11/2026)",
+      "resultado": "16 problemas, 59 capacidades, 14 pendências principais. Falta o catálogo completo das decisões do estudo (E02)."
+    },
+    {
+      "id": "E02",
+      "titulo": "Catálogo completo das decisões do estudo",
+      "status": "pronto",
+      "modelo": "sonnet",
+      "objetivo": "Listar todas as decisões citadas no estudo (tema, data, o que diz, onde aparece) e os conflitos entre elas.",
+      "entrega": "dados/decisoes.json → auditoria",
+      "resultado": ""
+    },
+    {
+      "id": "E03",
+      "titulo": "REA · Saleor",
+      "status": "pronto",
+      "modelo": "sonnet",
+      "objetivo": "Avaliar o Saleor em todos os temas da rubrica, com evidência (caminho e commit).",
+      "entrega": "dados/referencias.json → saleor.notas; relatório em estudos/E03-saleor.md",
+      "resultado": ""
+    },
+    {
+      "id": "E04",
+      "titulo": "REA · Medusa v2",
+      "status": "pronto",
+      "modelo": "sonnet",
+      "objetivo": "Idem, Medusa v2.",
+      "entrega": "dados/referencias.json → medusa.notas; estudos/E04-medusa.md",
+      "resultado": ""
+    },
+    {
+      "id": "E05",
+      "titulo": "REA · Mercur",
+      "status": "pronto",
+      "modelo": "sonnet",
+      "objetivo": "Idem, Mercur, com foco em multi-seller, pedido por seller e comissão.",
+      "entrega": "dados/referencias.json → mercur.notas; estudos/E05-mercur.md",
+      "resultado": ""
+    },
+    {
+      "id": "E06",
+      "titulo": "REA · Vendure",
+      "status": "pronto",
+      "modelo": "sonnet",
+      "objetivo": "Idem, Vendure, com foco em channels e multivendor.",
+      "entrega": "dados/referencias.json → vendure.notas; estudos/E06-vendure.md",
+      "resultado": ""
+    },
+    {
+      "id": "E07",
+      "titulo": "REA · Shopware 6",
+      "status": "pronto",
+      "modelo": "sonnet",
+      "objetivo": "Idem, Shopware, com foco em sales channels, Rule Builder e Shopping Experiences.",
+      "entrega": "dados/referencias.json → shopware.notas; estudos/E07-shopware.md",
+      "resultado": ""
+    },
+    {
+      "id": "E08",
+      "titulo": "Auditoria do estudo contra o mercado",
+      "status": "ideia",
+      "modelo": "opus",
+      "objetivo": "Para cada decisão do estudo: aderente, divergente ou sem paralelo, com risco e recomendação. Atualizar recomendações de fase das capacidades.",
+      "entrega": "dados/decisoes.json → auditoria; dados/capacidades.json → recomendacao",
+      "resultado": "",
+      "depende": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ]
+    },
+    {
+      "id": "E09",
+      "titulo": "REA rodada 2 · Magento, Sylius, Akeneo",
+      "status": "ideia",
+      "modelo": "sonnet",
+      "objetivo": "Escopo de configuração, herança e operação em massa para 100 shops.",
+      "entrega": "dados/referencias.json; estudos/E09-rodada-2.md",
+      "resultado": ""
+    },
+    {
+      "id": "E10",
+      "titulo": "Como a operação trabalha hoje na MKPLACE",
+      "status": "ideia",
+      "modelo": "humano",
+      "objetivo": "Entrevista com a operação: tempo por shop, tarefas repetidas, chamados de 'produto não aparece'. Valida os problemas de admin.",
+      "entrega": "dados/problemas.json (evidência)",
+      "resultado": ""
+    },
+    {
+      "id": "E11",
+      "titulo": "Por que os grandes desligaram o Shop",
+      "status": "ideia",
+      "modelo": "humano",
+      "objetivo": "Ouvir Mart Minas, Dom, Mundial Mix, Preceiro e Roldão.",
+      "entrega": "dados/problemas.json → grandes-desligaram",
+      "resultado": ""
+    },
+    {
+      "id": "E12",
+      "titulo": "Benchmark de front: marketplaces em superapp",
+      "status": "ideia",
+      "modelo": "sonnet",
+      "objetivo": "Boas práticas de vitrine dinâmica e conversão em marketplaces dentro de app (Mercado Livre, Magalu, iFood Shop, Rappi, superapps de banco).",
+      "entrega": "dados/referencias.json → boasPraticas; estudos/E12-front.md",
+      "resultado": ""
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "boasPraticas": [
+    {
+      "aplica": "Já decidido no estudo (produto-e-oferta-separados).",
+      "id": "bp-produto-oferta-publicacao",
+      "refs": [
+        "saleor",
+        "mercur",
+        "vendure"
+      ],
+      "status": "hipotese",
+      "texto": "Separar produto (catálogo), oferta (seller, preço, estoque) e publicação por canal."
+    },
+    {
+      "aplica": "Diverge do 'propagar' por cópia do estudo; ver capacidade grupos-de-canais.",
+      "id": "bp-escopo-heranca",
+      "refs": [
+        "magento"
+      ],
+      "status": "hipotese",
+      "texto": "Configuração por escopo com herança explícita ('usar o padrão do grupo') em vez de cópia."
+    },
+    {
+      "aplica": "Capacidade acoes-em-massa.",
+      "id": "bp-massa-assincrona",
+      "refs": [
+        "akeneo"
+      ],
+      "status": "hipotese",
+      "texto": "Ação em massa roda como job assíncrono com prévia, relatório e desfazer."
+    },
+    {
+      "aplica": "Alinhado com vitrine-unica-por-configuracao do estudo.",
+      "id": "bp-blocos-vitrine",
+      "refs": [
+        "shopware"
+      ],
+      "status": "hipotese",
+      "texto": "Vitrine montada por blocos configuráveis no admin, com catálogo fechado de componentes."
+    },
+    {
+      "aplica": "Já decidido no estudo.",
+      "id": "bp-pedido-por-seller",
+      "refs": [
+        "mercur"
+      ],
+      "status": "hipotese",
+      "texto": "Um checkout, vários pedidos (um por seller), com status e estorno por pedido de seller."
+    },
+    {
+      "aplica": "Reforça produto-oferta-publicação; no Rock Mall o canal também precisa ser fronteira de acesso e de dados (o estudo pede isolamento no banco). Fonte: docs.medusajs.com/resources/commerce-modules/sales-channel",
+      "id": "bp-canal-escopo",
+      "refs": [
+        "medusa"
+      ],
+      "status": "hipotese",
+      "texto": "Canal como escopo de publicação: o produto é publicado por canal, e carrinho e pedido já nascem presos ao canal."
+    },
+    {
+      "aplica": "Base para ação em massa e para o pedido dividido por seller. Fonte: docs.medusajs.com/learn/fundamentals/scheduled-jobs",
+      "id": "bp-workflow-compensacao",
+      "refs": [
+        "medusa"
+      ],
+      "status": "hipotese",
+      "texto": "Operação longa como workflow em passos, com compensação (desfazer) se um passo falha, rodando em segundo plano."
+    },
+    {
+      "aplica": "Mesmo princípio de bp-massa-assincrona; vale para carga de catálogo do LL. Fonte: docs.medusajs.com/user-guide/products/import",
+      "id": "bp-importacao-com-previa",
+      "refs": [
+        "medusa"
+      ],
+      "status": "hipotese",
+      "texto": "Importação e mudança em lote mostram antes quantos itens serão criados ou alterados, e só então rodam."
+    },
+    {
+      "aplica": "Falta nesse modelo quem paga o desconto (Rock, canal ou seller); no Rock Mall isso precisa ser campo da campanha. Fonte: docs.medusajs.com/resources/commerce-modules/promotion/concepts",
+      "id": "bp-promocao-regra-campanha",
+      "refs": [
+        "medusa"
+      ],
+      "status": "hipotese",
+      "texto": "Promoção separada em regra (atributo, operador, valor) e campanha (orçamento, limite de uso, período)."
+    },
+    {
+      "aplica": "Alinhado com o Typesense do estudo; filtro por canal e curadoria de resultado ficam na nossa camada. Fonte: docs.medusajs.com/resources/integrations/guides/meilisearch",
+      "id": "bp-busca-por-evento",
+      "refs": [
+        "medusa"
+      ],
+      "status": "hipotese",
+      "texto": "Motor de busca externo, alimentado por evento de mudança no catálogo, em vez de busca no banco."
+    }
+  ],
+  "modulos": [
+    "Plataforma",
+    "Canal e configuração",
+    "Catálogo e curadoria",
+    "Sellers",
+    "Vitrine e descoberta",
+    "Produto e oferta",
+    "Carrinho e checkout",
+    "Pagamento e financeiro",
+    "Pedidos e pós-venda",
+    "Promoções e benefícios",
+    "Comunicação",
+    "Backoffice e acesso",
+    "Dados e observabilidade",
+    "Lançamento"
+  ],
+  "sobreCapacidades": "Capacidades (entregas) do Rock Mall. Esforço em semanas-dev, estimativa inicial a revisar com o time. A recomendação de fase é do Claude, com base no estudo de 24/11/2026 e em conhecimento de mercado ainda a confirmar nos estudos de REA (confiança indica isso).",
+  "sobreEstudos": "Fila de estudos. O orquestrador lê esta fila: cada estudo diz o que o agente faz, com que modelo e onde grava o resultado. status: ideia, pronto, rodando, feito, bloqueado. modelo: haiku (mecânico), sonnet (padrão), opus (síntese, conflito, decisão cara).",
+  "temas": [
+    {
+      "id": "canal",
+      "nome": "Canal e catálogo por canal",
+      "pergunta": "Como o mesmo catálogo aparece diferente em cada canal (publicação, preço, estoque)?"
+    },
+    {
+      "id": "multiseller",
+      "nome": "Multi-seller e oferta",
+      "pergunta": "Seller, oferta × produto, buy box, comissão e repasse."
+    },
+    {
+      "id": "curadoria",
+      "nome": "Curadoria e habilitação",
+      "pergunta": "Como habilitar e desabilitar seller, categoria, marca e produto por canal?"
+    },
+    {
+      "id": "escopo-config",
+      "nome": "Escopo de configuração",
+      "pergunta": "Configuração por global, grupo e canal, com herança e exceção."
+    },
+    {
+      "id": "massa",
+      "nome": "Operação em massa",
+      "pergunta": "Ações por filtro ou regra, com prévia, job e relatório."
+    },
+    {
+      "id": "vitrine",
+      "nome": "Vitrine configurável",
+      "pergunta": "Composição de página, temas e conteúdo sem deploy."
+    },
+    {
+      "id": "pedido",
+      "nome": "Pedido por seller",
+      "pergunta": "Grupo de pedido, pedido por seller, cancelamento e devolução parcial."
+    },
+    {
+      "id": "busca",
+      "nome": "Busca",
+      "pergunta": "Motor, facetas, filtros por canal, curadoria de resultados."
+    },
+    {
+      "id": "promocoes",
+      "nome": "Promoções",
+      "pergunta": "Motor de regras, cupons, quem paga, acúmulo."
+    },
+    {
+      "id": "admin-acesso",
+      "nome": "Acesso ao admin",
+      "pergunta": "Papéis e permissões por canal; usuário em vários canais."
+    }
+  ]
+}

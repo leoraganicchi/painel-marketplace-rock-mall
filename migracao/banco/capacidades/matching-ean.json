@@ -1,0 +1,29 @@
+{
+  "contexto": "No LL o EAN é opcional: SKU sem EAN vira produto com oferta única.",
+  "depende": [
+    "ingestao-catalogo"
+  ],
+  "descricao": "Produto e variante como identidade do catálogo; oferta = seller × variante, com preço e estoque próprios. Na v1, SKUs de sellers diferentes se agrupam pelo EAN.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "matching-ean",
+  "lado": "plataforma",
+  "mercado": "Mercur: oferta = seller × variante. Padrão em marketplaces com buy box.",
+  "modulo": "Produto e oferta",
+  "ordem": 14,
+  "origem": "Estudo 24/11 · Phase 5",
+  "problemas": [
+    "catalogo-qualidade"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Modelo central de marketplace; difícil de mudar depois."
+  },
+  "refs": [
+    "mercur"
+  ],
+  "titulo": "Produto × oferta: agrupar ofertas pelo EAN"
+}

@@ -1,0 +1,20 @@
+{
+  "codigo": "F22",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Quem cria promoções pelo lado do canal (papeis-do-backoffice). lacuna o desconto por meio de pagamento aparece como promoção de carrinho e também como último passo da ordem. motor-de-promocoes-no-rock-mall e quem-cria-promocoes ainda citam o seller como pagador, corrigido por desconto-do-seller-so-pelo-de-por em 17/11.",
+  "eventos": "Reservar, confirmar e liberar por comando e evento; nomes não definidos.",
+  "gatilho": "Cada leitura do carrinho e o checkout.",
+  "id": "f22",
+  "ordem": 22,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "avaliar, síncrono, no motor (api/src/promocoes/**), com contexto genérico: canal, documentRef, fatos (primeira compra, meio de pagamento) e itens (sku, seller, categoria, marca, preço, quantidade, tags).",
+    "Ordem fixa, só no servidor: preço do item → promoções de item → promoções de carrinho → cupom → desconto de frete → benefícios → meio de pagamento.",
+    "No checkout: reserva atômica do estoque do cupom e do uso por pessoa (chave única cupom + pessoa), na transação do grupo; rateio por item, proporcional, com a sobra de centavo no maior item."
+  ],
+  "phase": "9 (leitura no carrinho), 11c (motor).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Desconto rateado e quem paga gravados por item; devolvidos em cancelamento ou expiração. Cupons por pedido até o limite do canal (padrão 1); automáticas acumulam, salvo as exclusivas. O seller sempre recebe pelo preço que mandou.",
+  "status": "decidido",
+  "titulo": "Promoções no carrinho"
+}

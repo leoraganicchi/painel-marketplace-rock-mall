@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Quem renderiza o feed não está claro: feed-pelo-rock-infinite-feed existe, mas o código não foi encontrado; contrato da API de ofertas não escrito.",
+  "data": "",
+  "estudo": "E02",
+  "id": "feed-segue-com-mkplace-no-piloto",
+  "onde": "produto/visao › A jornada do piloto",
+  "ordem": 31,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "O feed mostra preço consultado na hora, por API de ofertas do Rock Mall.",
+  "titulo": "No piloto o feed segue com a MKPLACE; o Rock Mall entrega a API de ofertas"
+}

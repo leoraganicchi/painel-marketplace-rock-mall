@@ -1,0 +1,18 @@
+{
+  "codigo": "F23",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna por onde sai o push (presumivelmente o endpoint novo do Atlas da régua, mas não está escrito; sem ele, o push fica desligado); diferença entre \"atribuído\" e \"resgatado\" no Meus Cupons. rotas-do-push-sem-navigate (deeplink).",
+  "eventos": "cliente.cadastrado.",
+  "gatilho": "O aceite no primeiro acesso ao Shop do canal publica cliente.cadastrado (F03).",
+  "id": "f23",
+  "ordem": 23,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "O motor cria o cupom no Meus Cupons e manda push com deeplink. O uso é conferido na reserva, na mesma transação: nenhum pedido pago com aquele documentRef no canal."
+  ],
+  "phase": "4c (gatilho), 11c (cupom).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Cupom atribuído, com validade configurável. Volta se o primeiro pedido for todo cancelado dentro da validade. Não acumula com indicação: o indicado recebe o cupom de indicação no lugar deste.",
+  "status": "decidido",
+  "titulo": "Cupom de boas-vindas"
+}

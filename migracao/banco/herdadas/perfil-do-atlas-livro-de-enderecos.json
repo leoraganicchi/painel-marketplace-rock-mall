@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Contrato diz que grava os dados no cadastro; destinatario-e-variaveis-da-regua diz que o e-mail não é guardado.",
+  "data": "",
+  "estudo": "E02",
+  "id": "perfil-do-atlas-livro-de-enderecos",
+  "onde": "tecnico/fluxos › F03; tecnico/api › Atlas: selo, perfil, push",
+  "ordem": 33,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Depois do aceite, o Rock Mall consulta o perfil no Core do Atlas para preencher o livro de endereços (que fica no Rock Mall) e o contato.",
+  "titulo": "Perfil do Atlas preenche livro de endereços e contato; sem contrato, a pessoa digita"
+}

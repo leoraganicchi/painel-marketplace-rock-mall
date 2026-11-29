@@ -1,0 +1,18 @@
+{
+  "codigo": "F25",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna o aviso de volta do estoque não está entre os oito fluxos da régua (F26); quem envia e por qual meio não está escrito.",
+  "eventos": "Avise-me publica um evento de volta do estoque para a equipe de notificação, uma vez por volta. Nome não definido.",
+  "gatilho": "A pessoa identificada favorita um produto, pede \"avise-me quando chegar\" na página de indisponível ou abre um produto.",
+  "id": "f25",
+  "ordem": 25,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Rotas não definidas nas fontes."
+  ],
+  "phase": "8.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Listas por pessoa e canal; exigem login. Avaliações de produto ficam fora do piloto.",
+  "status": "decidido",
+  "titulo": "Favoritos, avise-me e vistos"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "P02",
+  "motivo": "O prazo do MVP muda de 30 a 46 semanas (2×) para 20 a 31 (3×) ou 41 a 61 (1,5×); vale medir antes de prometer data.",
+  "opcoes": [
+    "2× (premissa inicial)",
+    "1,5× (conservador)",
+    "3× (agressivo)",
+    "Medir em 2 sprints e calibrar"
+  ],
+  "ordem": 1,
+  "pergunta": "Qual é o fator de produtividade do time AI powered?",
+  "recomendacao": 3,
+  "status": "aberta"
+}

@@ -1,0 +1,81 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F18",
+    "F20"
+  ],
+  "id": "b-canc",
+  "notas": {
+    "Comportamento": [
+      "Antes da confirmação no seller: automático. Confirmado e não faturado: o LL tenta cancelar pelo conector; sem essa capacidade, vira tarefa do atendimento da Rock com prazo de 2 dias úteis.",
+      "Devolução: o atendimento aprova, combina a coleta com o seller e marca \"produto recebido\"; o estorno sai sozinho (devolucao-conduzida-pelo-atendimento-no-piloto).",
+      "Solicitação repetida não estorna duas vezes."
+    ],
+    "Regra de negócio": [
+      "O cliente cancela sozinho até o faturamento do pedido de seller; depois, só pede devolução (cliente-cancela-ate-o-faturamento). Sem troca (troca-fora-do-escopo).",
+      "Estorno só quando o cancelamento é efetivo (estorno-depois-do-cancelamento-efetivo), por componente: dinheiro proporcional entre meios, benefícios, acúmulo, cupom só se o pedido inteiro cair, frete pela regra.",
+      "Frete: no parcial, só quando o último item do seller sai; arrependimento ou defeito devolvem o frete inteiro na devolução total e proporcional na parcial (frete-no-cancelamento-e-devolucao)."
+    ]
+  },
+  "ordem": 7,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 10c · fluxos F18 a F20. Um fluxo só: a solicitação, por item e quantidade, com motivo e origem.",
+  "telas": [
+    {
+      "abas": [],
+      "barra": "Cancelar itens",
+      "elementos": [
+        {
+          "texto": "Loja 2 · ainda não faturado",
+          "tipo": "p"
+        },
+        {
+          "texto": "Capa Y · 1 de 2 un.",
+          "tipo": "check"
+        },
+        {
+          "texto": "Cabo Z · 1 un.",
+          "tipo": "check"
+        },
+        {
+          "texto": "Desisti da compra",
+          "tipo": "chips"
+        },
+        {
+          "texto": "O estorno volta para cada meio na proporção do que foi pago. O frete desta loja só volta se todos os itens dela forem cancelados.",
+          "tipo": "card"
+        },
+        {
+          "texto": "Cancelar 1 item",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Até o faturamento. Depois disso, o caminho é pedir devolução."
+    },
+    {
+      "abas": [],
+      "barra": "Pedir devolução",
+      "elementos": [
+        {
+          "texto": "Loja 1 · entregue em 15/11",
+          "tipo": "p"
+        },
+        {
+          "texto": "Fone X · 1 un.",
+          "tipo": "check"
+        },
+        {
+          "texto": "Arrependimento (até 7 dias)",
+          "tipo": "chips"
+        },
+        {
+          "texto": "Enviar pedido de devolução",
+          "tipo": "btn"
+        }
+      ],
+      "legenda": "Conduzida pelo atendimento. No piloto a logística reversa é combinada fora do sistema."
+    }
+  ],
+  "titulo": "Cancelamento e devolução"
+}

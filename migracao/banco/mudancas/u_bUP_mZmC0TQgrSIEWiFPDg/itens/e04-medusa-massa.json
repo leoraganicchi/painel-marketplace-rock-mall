@@ -1,0 +1,22 @@
+{
+  "agente": {
+    "estudo": "E04 · REA · Medusa v2",
+    "modelo": "sonnet"
+  },
+  "alvo": {
+    "colecao": "referencias",
+    "id": "medusa",
+    "titulo": "Medusa v2 · Operação em massa"
+  },
+  "area": [
+    "benchmark"
+  ],
+  "campo": "nota",
+  "de": "—",
+  "em": "2026-11-28T21:48:00Z",
+  "evidencia": "https://docs.medusajs.com/learn/fundamentals/scheduled-jobs",
+  "executor": "agente",
+  "id": "e04-medusa-massa",
+  "para": "parcial",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

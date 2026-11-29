@@ -1,0 +1,12 @@
+{
+  "descricao": "Custom do Atlas, backoffice do Indica Rock, admin do LL e admin da MKPLACE.",
+  "evidencia": "Pendência backoffice-unificado (Matheus Gomes, 11/11/2026).",
+  "id": "varios-admins",
+  "impacto": 3,
+  "lado": "admin",
+  "ordem": 6,
+  "origem": "Estudo 24/11 · Pendências",
+  "status": "validado",
+  "titulo": "A equipe opera vários admins",
+  "urgencia": 3
+}

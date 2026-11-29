@@ -1,0 +1,12 @@
+{
+  "descricao": "EAN opcional, sem NCM, sem dimensão real: atrapalha agrupar ofertas, cotar frete e o fiscal.",
+  "evidencia": "Pendências matching-de-produto-entre-sellers e cbs-e-split-payment-tributario.",
+  "id": "catalogo-qualidade",
+  "impacto": 4,
+  "lado": "admin",
+  "ordem": 12,
+  "origem": "Estudo 24/11 · Pendências",
+  "status": "validado",
+  "titulo": "Catálogo do LL com dados incompletos",
+  "urgencia": 4
+}

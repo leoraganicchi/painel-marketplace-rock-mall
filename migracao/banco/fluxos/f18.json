@@ -1,0 +1,21 @@
+{
+  "codigo": "F18",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna sem chave de negócio para cancelamento_confirmado_manualmente; nomes dos eventos internos de cancelamento para a notificação; limite entre cancelamento parcial vindo do seller e cancelado_pelo_seller com itens; tarefa manual com prazo é alerta fora da lista fechada.",
+  "eventos": "pedido_seller.cancelado, pedido_seller.cancelamento_manual_necessario, pedido_seller.cancelado_pelo_seller.",
+  "gatilho": "Uma solicitação por item e quantidade: do cliente até o faturamento, do atendimento, do seller ou do sistema.",
+  "id": "f18",
+  "ordem": 18,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Antes da confirmação: automático (libera a reserva, desfaz a autorização).",
+    "Confirmado e não faturado: pedido_seller.cancelar com solicitacaoId, motivo, origem e itens (sem itens, o pedido de seller inteiro).",
+    "Conector sem capacidade de cancelar: o LL responde pedido_seller.cancelamento_manual_necessario → tarefa no backoffice com prazo de 2 dias úteis → o atendimento cancela no seller e confirma → pedido_seller.cancelamento_confirmado_manualmente.",
+    "Faturado ou enviado não aceita cancelar: vira devolução (F19)."
+  ],
+  "phase": "10c (recusado e expirado já na 9).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Solicitado → cancelado no seller → estorno (F20) → concluído; ou falhou, com alerta. Trilha de motivo, origem, quem e quando.",
+  "status": "a confirmar",
+  "titulo": "Cancelamento"
+}

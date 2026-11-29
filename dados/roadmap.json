@@ -1,0 +1,65 @@
+{
+  "config": {
+    "inicio": "2027-01-11",
+    "time": [
+      {
+        "papel": "PM",
+        "qtd": 1,
+        "codigo": 0,
+        "nota": "produto, priorização e validação"
+      },
+      {
+        "papel": "Tech Lead",
+        "qtd": 1,
+        "codigo": 0.5,
+        "nota": "metade em código, metade em arquitetura e revisão"
+      },
+      {
+        "papel": "Dev",
+        "qtd": 2,
+        "codigo": 1,
+        "nota": "100% AI powered com Claude"
+      },
+      {
+        "papel": "QA",
+        "qtd": 1,
+        "codigo": 0,
+        "nota": "validação e evidência de cada entrega"
+      }
+    ],
+    "sustentacao": 0.3,
+    "fatorIA": 2.0,
+    "buffer": 0.2,
+    "unidade": "semanas-dev tradicionais (sem IA)",
+    "formula": "semanas = soma do esforço ÷ fator de IA × (1 + margem) ÷ (Σ pessoas × fração em código × (1 − sustentação))"
+  },
+  "fases": [
+    {
+      "id": "mvp",
+      "nome": "MVP",
+      "objetivo": "Piloto no Encantech Shop (Atlas): um canal, compra ponta a ponta, erro vira alerta, volta para a MKPLACE em menos de 5 min."
+    },
+    {
+      "id": "f2",
+      "nome": "Fase 2",
+      "objetivo": "Paridade para trocar os 11 apps da MKPLACE: vários canais de verdade, operação por grupo de canais e em massa."
+    },
+    {
+      "id": "f3",
+      "nome": "Fase 3",
+      "objetivo": "Escala para 100 shops: apps próprios, canais white label, operação por regra e autosserviço."
+    },
+    {
+      "id": "depois",
+      "nome": "Depois",
+      "objetivo": "Diferenciais e receitas novas depois de escalar."
+    },
+    {
+      "id": "fora",
+      "nome": "Fora do escopo",
+      "objetivo": "Decidido que não fazemos agora."
+    }
+  ],
+  "alocacao": {},
+  "notas": {}
+}

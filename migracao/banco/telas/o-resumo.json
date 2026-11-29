@@ -1,0 +1,134 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [],
+  "id": "o-resumo",
+  "notas": {
+    "Comportamento": [
+      "Os números vêm de tabelas resumidas, atualizadas a cada hora.",
+      "Cada exportação vai para a trilha: quem, quando, qual relatório e quais filtros.",
+      "O resumo do canal A não soma nada do B, e os números batem com os pedidos de uma massa de teste (Pronto quando da Phase 12)."
+    ],
+    "Regra de negócio": [
+      "Feito só com o banco do Rock Mall: vendas, clientes novos e recorrentes, top 10, cancelamento, devolução e atraso, cupons e custo do canal, benefícios por programa (resumo-do-shop-no-backoffice).",
+      "Fora do resumo: conversão (é do lake) e desempenho do seller (painel de saúde, Próximas fases).",
+      "Todo relatório e toda fila exporta CSV com os filtros da tela, dentro do alcance e do papel, sem dado pessoal além do que a tela mostra (exportacao-em-todos-os-relatorios)."
+    ],
+    "Risco": [
+      "O resumo é operacional, não decide o piloto: as métricas do go/no-go estão em aberto (metricas-do-piloto)."
+    ]
+  },
+  "ordem": 108,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phase 12. O canal vê o próprio Shop; a Rock vê todos, com comparação entre canais.",
+  "telas": [
+    {
+      "barra": "Backoffice · Resumo do Shop · [Canal A]",
+      "elementos": [
+        {
+          "itens": [
+            {
+              "texto": "Período: [de] a [até] · horário de Brasília",
+              "tipo": "chip"
+            },
+            {
+              "texto": "comparar com o anterior",
+              "tipo": "chip"
+            }
+          ],
+          "tipo": "linha"
+        },
+        {
+          "itens": [
+            {
+              "rot": "Valor pago",
+              "val": "R$ [n]"
+            },
+            {
+              "rot": "Pedidos",
+              "val": "[n]"
+            },
+            {
+              "rot": "Ticket médio",
+              "val": "R$ [n]"
+            },
+            {
+              "rot": "Compradores novos · recorrentes",
+              "val": "[n] · [n]"
+            },
+            {
+              "rot": "Cancelamento · devolução",
+              "val": "[n]% · [n]%"
+            },
+            {
+              "rot": "Pedidos atrasados",
+              "val": "[n]"
+            },
+            {
+              "rot": "Cupons · custo do canal",
+              "val": "[n] · R$ [n]"
+            },
+            {
+              "rot": "Benefícios por programa",
+              "val": "[n]"
+            }
+          ],
+          "tipo": "kpis"
+        },
+        {
+          "texto": "Visão por dia",
+          "tipo": "img"
+        },
+        {
+          "cab": [
+            "Top 10",
+            "Produtos",
+            "Categorias",
+            "Sellers"
+          ],
+          "linhas": [
+            [
+              "1",
+              "[produto]",
+              "[categoria]",
+              "[loja]"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": true,
+              "texto": "Exportar CSV"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "Nenhuma pessoa aparece no resumo.",
+      "menu": [
+        {
+          "on": true,
+          "texto": "Resumo do Shop"
+        },
+        {
+          "on": false,
+          "texto": "Pedidos"
+        },
+        {
+          "on": false,
+          "texto": "Promoções"
+        },
+        {
+          "on": false,
+          "texto": "Configuração"
+        }
+      ],
+      "titulo": "Só agregados."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Resumo do Shop e exportação"
+}

@@ -1,0 +1,31 @@
+{
+  "contexto": "",
+  "depende": [
+    "pagamento"
+  ],
+  "descricao": "Livro por pedido de seller, só cresce, em centavos; conciliação com a Pagar.me, divergência vira fila e alerta.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "conciliacao",
+  "lado": "admin",
+  "mercado": "Mercur: comissão e payout por seller.",
+  "modulo": "Pagamento e financeiro",
+  "ordem": 39,
+  "origem": "Estudo 24/11 · Phase 9b",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Dinheiro de terceiros (split) exige rastro desde o primeiro pedido."
+  },
+  "refs": [
+    "mercur"
+  ],
+  "titulo": "Livro de valores e conciliação diária"
+}

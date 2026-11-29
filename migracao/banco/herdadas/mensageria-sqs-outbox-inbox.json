@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Nome do comando: vale pagamento.solicitar, não pagamento.solicitado (13/11). Envelope do pagamento difere do do LL.",
+  "data": "2026-11-19",
+  "estudo": "E02",
+  "id": "mensageria-sqs-outbox-inbox",
+  "onde": "tecnico/arquitetura › Mensageria entre produtos",
+  "ordem": 83,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "pg-boss é a fila interna. Id do envelope deduplica, chave de negócio única na outbox e conferida no consumo, e versao em sequência por escopo dá a ordem. Mensagem esgotada ou desconhecida vai para DLQ com alerta. HTTP só para consulta síncrona e para o hub de preço e estoque.",
+  "titulo": "Entre produtos da Rock: SQS padrão com outbox e inbox; HTTP só para consulta síncrona"
+}

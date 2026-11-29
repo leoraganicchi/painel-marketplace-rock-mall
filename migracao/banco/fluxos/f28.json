@@ -1,0 +1,20 @@
+{
+  "codigo": "F28",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Perguntas do contrato: o formato SNX do ll_pedidos serve como está e quais campos o bot usa; qual endpoint do Atlas troca CPF por documentRef e com qual credencial; se um cliente pode ter mais de um documentRef no mesmo canal. Abrir solicitação pelo bot fica para as Próximas fases.",
+  "eventos": "Nenhum.",
+  "gatilho": "O bot da SmartNX consulta os pedidos de um cliente.",
+  "id": "f28",
+  "ordem": 28,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "POST /atendimento/v1/clientes/pedidos com { \"cpf\": \"…\" } no corpo e JWT RS256 emitido para a SmartNX, com canal_id nas claims.",
+    "A API pede ao Atlas o documentRef (endpoint a confirmar; candidato partner-identities/resolve), descarta o CPF e devolve os pedidos do cliente naquele canal, paginados, com filtro por data.",
+    "GET /atendimento/v1/pedidos/{grupoPedidoId}: status financeiro, etapa por pedido de seller, pacotes com rastreio e link, chave da NF-e, cancelamentos, devoluções e estornos."
+  ],
+  "phase": "10.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Só leitura. Pedido de cancelamento ou devolução no bot vira atendimento humano da Rock: a SmartNX passa o id do pedido e o atendente vê a linha do tempo no backoffice. O CPF fica só em memória: nunca em banco, log, rastro, métrica, fila, cache ou mensagem de erro.",
+  "status": "a confirmar",
+  "titulo": "Atendimento pela SmartNX"
+}

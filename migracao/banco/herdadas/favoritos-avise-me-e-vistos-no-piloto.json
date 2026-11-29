@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Quem envia o aviso e por qual meio não está escrito.",
+  "data": "",
+  "estudo": "E02",
+  "id": "favoritos-avise-me-e-vistos-no-piloto",
+  "onde": "produto/telas › Meus cupons e favoritos; Página de produto; tecnico/fluxos › F25",
+  "ordem": 32,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Por pessoa e canal, exigem login. Avise-me dispara uma vez por volta de estoque. Meus Cupons substitui a página /coupons da MKPLACE. Listas por pessoa e canal. Avise-me publica um evento de volta do estoque uma vez por volta. Avaliações de produto ficam fora do piloto.",
+  "titulo": "Favoritos, avise-me e vistos recentemente entram no piloto; avaliações não"
+}

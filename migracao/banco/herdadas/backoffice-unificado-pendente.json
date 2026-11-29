@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Phase 12 ainda diz 'login pelo Custom do Atlas'; backoffice-pelo-custom em revisão.",
+  "data": "2026-11-11",
+  "estudo": "E02",
+  "id": "backoffice-unificado-pendente",
+  "onde": "produto/backoffice › Alcance, papéis e vínculos; tecnico/estrutura › Repositórios; tecnico/pendencias › Backoffice unificado",
+  "ordem": 22,
+  "origem": "Estudo 24/11",
+  "quem": "Matheus Gomes",
+  "texto": "Matheus Gomes (11/11/2026) não quer backoffice do Rock Mall separado no padrão do Indica Rock; a direção no arquivo é unificar as funcionalidades. 'Quem usa' foi respondido em parte: Rock e canais, seller fora. A casa do backoffice segue em aberto e bloqueia a Phase 12.",
+  "titulo": "Backoffice único, sem admin separado do Rock Mall (parte já decidida)"
+}

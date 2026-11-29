@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Canal do push não definido; push depende do endpoint novo do Atlas.",
+  "data": "",
+  "estudo": "E02",
+  "id": "cupom-de-boas-vindas",
+  "onde": "tecnico/fluxos › F23",
+  "ordem": 38,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Só para quem não tem pedido pago no canal, com validade configurável; volta se o primeiro pedido for todo cancelado dentro da validade. Não acumula com indicação.",
+  "titulo": "Cupom de boas-vindas no primeiro aceite, em Meus Cupons, com push"
+}

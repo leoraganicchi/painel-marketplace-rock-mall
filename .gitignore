@@ -1,0 +1,10 @@
+.env*
+!.env.example
+node_modules
+coverage
+docs/
+.orquestra/
+.DS_Store
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+migracao/lotes/

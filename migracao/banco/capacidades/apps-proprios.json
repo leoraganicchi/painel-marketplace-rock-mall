@@ -1,0 +1,30 @@
+{
+  "contexto": "Pendência login-dos-apps-proprios.",
+  "depende": [
+    "login-atlas"
+  ],
+  "descricao": "Provedor de identidade para Shops fora do Atlas.",
+  "em": "2026-11-28T21:02:00.000Z",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "habilitador": true,
+  "id": "apps-proprios",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Plataforma",
+  "ordem": 54,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "dependencia-mkplace"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f3",
+    "motivo": "Necessário para chegar aos canais fora do Atlas."
+  },
+  "refs": [],
+  "titulo": "Login nos apps próprios (STIX, DMCard)"
+}

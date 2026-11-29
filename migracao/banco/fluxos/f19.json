@@ -1,0 +1,18 @@
+{
+  "codigo": "F19",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna a regra de frete no arrependimento e no defeito aguarda o jurídico, e não há pendência registrada para isso.",
+  "eventos": "Eventos para notificação, sem nome definido.",
+  "gatilho": "Pedido de seller faturado ou enviado. O cliente pede no app (itens, motivo, arrependimento ou defeito), ou o atendimento abre em nome dele.",
+  "id": "f19",
+  "ordem": 19,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Aprovação no backoffice pelo atendimento da Rock → coleta ou postagem combinada fora do sistema → o atendimento marca \"produto recebido\" → estorno por componente (F20)."
+  ],
+  "phase": "10c.",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Devolução aprovada → produto recebido → estorno, com recibo. Não há troca.",
+  "status": "decidido",
+  "titulo": "Devolução"
+}

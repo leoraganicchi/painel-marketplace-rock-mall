@@ -1,0 +1,20 @@
+{
+  "codigo": "F07",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "frescor-de-preco-e-estoque-do-ll (respondida em parte); seguranca-das-integracoes-do-ll. lacuna se ERROR volta a PENDING no LL; URL e segredo por ambiente (sdbox, DEV, PROD); se o hub_syncs já aplica o percentual de brand.price.",
+  "eventos": "Resposta 200 com aplicados, ignorados e recusados; o LL marca SUCCESS ou ERROR por linha. 401, 400, 5xx ou timeout marcam o lote todo como ERROR, e a busca diária corrige. Lote com erro é alerta.",
+  "gatilho": "O seller atualiza preço ou estoque no ll_integracoes, e o LL grava uma linha PENDING em product_channel_sync para o hub rock-mall.",
+  "id": "f07",
+  "ordem": 7,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "No LL, a rotina de 3 min processChannelSync pega até 7.000 linhas PENDING e despacha SendPriceStockByChannel.",
+    "RockMallHubService.updatePriceAndStock chama POST /integracoes/ll/preco-estoque com {\"itens\": […]}: syncId (chave de idempotência), productUuid, estoque, preco, precoBase, alteradoEm. Lote de até 500 itens (premissa).",
+    "Assinatura no cabeçalho x-rockmall-assinatura (HMAC-SHA256 sobre t e o corpo bruto), janela de ±300 s, dois v1 aceitos na troca de segredo."
+  ],
+  "phase": "5 (endpoint no Rock Mall), 5b (lado do LL).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Oferta atualizada, em centavos. Item com alteradoEm mais antigo ou fora da curadoria é ignorado. O índice de busca reflete a mudança em segundos.",
+  "status": "a confirmar",
+  "titulo": "Preço e estoque pelo hub rock-mall"
+}

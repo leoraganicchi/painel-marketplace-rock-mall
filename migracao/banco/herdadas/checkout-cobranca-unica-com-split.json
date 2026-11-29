@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "split-e-livro (24/11) diz 'menos o desconto que ele banca', o que desconto-do-seller-so-pelo-de-por (17/11) tinha corrigido; base da comissão não escrita.",
+  "data": "2026-11-24",
+  "estudo": "E02",
+  "id": "checkout-cobranca-unica-com-split",
+  "onde": "produto/visao › A jornada do piloto; produto/telas › Pagamento na vitrine; tecnico/pedido-e-dinheiro › Cobrança única e split",
+  "ordem": 28,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Reserva estoque no seller, cota o frete real e responde 202 com o grupo em aguardando_pagamento. O status só muda por evento do pagamento. O desenho já prevê virar cobrança por seller no futuro. Seller recebe valor cheio menos comissão; a Rock fica com o resto e paga taxa do cartão e chargeback. split_percent e recebedor são congelados no checkout e usados em estorno.",
+  "titulo": "Checkout cria grupo de pedido com um pedido por seller e cobra uma vez, com split"
+}

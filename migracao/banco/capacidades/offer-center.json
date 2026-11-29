@@ -1,0 +1,29 @@
+{
+  "contexto": "",
+  "depende": [
+    "motor-promocoes"
+  ],
+  "descricao": "Ofertas negociadas com sellers, verba por seller com corte automático.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 6,
+    "min": 4
+  },
+  "id": "offer-center",
+  "lado": "admin",
+  "mercado": "",
+  "modulo": "Promoções e benefícios",
+  "ordem": 56,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "receita-alem-comissao"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "depois",
+    "motivo": "Receita e margem depois de escalar."
+  },
+  "refs": [],
+  "titulo": "Offer Center"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "motor-de-busca-typesense ainda diz EKS (vale ECS); meta de p95 só depois do spike.",
+  "data": "",
+  "estudo": "E02",
+  "id": "motor-de-busca-typesense",
+  "onde": "produto/telas › Busca e filtros; tecnico/arquitetura › Produto e oferta; tecnico/estrutura › Infra; tecnico/fluxos › F09; tecnico/pendencias › Textos desatualizados",
+  "ordem": 70,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Índice derivado do Postgres, um documento por produto agrupado por EAN, filtro de canal sempre no adaptador antes do ranking. Roda em 3 nós como serviço ECS, com snapshot no S3. Sinônimos e curadoria (fixar, esconder) editados no backoffice. Import incremental do Postgres (rebuild só para recuperação). O adaptador aplica canal, sellers do canal e categorias bloqueadas antes do ranking. Revisada por infra-em-ecs (ECS no lugar de EKS). A busca nunca autoriza preço nem estoque no carrinho.",
+  "titulo": "Busca em Typesense atrás da porta MotorDeBusca"
+}

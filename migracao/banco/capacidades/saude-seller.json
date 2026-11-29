@@ -1,0 +1,27 @@
+{
+  "contexto": "Estudo: decidido para depois do piloto.",
+  "depende": [
+    "pedidos-linha-do-tempo"
+  ],
+  "descricao": "Por seller: pedidos sem faturar ou entregar no prazo, recusas, cancelamentos, divergência de frete, ofertas sem estoque.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "saude-seller",
+  "lado": "admin",
+  "mercado": "Padrão em marketplaces grandes (reputação do vendedor).",
+  "modulo": "Sellers",
+  "ordem": 24,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "problemas": [
+    "jornada-sem-dono"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f3",
+    "motivo": "Com 150+ sellers em 100 shops, a curadoria precisa de dado de desempenho."
+  },
+  "refs": [],
+  "titulo": "Painel de saúde do seller"
+}

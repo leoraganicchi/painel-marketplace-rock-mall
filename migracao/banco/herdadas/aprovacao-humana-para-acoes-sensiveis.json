@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "aprovacao-humana-para-acoes-sensiveis",
+  "onde": "tecnico/estrutura › Infra",
+  "ordem": 57,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Deploy em sdbox, DEV ou PROD, troca da aba de canal real, dado pessoal real, recurso pago, rotação de credencial real, migração destrutiva e mudança em repo de outro time ou no código de produção do LL.",
+  "titulo": "Ações sensíveis exigem aprovação humana"
+}

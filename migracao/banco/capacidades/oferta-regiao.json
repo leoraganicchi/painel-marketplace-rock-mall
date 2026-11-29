@@ -1,0 +1,28 @@
+{
+  "contexto": "Conflito no estudo: CEP fora da área tira a oferta × frete calculado no checkout.",
+  "depende": [
+    "matching-ean",
+    "motor-frete"
+  ],
+  "descricao": "O CEP define quais sellers entregam; com vários, aparece a oferta de menor preço final.",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "oferta-regiao",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Produto e oferta",
+  "ordem": 31,
+  "origem": "Estudo 24/11 · Phase 6",
+  "problemas": [
+    "card-sem-preco"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Mostrar só o que entrega é regra de paridade com a MKPLACE."
+  },
+  "refs": [],
+  "titulo": "Oferta eleita e disponibilidade por CEP"
+}

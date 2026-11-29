@@ -1,0 +1,18 @@
+{
+  "codigo": "F20",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "bugs-do-split-no-ll (afeta a MKPLACE hoje, não este desenho). Pergunta 3 do contrato: a Pagar.me aceita estorno parcial com split só da parte de um seller? lacuna os dados de pagamento.estornar não trazem solicitacaoId, que a chave de negócio exige; regra de arredondamento para o split por seller dentro de cada meio. Estorno parado é alerta da lista fechada.",
+  "eventos": "pagamento.estornado, resgate.devolvido, acumulo.estornado.",
+  "gatilho": "Cancelamento efetivo no seller, \"produto recebido\" na devolução, ou recusa do seller depois do pago.",
+  "id": "f20",
+  "ordem": 20,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Pelo rateio gravado no pedido, com os valores do split congelado: pagamento.estornar (proporcional entre meios, resto de centavo no maior), resgate.devolver, acumulo.estornar; o cupom só volta se o pedido inteiro cair; o frete segue a regra de frete-no-cancelamento-e-devolucao."
+  ],
+  "phase": "9b (estorno no pagamento), 10c (orquestração).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "estorno_solicitado → estornado ou estorno_parcial, com recibo. Seller que recusa depois do pago tem estorno só da parte dele; o resto do grupo segue.",
+  "status": "a confirmar",
+  "titulo": "Estorno por componente"
+}

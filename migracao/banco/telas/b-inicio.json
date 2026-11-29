@@ -1,0 +1,56 @@
+{
+  "em": "2026-11-28T22:20:00.000Z",
+  "fluxos": [
+    "F01",
+    "F02"
+  ],
+  "id": "b-inicio",
+  "notas": {
+    "Comportamento": [
+      "Abertura: detecta o host (ponte v1 ou navegador), resolve o canal pela origem (idvarejista do Atlas), busca GET /vitrine/config em cache no CDN e monta as seções.",
+      "Canal desconhecido ou inativo responde 403 com mensagem, não 404.",
+      "Compartilhar, fechar e abrir link externo só aparecem se app.getCapabilities listar o comando."
+    ],
+    "Regra de negócio": [
+      "Tema em tokens, variantes de componente de um catálogo fechado e composição da página vêm da configuração do canal, com vigência (vitrine-unica-por-configuracao). Nunca um if por canal.",
+      "Card de oferta consulta o preço na hora. Sem oferta, o card some ou avisa antes do clique; nunca leva a um 404 (nada-de-404-seco, caso do Encantech Shop em 21/10/2026).",
+      "Só aparecem ofertas de sellers da lista do canal, ativos, fora de categoria bloqueada (sellers-por-canal-pela-rock, categorias-bloqueadas-por-canal).",
+      "O ganho previsto de pontos é calculado pelo Rock Mall (ganho-calculado-pelo-rock-mall)."
+    ]
+  },
+  "ordem": 0,
+  "origem": "Estudo 24/11 · telas.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 4b e 8 · fluxos F01 e F02. A vitrine abre anônima, com o canal resolvido pela origem; a página é composta pelo servidor.",
+  "telas": [
+    {
+      "abas": [
+        "Início",
+        "Buscar",
+        "Carrinho",
+        "Conta"
+      ],
+      "barra": "[Canal] Shop",
+      "elementos": [
+        {
+          "texto": "Buscar produtos",
+          "tipo": "search"
+        },
+        {
+          "texto": "Banner (seção do servidor)",
+          "tipo": "img"
+        },
+        {
+          "texto": "Vitrine da semana",
+          "tipo": "h2"
+        },
+        {
+          "texto": "Card de mídia, carrossel, deck ou row",
+          "tipo": "img"
+        }
+      ],
+      "legenda": "Anônima. Navegar, buscar e ver produto não pedem login; a vitrine só pede login quando a ação precisa de identidade."
+    }
+  ],
+  "titulo": "Início e feed"
+}

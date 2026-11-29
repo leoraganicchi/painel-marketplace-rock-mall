@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "pagamento.estornar não traz solicitacaoId, exigido pela chave.",
+  "data": "",
+  "estudo": "E02",
+  "id": "estorno-depois-do-cancelamento-efetivo",
+  "onde": "tecnico/fluxos › F20; tecnico/pedido-e-dinheiro › Estorno por componente",
+  "ordem": 11,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Dinheiro (proporcional entre meios, com split congelado), benefícios e acúmulo voltam por pedido de seller e item. Cupom só volta se o pedido inteiro cair. Antes da confirmação no seller, a autorização é desfeita na hora.",
+  "titulo": "Estorno só depois de garantido que o produto não sai, por componente"
+}

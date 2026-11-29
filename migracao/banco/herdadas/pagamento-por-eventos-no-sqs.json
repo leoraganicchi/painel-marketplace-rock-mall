@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Decisão ainda diz pagamento.solicitado e chave 'id do grupo' (vale pagamento.solicitar e grupoPedidoId + operação).",
+  "data": "",
+  "estudo": "E02",
+  "id": "pagamento-por-eventos-no-sqs",
+  "onde": "tecnico/fluxos › F12, F14; tecnico/pedido-e-dinheiro",
+  "ordem": 93,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Numa transação: grupo, um pedido por seller, reserva de cupom, rateio, split e recebedor congelados e comandos na outbox. Idempotente por carrinho; preço mudado exige novo aceite. O front só acompanha, nunca confirma pagamento.",
+  "titulo": "Checkout grava tudo numa transação, responde 202 e fala por eventos SQS"
+}

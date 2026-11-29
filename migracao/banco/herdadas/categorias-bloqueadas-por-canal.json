@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "\"Bloquear a categoria bloqueia as filhas\" é só proposta; o que a PDP mostra para categoria bloqueada não está definido.; Bloquear as filhas é só proposta; resposta da página de produto bloqueado não definida; quem edita é pendência (papéis).",
+  "data": "",
+  "estudo": "E02",
+  "id": "categorias-bloqueadas-por-canal",
+  "onde": "produto/visao › O que muda por canal; produto/backoffice › Sellers e categorias; tecnico/fluxos › F09",
+  "ordem": 19,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Produto de categoria bloqueada some da busca, facetas, vitrines, feed e página de produto do canal, e o carrinho recusa (ex.: banco sem bebida alcoólica). A lista usa a taxonomia do Rock Mall.",
+  "titulo": "Cada canal tem lista de categorias bloqueadas, valendo em tudo"
+}

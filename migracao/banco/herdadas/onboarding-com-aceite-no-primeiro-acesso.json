@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Texto dos termos pendente com o jurídico; formato de cadastro_pendente e 'mudou' não definido.",
+  "data": "",
+  "estudo": "E02",
+  "id": "onboarding-com-aceite-no-primeiro-acesso",
+  "onde": "produto/telas › Onboarding e aceite; tecnico/fluxos › F03",
+  "ordem": 24,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Termos, privacidade e autorização de dados do app são obrigatórios; opt-in de comunicações é opcional, nunca pré-marcado. Sem aceite, rotas identificadas respondem cadastro_pendente; a vitrine anônima segue aberta. O aceite cria o cliente e dispara o cupom de boas-vindas. Quem ainda não é cliente do canal vê apresentação, regras, termos, privacidade e uso dos dados do superapp, mais opt-in de comunicação opcional e separado. O aceite é versionado, idempotente e gera cliente.cadastrado; termos novos que exigem aceite reabrem a tela. 'Sair do Shop' revoga o aceite e pedidos em andamento seguem.",
+  "titulo": "Aceite de termos no primeiro acesso ao Shop de cada canal"
+}

@@ -1,0 +1,22 @@
+{
+  "agente": {
+    "estudo": "Carga do estudo de 24/11",
+    "modelo": "sonnet"
+  },
+  "alvo": {
+    "colecao": "herdadas",
+    "id": "E02",
+    "titulo": "Decisões herdadas do estudo de 24/11"
+  },
+  "area": [
+    "decisoes",
+    "estudos"
+  ],
+  "campo": "herdadas",
+  "de": "0",
+  "em": "2026-11-29T01:05:00Z",
+  "evidencia": "Decisões que o estudo de 24/11 (os arquivos rock-mall) já dava como tomadas, listadas a partir do texto do estudo. Nenhuma vale até Leonardo e Matheus votarem Manter.",
+  "executor": "agente",
+  "para": "104 decisões a confirmar",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "ROADMAP prevê alertas fora da lista (conciliação, cancelamento manual, pedido sem entregar, falha de cotação de frete).; ROADMAP prevê alertas fora da lista; limiares por canal não definidos.",
+  "data": "",
+  "estudo": "E02",
+  "id": "erro-vira-alerta-com-dono",
+  "onde": "tecnico/estrutura › Observabilidade e alertas; tecnico/fluxos › F31",
+  "ordem": 49,
+  "origem": "Estudo 24/11",
+  "quem": "time de infra",
+  "texto": "Lista fechada de 9 alertas do piloto por canal (404 de produto, falha de handoff/sessão, leitura diária do LL, lote do hub, DLQ, pagamento sem evento, pedido sem faturar, estorno parado, memória do Typesense). Alerta novo só entra por decisão.",
+  "titulo": "Erro vira alerta no Teams do time de infra, com plantão semanal"
+}

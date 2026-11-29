@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Contradiz cotacao-de-frete-direto-nos-integradores (16/11), que migra credenciais para o Rock Mall; nenhuma cita a outra (arquitetura › Frete; estrutura › Frete).",
+  "data": "2026-11-20",
+  "estudo": "E02",
+  "id": "seller-cadastrado-no-ll",
+  "onde": "produto/telas › Página de produto; tecnico/arquitetura › Frete",
+  "ordem": 69,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "\"Vendido e entregue por\" mostra o nome da loja (brand.label), não o da empresa. Segundo essa decisão o Rock Mall não guarda credencial de seller nem fala direto com o integrador.",
+  "titulo": "Dados de seller, loja e conector continuam no LL; página mostra o nome da loja"
+}

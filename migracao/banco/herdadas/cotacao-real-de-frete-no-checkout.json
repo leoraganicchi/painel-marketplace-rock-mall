@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Marcada 'decidido conflito': seller-cadastrado-no-ll (20/11) diz que o Rock Mall não guarda credencial nem fala com o integrador.",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "cotacao-real-de-frete-no-checkout",
+  "onde": "tecnico/fluxos › F30, F12, F13",
+  "ordem": 91,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Uma chamada por seller, sellers em paralelo, circuit breaker por integrador, adaptadores só leitura (VTEX, AnyMarket, Via Varejo, Netshoes, Magalu, PluggTo). Falha usa estimativa confiável (célula com menos de 7 dias etc.); sem ela, trava só os itens daquele seller. Cotação congelada; se mudou, o cliente aceita de novo; o LL não recota.",
+  "titulo": "Cotação real por seller no checkout, direto nos integradores, com fallback"
+}

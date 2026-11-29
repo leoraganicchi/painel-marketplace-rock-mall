@@ -1,0 +1,28 @@
+{
+  "contexto": "Candidato forte a subir para o MVP se o hub estiver pronto.",
+  "depende": [
+    "checkout",
+    "conciliacao"
+  ],
+  "descricao": "Programas por canal, fator em cascata, resgate e acúmulo pelo hub de carteiras do LL.",
+  "esforco": {
+    "max": 7,
+    "min": 5
+  },
+  "id": "beneficios",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Promoções e benefícios",
+  "ordem": 46,
+  "origem": "Estudo 24/11 · Phases 11 e 11b",
+  "problemas": [
+    "beneficio-diferencial"
+  ],
+  "recomendacao": {
+    "confianca": "baixa",
+    "fase": "f2",
+    "motivo": "É o diferencial que 'só a Rock tem' (56 de 77 supermercados com cashback), mas depende do hub de carteiras e de contrato não confirmado. Decidir se o piloto precisa provar isso."
+  },
+  "refs": [],
+  "titulo": "Pontos e cashback: resgate e acúmulo"
+}

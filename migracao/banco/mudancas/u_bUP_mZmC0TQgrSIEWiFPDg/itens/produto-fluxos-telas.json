@@ -1,0 +1,21 @@
+{
+  "agente": {
+    "estudo": "Carga do estudo de 24/11",
+    "modelo": "claude-opus-5-5"
+  },
+  "alvo": {
+    "colecao": "fluxos",
+    "id": "F01-F33",
+    "titulo": "Fluxos e telas do estudo no painel"
+  },
+  "area": [
+    "estudos"
+  ],
+  "campo": "carga",
+  "de": "—",
+  "em": "2026-11-28T22:20:00.000Z",
+  "evidencia": "Extraído de contexto/estudo-rock-mall/original/tecnico/fluxos.html e produto/telas.html (estudo de 24/11/2026, premissa a auditar). Pedido do Leonardo em 28/11.",
+  "executor": "agente",
+  "para": "33 fluxos (F01–F33) e 10 quadros de telas (18 telas), para a tela O Produto (contexto)",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

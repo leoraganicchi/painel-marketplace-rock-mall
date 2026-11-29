@@ -1,0 +1,27 @@
+{
+  "contexto": "Backend de observabilidade pendente.",
+  "depende": [
+    "base-tecnica"
+  ],
+  "descricao": "404, sessão e handoff viram métrica por canal com alerta no Teams e plantão; monitor sintético percorre feed, produto e carrinho.",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "observabilidade",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Dados e observabilidade",
+  "ordem": 51,
+  "origem": "Estudo 24/11 · Phase 13",
+  "problemas": [
+    "jornada-sem-dono"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "É o problema número 1 da ideação: hoje há 0 alertas quando o Shop quebra."
+  },
+  "refs": [],
+  "titulo": "Alertas por canal e monitor sintético"
+}

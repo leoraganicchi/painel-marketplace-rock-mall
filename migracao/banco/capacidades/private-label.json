@@ -1,0 +1,29 @@
+{
+  "contexto": "Pendência cartao-private-label.",
+  "depende": [
+    "pagamento"
+  ],
+  "descricao": "Adaptadores DMCard e RPE.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 6,
+    "min": 4
+  },
+  "id": "private-label",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Pagamento e financeiro",
+  "ordem": 38,
+  "origem": "Estudo 24/11 · Phase 9b",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "receita-alem-comissao"
+  ],
+  "recomendacao": {
+    "confianca": "baixa",
+    "fase": "f3",
+    "motivo": "Muitas perguntas abertas (liquidação, repasse ao seller); só faz sentido com canais que têm o cartão."
+  },
+  "refs": [],
+  "titulo": "Cartão Private Label do canal"
+}

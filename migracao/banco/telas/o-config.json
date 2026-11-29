@@ -1,0 +1,122 @@
+{
+  "em": "2026-11-29T16:17:56.000Z",
+  "fluxos": [],
+  "id": "o-config",
+  "notas": {
+    "Comportamento": [
+      "Toda configuração tem vigência e vale sem deploy.",
+      "Propagar mostra a diferença antes e grava quem, quando e o quê.",
+      "O seller continua recebendo o valor do frete; o frete grátis é desconto pago por quem foi registrado."
+    ],
+    "Regra de negócio": [
+      "Termos, regras e política de privacidade por canal, escritos pelo jurídico da Rock e versionados; versão nova só reabre o aceite se marcada \"exige aceite\" (termos-por-varejista-pelo-juridico-da-rock, onboarding-com-aceite-no-primeiro-acesso).",
+      "Meios de pagamento: quais ligados, valor mínimo total e por meio, parcelamento, cartões Private Label (meios-de-pagamento-do-shop).",
+      "Programas de benefício, fator de pontos em cascata (canal, categoria, marca, produto; o mais específico vence) e prazo de liberação contado da entrega, recomendado pelo menos 7 dias (fator-de-pontos-em-cascata, liberacao-do-acumulo-configuravel).",
+      "Frete grátis como desconto sobre o frete cotado, por canal, seller, valor mínimo, região e período, registrando quem paga: canal, Rock ou dividido. Tabelas de frete próprias carregadas aqui (frete-gratis-como-desconto-configuravel, tabela-de-frete-aprendida)."
+    ],
+    "Risco": [
+      "O texto dos termos depende do jurídico. A liberação é \"por programa (e por canal)\" numa decisão e \"por programa\" no ROADMAP: a granularidade não está fechada (lacuna).",
+      "Se tema, textos e \"propagar\" ficam aqui ou no Custom do Atlas está em admin-do-shop-no-custom. Private Label tem perguntas abertas em cartao-private-label."
+    ]
+  },
+  "ordem": 109,
+  "origem": "Estudo 24/11 · backoffice.html",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resumo": "Phases 4c, 6b, 9b, 11 e 12. Tudo o que muda de um canal para outro, com vigência; ver O que muda por canal.",
+  "telas": [
+    {
+      "barra": "Backoffice · Configuração · [Canal A]",
+      "elementos": [
+        {
+          "texto": "Termos de uso · [Canal A]",
+          "tipo": "h4"
+        },
+        {
+          "cab": [
+            "Versão",
+            "Vigente desde",
+            "Exige aceite"
+          ],
+          "linhas": [
+            [
+              "[v2]",
+              "[data]",
+              "sim"
+            ],
+            [
+              "[v1]",
+              "[data]",
+              "sim"
+            ]
+          ],
+          "tipo": "tabela"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Nova versão"
+            }
+          ],
+          "tipo": "acoes"
+        },
+        {
+          "tipo": "sep"
+        },
+        {
+          "texto": "Propagar para outros canais",
+          "tipo": "h4"
+        },
+        {
+          "itens": [
+            "[Canal B]",
+            "[Canal C]",
+            "[Canal D]"
+          ],
+          "on": 0,
+          "tipo": "abas"
+        },
+        {
+          "texto": "Prévia da diferença[Canal B]: valor atual → valor novo · [Canal C]: …",
+          "tipo": "seller"
+        },
+        {
+          "itens": [
+            {
+              "linha": false,
+              "texto": "Propagar"
+            }
+          ],
+          "tipo": "acoes"
+        }
+      ],
+      "formato": "computador",
+      "legenda": "Propagar é só do alcance plataforma.",
+      "menu": [
+        {
+          "on": true,
+          "texto": "Termos"
+        },
+        {
+          "on": false,
+          "texto": "Meios de pagamento"
+        },
+        {
+          "on": false,
+          "texto": "Programas de benefício"
+        },
+        {
+          "on": false,
+          "texto": "Frete"
+        },
+        {
+          "on": false,
+          "texto": "Propagar"
+        }
+      ],
+      "titulo": "Prévia antes, trilha depois."
+    }
+  ],
+  "tipo": "backoffice",
+  "titulo": "Configuração por canal e propagar"
+}

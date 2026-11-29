@@ -1,0 +1,22 @@
+{
+  "agente": {
+    "estudo": "E04 · REA · Medusa v2",
+    "modelo": "sonnet"
+  },
+  "alvo": {
+    "colecao": "estudos",
+    "id": "E04",
+    "titulo": "E04 · REA · Medusa v2"
+  },
+  "area": [
+    "estudos"
+  ],
+  "campo": "resultado",
+  "de": "pronto",
+  "em": "2026-11-28T21:48:00Z",
+  "evidencia": "estudos/E04-medusa.md",
+  "executor": "agente",
+  "id": "e04-estudo",
+  "para": "feito",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

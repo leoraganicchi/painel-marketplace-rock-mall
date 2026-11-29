@@ -1,0 +1,26 @@
+{
+  "id": "mercur",
+  "nome": "Mercur",
+  "notas": {
+    "curadoria": {
+      "hipotese": true,
+      "nivel": "parcial",
+      "texto": "Aprovação de seller e de produto pelo operador."
+    },
+    "multiseller": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Seller como módulo, oferta por seller, comissão e payout."
+    },
+    "pedido": {
+      "hipotese": true,
+      "nivel": "forte",
+      "texto": "Order set: um checkout gera um pedido por seller."
+    }
+  },
+  "ordem": 2,
+  "resumo": "Marketplace multi-vendor sobre Medusa v2.",
+  "rodada": 1,
+  "tipo": "open source",
+  "url": "https://github.com/mercurjs/mercur"
+}

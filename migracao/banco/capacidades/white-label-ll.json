@@ -1,0 +1,28 @@
+{
+  "contexto": "",
+  "depende": [
+    "grupos-de-canais",
+    "apps-proprios"
+  ],
+  "descricao": "Itaú, C6, TIM, Safra entrando como canal por configuração.",
+  "esforco": {
+    "max": 5,
+    "min": 3
+  },
+  "id": "white-label-ll",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Canal e configuração",
+  "ordem": 55,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "baixa",
+    "fase": "f3",
+    "motivo": "Escala de canais; depende de grupos de canais e login próprio."
+  },
+  "refs": [],
+  "titulo": "Canais white label do LL por configuração"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Corrige a ideação (multi-tenant por rede, bandeira e loja).",
+  "data": "2026-11-19",
+  "estudo": "E02",
+  "id": "bandeira-fora-do-modelo",
+  "onde": "produto/visao › O que as decisões corrigiram; Glossário",
+  "ordem": 17,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Mart Minas e Dom, por exemplo, são dois canais. Canal e Shop são 1:1 (um Shop por canal) e a loja é o próprio Shop online; lojas físicas não entram.",
+  "titulo": "Sem bandeira: cada marca é um canal"
+}

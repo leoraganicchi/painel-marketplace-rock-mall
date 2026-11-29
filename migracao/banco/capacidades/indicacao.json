@@ -1,0 +1,29 @@
+{
+  "contexto": "",
+  "depende": [
+    "motor-promocoes"
+  ],
+  "descricao": "Código do rocker substitui o de boas-vindas.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 2,
+    "min": 1
+  },
+  "id": "indicacao",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Promoções e benefícios",
+  "ordem": 47,
+  "origem": "Estudo 24/11 · Phase 11c",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "beneficio-diferencial"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Depende do motor de promoções."
+  },
+  "refs": [],
+  "titulo": "Cupom de indicação (Indica Rock)"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "papeis-do-backoffice",
+  "ordem": 2,
+  "origem": "Estudo 24/11",
+  "pergunta": "Quais papéis o backoffice tem e o que o canal nunca faz, nem como administrador?",
+  "quem": "Matheus Gomes (em estudo)",
+  "trava": [
+    "acesso-papeis"
+  ]
+}

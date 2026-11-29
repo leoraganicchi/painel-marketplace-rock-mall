@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido e dinheiro · Rock Mall</title>
+<meta name="description" content="Grupo de pedido e pedido de seller, estados financeiros, reserva, promoções e rateio, quem paga cada desconto, split, livro de valores, dois meios, benefícios, complemento, estorno e conciliação no Rock Mall.">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="15" width="5" height="5" rx="1.2"/><rect x="16" y="15" width="5" height="5" rx="1.2"/><path d="M12 8v3.5M5.5 15v-1.5c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2V15"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m8 10 4 3 4-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4c0 5.3-7.5 9.7-7.5 9.7Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5v8h14v-8M10 19.5v-4.5h4v4.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 54 12"><g fill="#17161f"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/><rect x="44" y="2" width="9" height="8" rx="2"/></g></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+<!--HEADER--><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="mark" href="../"><span class="mark__glyph"><svg><use href="#i-store"/></svg></span>Rock Mall</a>
+  <nav class="nav" aria-label="Documentação"><div class="nav__group"><span class="nav__label">Produto</span><a href="../produto/visao.html">Visão</a><a href="../produto/telas.html">Telas</a><a href="../produto/backoffice.html">Backoffice</a></div><div class="nav__group"><span class="nav__label">Técnico</span><a href="../tecnico/arquitetura.html">Arquitetura</a><a href="../tecnico/api.html">API</a><a href="../tecnico/estrutura.html">Estrutura</a><a href="../tecnico/pedido-e-dinheiro.html" aria-current="page">Pedido e dinheiro</a><a href="../tecnico/fluxos.html">Fluxos</a><a href="../tecnico/pendencias.html">Pendências</a></div></nav>
+</div></header><!--/HEADER-->
+<main id="conteudo">
+  <section class="board board--deep" aria-labelledby="t">
+    <h1 class="board__title" id="t">Pedido e dinheiro</h1>
+    <hr class="board__rule">
+    <p class="board__lead">Um carrinho vira um grupo de pedido com um pedido por seller. O grupo é cobrado uma vez, com
+      split por seller, e cada pedido de seller tem um livro de valores em centavos que só cresce. Cancelamento, estorno e
+      acerto são sempre por pedido de seller, nunca pelo grupo inteiro.</p>
+  </section>
+
+  <div class="page">
+    <aside class="toc" aria-label="Nesta página">
+      <b>Nesta página</b>
+      <ol>
+        <li><a href="#grupo">Grupo e pedido de seller</a></li>
+        <li><a href="#estados">Estado financeiro e etapa</a></li>
+        <li><a href="#reserva">Reserva de estoque</a></li>
+        <li><a href="#promocoes">Ordem de cálculo e rateio</a></li>
+        <li><a href="#quem-paga">Quem paga cada desconto</a></li>
+        <li><a href="#split">Cobrança única e split</a></li>
+        <li><a href="#livro">Livro de valores</a></li>
+        <li><a href="#dois-meios">Dois meios</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#complemento">Complemento ao seller</a></li>
+        <li><a href="#estorno">Estorno por componente</a></li>
+        <li><a href="#conciliacao">Conciliação</a></li>
+        <li><a href="#fora">O que fica fora</a></li>
+        <li><a href="#lacunas">Lacunas</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <h2 id="grupo" style="border-top:0;margin-top:0;padding-top:0">Grupo e pedido de seller</h2>
+      <p>O checkout grava, numa transação só, o grupo de pedido, um pedido por seller, a reserva do cupom, o rateio por
+        item, a comissão e o recebedor congelados e os comandos <code>pagamento.solicitar</code> e
+        <code>pedido_seller.reservar</code> na outbox. Responde <b>202</b> com o grupo em <code>aguardando_pagamento</code>
+        (<code>pagamento-por-eventos-no-sqs</code>). É idempotente por carrinho: checkout repetido não duplica. Se o preço
+        mudou desde o carrinho, a pessoa aceita de novo. Ver o fluxo <a href="fluxos.html#f12">F12</a>.</p>
+      <figure class="diagram">
+        <svg class="dg" viewBox="0 0 1200 330" role="img" aria-labelledby="hgT hgD">
+          <title id="hgT">Hierarquia do pedido</title>
+          <desc id="hgD">Um grupo de pedido por carrinho, com status financeiro e uma cobrança com split, se divide em um pedido por seller. Cada pedido de seller tem split congelado, livro de valores e etapa derivada dos pacotes. O seller cria um ou mais pacotes, cada um com nota fiscal e rastreio, e cada pacote lista os itens por SKU e quantidade.</desc>
+          <defs>
+            <marker id="hgA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6b6980"/></marker>
+          </defs>
+          <rect class="core" x="20" y="120" width="230" height="86" rx="12"/>
+          <text class="t" x="36" y="148">Grupo de pedido</text>
+          <text class="s" x="36" y="170">um por carrinho</text>
+          <text class="s" x="36" y="190">status financeiro · 1 cobrança</text>
+
+          <rect class="box" x="330" y="40" width="250" height="86" rx="12"/>
+          <text class="t" x="346" y="68">Pedido de seller A</text>
+          <text class="s" x="346" y="90">split congelado · livro</text>
+          <text class="s" x="346" y="110">etapa derivada dos pacotes</text>
+          <rect class="box" x="330" y="200" width="250" height="86" rx="12"/>
+          <text class="t" x="346" y="228">Pedido de seller B</text>
+          <text class="s" x="346" y="250">split congelado · livro</text>
+          <text class="s" x="346" y="270">etapa derivada dos pacotes</text>
+
+          <rect class="box" x="660" y="20" width="220" height="64" rx="10"/>
+          <text class="t" x="676" y="46">Pacote 1</text><text class="s" x="676" y="68">NF, rastreio, etapa</text>
+          <rect class="box" x="660" y="104" width="220" height="64" rx="10"/>
+          <text class="t" x="676" y="130">Pacote 2</text><text class="s" x="676" y="152">NF, rastreio, etapa</text>
+          <rect class="box" x="660" y="220" width="220" height="64" rx="10"/>
+          <text class="t" x="676" y="246">Pacote 3</text><text class="s" x="676" y="268">NF, rastreio, etapa</text>
+
+          <rect class="box" x="960" y="20" width="220" height="64" rx="10"/>
+          <text class="t" x="976" y="46">Itens</text><text class="m" x="976" y="68">externalSku · quantidade</text>
+          <rect class="box" x="960" y="104" width="220" height="64" rx="10"/>
+          <text class="t" x="976" y="130">Itens</text><text class="m" x="976" y="152">externalSku · quantidade</text>
+          <rect class="box" x="960" y="220" width="220" height="64" rx="10"/>
+          <text class="t" x="976" y="246">Itens</text><text class="m" x="976" y="268">externalSku · quantidade</text>
+
+          <path class="ln" d="M250 150 C290 150 290 83 326 83" marker-end="url(#hgA)"/>
+          <path class="ln" d="M250 176 C290 176 290 243 326 243" marker-end="url(#hgA)"/>
+          <path class="ln" d="M580 75 C620 75 620 52 656 52" marker-end="url(#hgA)"/>
+          <path class="ln" d="M580 91 C620 91 620 136 656 136" marker-end="url(#hgA)"/>
+          <path class="ln" d="M580 245 L656 252" marker-end="url(#hgA)"/>
+          <path class="ln" d="M880 52 L956 52" marker-end="url(#hgA)"/>
+          <path class="ln" d="M880 136 L956 136" marker-end="url(#hgA)"/>
+          <path class="ln" d="M880 252 L956 252" marker-end="url(#hgA)"/>
+
+          <text class="zone" x="20" y="318">GRUPO</text>
+          <text class="zone" x="330" y="318">PEDIDO DE SELLER</text>
+          <text class="zone" x="660" y="318">PACOTE (CRIADO PELO SELLER)</text>
+          <text class="zone" x="960" y="318">ITEM</text>
+        </svg>
+        <figcaption>Um seller pode ter vários pacotes com etapas diferentes. Sem detalhe de itens no conector, o pacote
+          leva todos os itens e <code>itensInferidos</code> (<code>rastreio-por-pacote-e-item</code>).</figcaption>
+      </figure>
+
+      <h2 id="estados">Estado financeiro e etapa</h2>
+      <p>Decisão <code>status-separado-da-etapa</code>: o estado financeiro e a etapa da jornada são campos diferentes.
+        Erro de integrador nunca vira estado. O financeiro só muda por evento do pagamento, aplicado pela inbox com UPDATE
+        condicional; o comprador e o front só acompanham.</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>De</th><th>Para</th><th>Quando</th></tr></thead>
+          <tbody>
+            <tr><td><code>criado</code></td><td><code>aguardando_pagamento</code></td><td>checkout gravado, 202</td></tr>
+            <tr><td><code>aguardando_pagamento</code></td><td><code>pago</code></td><td><code>pagamento.pago</code>; confirma reservas, provisiona acúmulo</td></tr>
+            <tr><td><code>aguardando_pagamento</code></td><td><code>recusado</code> · <code>expirado</code> · <code>cancelado</code></td><td>recusa, fim da validade (TTL e reconciliação) ou cancelamento antes do pagamento; libera reservas e devolve cupom</td></tr>
+            <tr><td><code>pago</code></td><td><code>estorno_solicitado</code></td><td>cancelamento efetivo ou devolução recebida</td></tr>
+            <tr><td><code>estorno_solicitado</code></td><td><code>estornado</code> · <code>estorno_parcial</code></td><td><code>pagamento.estornado</code>, total ou de um pedido de seller</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Estado terminal não volta. Revisão manual do antifraude e PIX gerado chegam como <code>pagamento.pendente</code> e
+        mantêm <code>aguardando_pagamento</code>. <code>pagamento.chargeback</code> abre tratamento e nunca regride a etapa
+        sozinho.</p>
+      <p>A <b>etapa</b> de cada pedido de seller é derivada dos pacotes (<code>pacote.faturado</code>,
+        <code>pacote.enviado</code>, <code>pacote.entregue</code>): aguardando faturamento, parcialmente faturado, faturado,
+        parcialmente enviado, enviado, parcialmente entregue, entregue. A etapa só avança; <code>entregue</code> sem
+        <code>enviado</code> completa a lacuna.</p>
+
+      <h2 id="reserva">Reserva de estoque</h2>
+      <p>Decisão <code>reserva-de-estoque-no-pedido-pendente</code>: o estoque é reservado no seller quando o grupo entra em
+        <code>aguardando_pagamento</code>, confirmado no <code>pago</code> e liberado em <code>recusado</code>,
+        <code>expirado</code> ou <code>cancelado</code>. A reserva é nativa no conector (VTEX, AnyMarket, Netshoes, Via
+        Varejo) ou lógica no LL. A validade da reserva (<code>reservaValidaAte</code>) tem de ser maior ou igual ao TTL do
+        pagamento. O cartão captura só com o estoque reservado (<code>cartao-autoriza-antifraude-captura</code>). Ver
+        <a href="fluxos.html#f13">F13</a>.</p>
+      <p>Nenhum TTL tem valor: validade do PIX, da autorização do cartão, da reserva por conector e a margem do
+        <code>expiraEm</code>. <span class="pill pill--warn">lacuna</span></p>
+
+      <h2 id="promocoes">Ordem de cálculo e rateio</h2>
+      <p>Decisão <code>motor-de-promocoes-no-rock-mall</code>. O cálculo é só no servidor, sempre nesta ordem:</p>
+      <div class="seq">
+        <div class="seq__step"><span class="seq__n">1</span><div><h4>Preço do item</h4><p>O preço da oferta, como o seller mandou (com de/por).</p></div></div>
+        <div class="seq__step"><span class="seq__n">2</span><div><h4>Promoções de item</h4><p>Campanhas por categoria, marca, lista, período, relâmpago.</p></div></div>
+        <div class="seq__step"><span class="seq__n">3</span><div><h4>Promoções de carrinho</h4><p>Leve X pague Y, segunda unidade, valor mínimo, primeira compra.</p></div></div>
+        <div class="seq__step"><span class="seq__n">4</span><div><h4>Cupom</h4><p>Fixo, percentual ou frete grátis. Quantos por pedido é configurável por canal (padrão 1).</p></div></div>
+        <div class="seq__step"><span class="seq__n">5</span><div><h4>Desconto de frete</h4><p>Frete grátis como desconto sobre o frete cotado.</p></div></div>
+        <div class="seq__step"><span class="seq__n">6</span><div><h4>Benefícios</h4><p>Parte paga com pontos ou cashback.</p></div></div>
+        <div class="seq__step"><span class="seq__n">7</span><div><h4>Meio de pagamento</h4><p>Desconto por meio, como PIX, configurado pela Rock.</p></div></div>
+      </div>
+      <p><b>Rateio por item</b>, gravado na criação do pedido: proporcional ao valor elegível, com a sobra de centavo no
+        maior item. É a base do estorno, do repasse e dos relatórios. Estoque do cupom e uso por pessoa são reservados juntos,
+        de forma atômica, e devolvidos em cancelamento ou expiração.</p>
+      <div class="callout">
+        <svg><use href="#i-info"/></svg>
+        <div><p>"Meio de pagamento" aparece como tipo de promoção de carrinho e também como último passo da ordem. Não está
+          escrito em qual passo entra o desconto PIX.</p></div>
+      </div>
+
+      <h2 id="quem-paga">Quem paga cada desconto</h2>
+      <p>Toda promoção registra quem paga: o <b>canal</b>, a <b>Rock</b> ou os dois <b>divididos em %</b>. O desconto sai do
+        percentual de cada um no pedido. Frete grátis segue a mesma regra: o seller continua recebendo o valor do frete.</p>
+      <p>Decisão <code>desconto-do-seller-so-pelo-de-por</code> (17/11/2026): o desconto do seller só existe no preço de/por
+        que ele manda na atualização de produto. Não há promoção, cupom nem frete grátis bancado pelo seller no motor, e o
+        seller sempre recebe pelo preço que mandou. Ela corrige o seller como pagador em
+        <code>motor-de-promocoes-no-rock-mall</code>, <code>frete-gratis-como-desconto-configuravel</code>,
+        <code>quem-cria-promocoes</code> e <code>nota-do-seller-pelo-preco-cheio</code>.</p>
+      <div class="callout callout--warn">
+        <svg><use href="#i-alert"/></svg>
+        <div><p><b>Conflito.</b> <code>split-e-livro-do-pedido-de-seller</code> (24/11/2026), mais recente, diz que o seller
+          recebe o valor cheio "menos o desconto que ele banca", o texto que a decisão de 17/11/2026 tinha corrigido. Pode
+          querer dizer só o de/por, que já está no preço, mas isso não está escrito. E
+          <code>offer-center-nas-proximas-fases</code> (24/11/2026) aceita "quem banca: seller, Rock ou dividido", com a
+          parte do seller saindo do repasse. Vale para as Próximas fases; o piloto segue sem seller pagador.</p></div>
+      </div>
+
+      <h2 id="split">Cobrança única e split</h2>
+      <p>Decisão <code>cobranca-unica-com-split</code>: uma cobrança por grupo de pedido, com split por seller. O contrato com
+        o pagamento já leva o valor de cada pedido de seller. O desenho está preparado para virar uma cobrança por seller no
+        futuro. Pagar.me v5 e Konduto rodam no módulo isolado da Phase 9b, com as contas que o LL já usa
+        (<code>contas-de-pagamento-do-ll</code>). O cartão autoriza, passa no antifraude e só depois captura; recusa
+        cancela a autorização. O dono final do antifraude é o time de pagamento; até ele assumir, a Konduto roda neste
+        módulo, e o core do Rock Mall só recebe o resultado (<code>antifraude-no-time-de-pagamento</code>).</p>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">CMD</span><span class="ep__path">pagamento.solicitar</span><span class="ep__who">Rock Mall → pagamento, SQS</span></div>
+        <div class="ep__body">
+          <p>Chave de negócio: <code>grupoPedidoId</code> + operação. Contrato <code>checkout-handoff.md</code>, a confirmar.</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">dados</span><pre><code>total em dinheiro, em centavos
+  (já sem a parte paga com benefícios)
+um item por pedido de seller:
+  pedidoSellerId, seller, valor, frete,
+  desconto e quem paga
+cupom
+meio e referência da sessão de pagamento
+comprador: documentRef + selo JWE
+expiraEm</code></pre></div>
+            <div><span class="ep__lbl">Eventos de volta</span><div class="codes"><span>pagamento.pendente</span><span>pagamento.pago</span><span>pagamento.recusado</span><span>pagamento.expirado</span><span>pagamento.estornado</span><span>pagamento.chargeback</span></div></div>
+          </div>
+        </div>
+      </div>
+      <p><b>Regra do split</b> (<code>split-e-livro-do-pedido-de-seller</code>): por pedido de seller, o seller recebe o
+        valor cheio dos itens e do frete, menos a comissão (e menos o desconto que ele banca, ver conflito acima). A Rock
+        fica com o resto e banca o próprio desconto. Taxa do cartão e chargeback ficam com a Rock: o recebedor da
+        plataforma é o <code>liable</code> e paga as taxas. O seller fatura pelo preço cheio
+        (<code>nota-do-seller-pelo-preco-cheio</code>).</p>
+      <p><code>split_percent</code> e <code>split_recipient_key</code> são lidos do LL e <b>congelados</b> no pedido de seller
+        no checkout. Estorno e cancelamento usam o valor congelado, nunca o atual. A base sobre a qual o
+        <code>split_percent</code> se aplica (itens, itens e frete) não está escrita. <span class="pill pill--warn">lacuna</span></p>
+
+      <h2 id="livro">Livro de valores</h2>
+      <p>Um registro por pedido de seller, que só cresce, em centavos. É a base da conciliação, do relatório do financeiro e
+        do extrato do futuro portal do seller. Guarda:</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3 class="h-sub">Por pedido de seller</h3>
+          <ul>
+            <li>valor cheio</li>
+            <li>descontos, por quem paga</li>
+            <li>benefícios, por programa</li>
+            <li>frete</li>
+            <li>comissão</li>
+            <li>split enviado</li>
+            <li>taxa</li>
+            <li>estornos</li>
+            <li>chargeback</li>
+            <li>complemento devido</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 class="h-sub">Por item</h3>
+          <ul>
+            <li>seller</li>
+            <li>valor</li>
+            <li>NCM, quando existir</li>
+            <li>rateio de cada componente: dinheiro, cada programa, cupom (<code>resgate-orquestrado-pelo-rock-mall</code>)</li>
+          </ul>
+        </div>
+      </div>
+      <p>Nada é corrigido à mão sem registro: ajuste é um lançamento novo, com quem e por quê.</p>
+
+      <h2 id="dois-meios">Dois meios</h2>
+      <p>Decisão <code>dois-meios-de-pagamento</code>: dois cartões ou cartão + PIX, além dos benefícios, numa cobrança com
+        dois pagamentos. Ver <a href="fluxos.html#f14">F14</a>.</p>
+      <ul>
+        <li><b>Tudo ou nada:</b> captura só com todos autorizados ou pagos; qualquer recusa cancela as autorizações dos
+          outros.</li>
+        <li><b>Cartão + PIX:</b> pré-autoriza o cartão e captura quando o PIX cai. PIX expirado cancela o cartão; a validade
+          do PIX fica dentro da validade da pré-autorização.</li>
+        <li>Antifraude sobre o pedido inteiro; parcelamento por cartão; valor mínimo configurável por canal, por meio na
+          combinação, checado antes de criar a cobrança.</li>
+        <li><b>Split</b> proporcional por seller dentro de cada meio.</li>
+        <li><b>Estorno</b> de um pedido de seller rateado entre os meios pela fração que cada meio pagou daquele pedido,
+          com o resto de centavo no meio de maior valor. Se um meio não aceita devolução parcial, o resto vai para o outro.</li>
+      </ul>
+      <p>Premissa a confirmar: a Pagar.me v5 aceita dois pagamentos no mesmo pedido. <span class="pill pill--info">a confirmar</span></p>
+
+      <h2 id="beneficios">Benefícios</h2>
+      <p>O Rock Mall não guarda saldo. Fala com todas as carteiras (Rokiz, STIX, Safra, Ambev) pelo hub
+        <code>ll_processamento_canais</code> (<code>rokiz-no-hub-de-carteiras</code>), pelo contrato
+        <code>carteira-de-beneficios.md</code>, a confirmar. Antes de oferecer resgate e ao planejar estorno, consulta as
+        capacidades do programa (<code>capacidades-da-carteira-por-integrador</code>). Quem banca o benefício é acerto
+        financeiro fora do pedido (<code>beneficio-acertado-pelo-financeiro</code>); o Rock Mall só registra por item quanto
+        saiu de cada programa.</p>
+      <h3>Resgate orquestrado</h3>
+      <p>Decisão <code>resgate-orquestrado-pelo-rock-mall</code>. Ver <a href="fluxos.html#f15">F15</a>.</p>
+      <div class="seq">
+        <div class="seq__step"><span class="seq__n">1</span><div><h4>Reservar</h4><p>Quando o grupo entra em <code>aguardando_pagamento</code> (<code>resgate.reservar</code>). O pagamento cobra só o restante em dinheiro.</p></div></div>
+        <div class="seq__step"><span class="seq__n">2</span><div><h4>Confirmar</h4><p>No <code>pago</code> (<code>resgate.confirmar</code>).</p></div></div>
+        <div class="seq__step"><span class="seq__n">3</span><div><h4>Devolver</h4><p>Em recusado, expirado ou cancelado; no estorno, por pedido de seller e por item (<code>resgate.devolver</code>).</p></div></div>
+      </div>
+      <p>Conversão de unidades em centavos no servidor, em inteiros, com arredondamento explícito; nunca vem do app.
+        Idempotência por <code>pedidoSellerId</code> + programa + operação, tudo pela outbox. O modelo aceita vários
+        programas por pedido; no piloto, <b>um programa no resgate</b> e quantos forem configurados no acúmulo
+        (<code>varios-programas-por-pedido</code>).</p>
+      <h3>Acúmulo em três passos</h3>
+      <p>Decisão <code>acumulo-em-tres-passos-com-formato-proprio</code>, por item e programa. Ver
+        <a href="fluxos.html#f21">F21</a>.</p>
+      <div class="seq">
+        <div class="seq__step"><span class="seq__n">1</span><div><h4>Provisiona</h4><p>No <code>pago</code> (<code>acumulo.provisionar</code>).</p></div></div>
+        <div class="seq__step"><span class="seq__n">2</span><div><h4>Libera</h4><p>Na entrega + N dias, com N por programa no backoffice; recomendação de pelo menos 7 dias (<code>liberacao-do-acumulo-configuravel</code>).</p></div></div>
+        <div class="seq__step"><span class="seq__n">3</span><div><h4>Estorna</h4><p>Por item, no cancelamento ou devolução (<code>acumulo.estornar</code>).</p></div></div>
+      </div>
+      <ul>
+        <li><b>Fator em cascata</b> por programa: canal → categoria → marca → produto; o mais específico configurado vence
+          (<code>fator-de-pontos-em-cascata</code>). Acúmulo extra de promoção soma por cima
+          (<code>combinacao-de-beneficios-na-promocao</code>).</li>
+        <li><b>Base:</b> valor do item depois dos descontos, inclusive a parte paga com benefícios, sem frete
+          (<code>base-do-acumulo-sem-frete</code>, <code>base-do-acumulo-depois-dos-descontos</code>).</li>
+        <li><b>Inteiros arredondados para baixo</b>, no backend. O mesmo cálculo mostra o ganho previsto na vitrine e no
+          carrinho; o dono do programa só registra (<code>ganho-calculado-pelo-rock-mall</code>).</li>
+        <li>Em canal com Indica Rock, a mensagem do Rokiz vai sempre, mesmo com ganho 0, porque dela sai o crédito do
+          indicador (<code>indicacao-pelo-acumulo-do-hub</code>).</li>
+      </ul>
+
+      <h2 id="complemento">Complemento ao seller</h2>
+      <p>Decisão <code>complemento-de-beneficios-ao-seller</code>. Com parte paga em benefícios, o split vai até o que foi
+        cobrado no gateway. O que falta vira <b>complemento devido</b> no livro:</p>
+      <p><code>complemento = valor cheio − comissão − recebido no split</code></p>
+      <p>No piloto, o financeiro paga a partir de um relatório do Rock Mall e marca o pagamento. Depois do piloto, vira
+        transferência automática do recebedor da Rock na Pagar.me. Ver <a href="fluxos.html#f29">F29</a>.</p>
+
+      <div class="ex"><b>Exemplo inventado</b>
+        <p>Carrinho com dois sellers. Seller A: item de 20.000, frete de 1.500. Seller B: item de 10.000, frete de 1.000.
+          Cupom fixo de 1.000, pago pela Rock. A pessoa paga 2.900 com pontos de um programa. Comissão congelada inventada:
+          2.400 em A e 1.500 em B. Sem taxa do cartão. Valores em centavos.</p>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--wrap">
+            <thead><tr><th>Passo</th><th>Seller A</th><th>Seller B</th><th>Grupo</th></tr></thead>
+            <tbody>
+              <tr><td>Cupom rateado (666,67 e 333,33; piso 666 e 333; sobra de 1 no maior item)</td><td>667</td><td>333</td><td>1.000</td></tr>
+              <tr><td>Item depois do desconto</td><td>19.333</td><td>9.667</td><td>29.000</td></tr>
+              <tr><td>Pontos rateados pelos itens (1.933,3 e 966,7; sobra de 1 no maior item)*</td><td>1.934</td><td>966</td><td>2.900</td></tr>
+              <tr><td>Dinheiro (item − pontos + frete)</td><td>18.899</td><td>9.701</td><td>28.600 cobrados</td></tr>
+              <tr><td>Devido ao seller (cheio − comissão)</td><td>21.500 − 2.400 = 19.100</td><td>11.000 − 1.500 = 9.500</td><td></td></tr>
+              <tr><td>Split ao seller (até o cobrado daquele pedido)</td><td>18.899</td><td>9.500</td><td></td></tr>
+              <tr><td>Split à Rock</td><td>0</td><td>201</td><td>201</td></tr>
+              <tr><td>Complemento devido</td><td>19.100 − 18.899 = 201</td><td>0</td><td>201</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>O split soma 18.899 + 9.500 + 201 = 28.600. A Rock recebe 201 no split e deve 201 de complemento ao seller A. Os
+          2.900 em pontos são acerto fora do pedido. Com eles, a Rock fica com 3.900 de comissão − 1.000 do cupom = 2.900.</p>
+        <p>Acúmulo com fator inventado de 1 ponto a cada 100 centavos: base de A = 19.333 → 193 pontos; base de B = 9.667 →
+          96 pontos (para baixo, sem frete, com a parte paga em pontos dentro da base).</p>
+        <p>* A regra de rateio dos benefícios entre itens e frete não está escrita; o exemplo usa a mesma regra dos
+          descontos.</p>
+      </div>
+
+      <h2 id="estorno">Estorno por componente</h2>
+      <p>Um fluxo só para cancelamento e devolução: uma <b>solicitação por item e quantidade</b>, com motivo, origem
+        (<code>cliente</code>, <code>atendimento</code>, <code>seller</code>, <code>sistema</code>), quem pediu e quando
+        (<code>cancelamento-e-devolucao-por-solicitacao</code>). O orquestrador segue: solicitado → cancelado no seller →
+        estorno → concluído, ou falhou com alerta. Ver <a href="fluxos.html#f18">F18</a>, <a href="fluxos.html#f19">F19</a>
+        e <a href="fluxos.html#f20">F20</a>.</p>
+      <p>Decisão <code>estorno-depois-do-cancelamento-efetivo</code>: só se estorna quando é garantido que o produto não sai.
+        Antes da confirmação no seller, na hora (a autorização não capturada é desfeita). Confirmado e não faturado, na
+        confirmação do cancelamento: automático quando o conector cancela, manual quando vira tarefa do atendimento, com
+        prazo de 2 dias úteis e alerta. Faturado ou enviado vira devolução, estornada quando o atendimento marca "produto
+        recebido".</p>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Componente</th><th>Como volta</th></tr></thead>
+          <tbody>
+            <tr><td><b>Dinheiro</b></td><td><code>pagamento.estornar</code> por pedido de seller, estorno parcial da cobrança única, proporcional entre os meios, com o split congelado</td></tr>
+            <tr><td><b>Benefícios</b></td><td><code>resgate.devolver</code> por pedido de seller e item</td></tr>
+            <tr><td><b>Acúmulo</b></td><td><code>acumulo.estornar</code> por item</td></tr>
+            <tr><td><b>Cupom</b></td><td>só volta se o pedido inteiro cair</td></tr>
+            <tr><td><b>Frete</b></td><td>regra abaixo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Frete</b> (<code>frete-no-cancelamento-e-devolucao</code>): no cancelamento parcial, o frete do seller volta só
+        quando o último item daquele seller cai; o atendimento pode forçar a devolução informando o motivo. Em arrependimento
+        ou defeito, frete inteiro na devolução total e proporcional ao valor dos itens na parcial. Arrependimento (CDC, 7 dias
+        da entrega) estorna tudo, inclusive o frete daquele pedido de seller. A parte de arrependimento e defeito ainda
+        precisa de validação do jurídico. <span class="pill pill--info">a confirmar</span></p>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">CMD</span><span class="ep__path">pagamento.estornar</span><span class="ep__who">Rock Mall → pagamento, SQS</span></div>
+        <div class="ep__body">
+          <p>Chave de negócio: <code>pedidoSellerId</code> + <code>solicitacaoId</code> (motivo fora da chave).</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">dados (como escrito no contrato)</span><pre><code>pedidoSellerId, valor, motivo</code></pre></div>
+            <div><span class="ep__lbl">Falta</span><div class="codes"><span>solicitacaoId</span><span>itens e componentes</span><span>meios</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex"><b>Exemplo inventado</b>
+        <p>O mesmo grupo do exemplo anterior, pago com cartão de 20.000 e PIX de 8.600. O pedido de seller B (9.701 em
+          dinheiro) é cancelado inteiro depois de confirmado e antes de faturado. O conector cancela e o LL publica
+          <code>pedido_seller.cancelado</code>; só então o estorno sai.</p>
+        <ul>
+          <li><b>Dinheiro:</b> 9.701, que já inclui os 1.000 de frete de B (o último item dele caiu). Fração do cartão:
+            9.701 × 20.000 ÷ 28.600 = 6.783,9; do PIX: 2.917,1. Pisos 6.783 + 2.917 = 9.700; o resto de 1 vai para o meio
+            de maior valor. Cartão 6.784, PIX 2.917.</li>
+          <li><b>Split:</b> volta pelo congelado de B: 9.500 do seller e 201 da Rock.</li>
+          <li><b>Benefícios:</b> 966 devolvidos com <code>resgate.devolver</code>.</li>
+          <li><b>Acúmulo:</b> 96 pontos de B estornados com <code>acumulo.estornar</code>.</li>
+          <li><b>Cupom:</b> não volta; o pedido de A segue.</li>
+        </ul>
+        <p>Grupo em <code>estorno_parcial</code>. O livro de B ganha os lançamentos de estorno; nada é apagado.</p>
+      </div>
+
+      <h2 id="conciliacao">Conciliação</h2>
+      <p>Decisão <code>conciliacao-automatica-com-a-pagarme</code>:</p>
+      <ul>
+        <li>o webhook da Pagar.me (pago, falha, estorno, chargeback) atualiza o livro; chargeback é evento, não texto de
+          status;</li>
+        <li>uma rotina diária lê os recebíveis por recebedor e transação e confere com o livro;</li>
+        <li>divergência de valor, recebedor ou recebível faltando ou a mais vira item numa fila de divergências e alerta
+          para o financeiro;</li>
+        <li>o livro e as divergências são exportados todo dia;</li>
+        <li>ajuste só por lançamento novo no livro, com quem e por quê.</li>
+      </ul>
+      <p>A Phase 9b prova que o livro fecha com um teste de propriedade e que mudar o <code>split_percent</code> depois não
+        muda o estorno.</p>
+
+      <h2 id="fora">O que fica fora</h2>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Assunto</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr><td>Nota de serviço da comissão contra o seller</td><td>Com o financeiro e o fiscal da Rock, fora do Rock Mall; o livro fornece a base. <a href="pendencias.html#p-nota-de-servico-da-comissao"><code>nota-de-servico-da-comissao</code></a></td></tr>
+            <tr><td>CBS/IBS e split payment tributário a partir de 2027</td><td>Fora do piloto; o livro já guarda seller, valor e NCM por item. <a href="pendencias.html#p-cbs-e-split-payment-tributario"><code>cbs-e-split-payment-tributario</code></a></td></tr>
+            <tr><td>Private Label</td><td>Porta única de provedor de cartão decidida (<code>barramento-de-private-label</code>), com DMCard e RPE primeiro. Sem definição de quem liquida e de como fica o repasse ao seller quando o dinheiro vem do emissor. <a href="pendencias.html#p-cartao-private-label"><code>cartao-private-label</code></a></td></tr>
+            <tr><td>Bugs do split no LL de hoje</td><td>Valor do seller calculado em reais e enviado como centavos (inferido), estorno parcial com o <code>split_percent</code> atual, pedido misto sem split. Afeta o Shop da MKPLACE, não o desenho do Rock Mall. <a href="pendencias.html#p-bugs-do-split-no-ll"><code>bugs-do-split-no-ll</code></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="lacunas">Lacunas</h2>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Lacuna</th><th>Onde aparece</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill--warn">lacuna</span> Arredondamento do split por seller dentro de cada meio e do complemento. Só o rateio entre meios tem regra de resto de centavo.</td><td><code>dois-meios-de-pagamento</code>, <code>complemento-de-beneficios-ao-seller</code></td></tr>
+            <tr><td><span class="pill pill--warn">lacuna</span> TTLs sem valor: PIX, autorização do cartão, reserva por conector, margem do <code>expiraEm</code>, <code>maxReceiveCount</code>.</td><td><code>checkout-handoff.md</code> (pergunta 4), <code>ll-pedido-do-seller.md</code> (pergunta 2)</td></tr>
+            <tr><td><span class="pill pill--warn">lacuna</span> Tratamento do chargeback: "abre tratamento", sem dono, estado nem efeito no livro além do lançamento.</td><td><code>conciliacao-automatica-com-a-pagarme</code></td></tr>
+            <tr><td><span class="pill pill--warn">lacuna</span> Captura × reserva: nenhum comando avisa o pagamento que as reservas foram feitas. Se um seller recusa antes do <code>pago</code>, não há o que estornar e o ajuste da autorização não está descrito.</td><td><code>cartao-autoriza-antifraude-captura</code></td></tr>
+            <tr><td><span class="pill pill--warn">lacuna</span> <code>solicitacaoId</code> faz parte da chave de <code>pagamento.estornar</code>, mas não está nos <code>dados</code>.</td><td><code>idempotencia-e-ordem-das-mensagens-sqs</code>, <code>checkout-handoff.md</code></td></tr>
+            <tr><td><span class="pill pill--warn">lacuna</span> Base da comissão e regra de rateio dos benefícios entre itens e frete.</td><td><code>split-e-livro-do-pedido-de-seller</code>, <code>resgate-orquestrado-pelo-rock-mall</code></td></tr>
+            <tr><td><span class="pill pill--warn">lacuna</span> Campos dos eventos de pagamento (valor estornado, meio, id da cobrança, motivo da recusa, QR do PIX).</td><td><code>checkout-handoff.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+
+</main>
+<!--FOOTER--><footer class="foot"><div class="foot__in"><span>Documentação gerada a partir de <code>.rock-pilot/</code> e <code>ROADMAP.md</code>, estado de 24/11/2026 (decisão mais recente lida).</span><span>Fonte de verdade: o repositório. Se este HTML divergir, vale o <code>.rock-pilot/</code>.</span></div></footer><!--/FOOTER-->
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "promocao-registra-quem-paga",
+  "onde": "tecnico/pedido-e-dinheiro › Quem paga cada desconto",
+  "ordem": 12,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Frete grátis segue a mesma regra e o seller continua recebendo o frete.",
+  "titulo": "Toda promoção registra quem paga: canal, Rock ou divididos em %"
+}

@@ -1,0 +1,29 @@
+{
+  "contexto": "Conflito com o guardrail 'checkout não é nosso'.",
+  "depende": [
+    "checkout"
+  ],
+  "descricao": "Pacote isolado com Pagar.me v5 e Konduto, cobrança única com split por seller, pronto para sair para o time de pagamento.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 8,
+    "min": 6
+  },
+  "id": "pagamento",
+  "lado": "plataforma",
+  "mercado": "",
+  "modulo": "Pagamento e financeiro",
+  "ordem": 36,
+  "origem": "Estudo 24/11 · Phase 9b",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "Sem pagamento não há piloto; avaliar se o MVP aceita só PIX e cartão à vista para reduzir esforço."
+  },
+  "refs": [],
+  "titulo": "Pagamento próprio: PIX, cartão, split e antifraude"
+}

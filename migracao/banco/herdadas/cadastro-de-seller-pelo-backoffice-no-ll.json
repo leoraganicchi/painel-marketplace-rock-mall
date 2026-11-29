@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "O endpoint ainda não existe e o contrato está a confirmar.; Rock Mall não guarda credencial do integrador (20/11) × cotacao-de-frete-direto-nos-integradores (16/11); onboarding de conector por API pendente; endpoint ainda não existe.",
+  "data": "2026-11-20",
+  "estudo": "E02",
+  "id": "cadastro-de-seller-pelo-backoffice-no-ll",
+  "onde": "produto/backoffice › Cadastro e edição de seller; tecnico/fluxos › F08; tecnico/api › Saídas ao LL",
+  "ordem": 43,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "A operação da Rock cadastra seller e loja no Rock Mall; a gravação é no LL por endpoint novo na API de produtos. A credencial do conector passa adiante sem ser gravada nem logada. Só o alcance plataforma cadastra. POST/PATCH /v1/sellers no ll_produtos, com HMAC e Idempotency-Key; credenciais passam sem ser gravadas. O espelho nasce 'novo' no Rock Mall e a loja já sai ligada ao hub. Aprovação global (novo → ativo/pausado) e por canal.",
+  "titulo": "Cadastro e edição de seller são feitos no backoffice e executados no LL"
+}

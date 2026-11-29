@@ -1,0 +1,30 @@
+{
+  "contexto": "",
+  "depende": [
+    "pedidos-linha-do-tempo",
+    "config-vigencia"
+  ],
+  "descricao": "Oito fluxos fixos (pedido criado, aprovado, saiu para entrega, entregue, pontos, cancelado, estorno, carrinho abandonado), conteúdo por canal.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "regua-transacional",
+  "lado": "ambos",
+  "mercado": "",
+  "modulo": "Comunicação",
+  "ordem": 43,
+  "origem": "Estudo 24/11 · Phases 10 e 12",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "mvp",
+    "motivo": "No MVP bastam os e-mails de pedido; push e carrinho abandonado podem vir na Fase 2 (push depende do Atlas)."
+  },
+  "refs": [],
+  "titulo": "Régua transacional por canal (e-mail e push)"
+}

@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "pagamento-em-pacote-isolado",
+  "onde": "tecnico/estrutura › Módulos isolados; tecnico/arquitetura › Módulos isolados e frete",
+  "ordem": 64,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Pasta api/src/pagamento/**, schema, worker, filas e secrets próprios, com lint barrando import nos dois sentidos. Na entrega a pasta vai para repositório do time de pagamento sem mudar o core. Não existe repositório rock-pagamentos.",
+  "titulo": "Pagamento nasce em pacote isolado, pronto para sair"
+}

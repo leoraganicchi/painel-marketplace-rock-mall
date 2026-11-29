@@ -1,0 +1,13 @@
+{
+  "area": "negocio",
+  "conflitos": "Ordem de cálculo do desconto por meio de pagamento está ambígua.",
+  "data": "",
+  "estudo": "E02",
+  "id": "promocoes-e-cupons-regras",
+  "onde": "produto/backoffice › Promoções e cupons; produto/telas › Meus cupons",
+  "ordem": 7,
+  "origem": "Estudo 24/11",
+  "quem": "Rock e canal, conforme papel",
+  "texto": "Promoção pode combinar desconto e acúmulo extra (exclusiva ou acumulável). Desconto por meio de pagamento só a Rock configura. Boas-vindas e indicação não acumulam: o indicado recebe o de indicação.",
+  "titulo": "Promoções e cupons criados por Rock e canal; cupons por pedido padrão 1"
+}

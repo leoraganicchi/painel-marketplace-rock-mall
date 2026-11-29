@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Ordem entre resgate.reservar e pagamento.solicitar não escrita (mesma outbox).",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "resgate-orquestrado-pelo-rock-mall",
+  "onde": "tecnico/fluxos › F15; tecnico/pedido-e-dinheiro › Benefícios",
+  "ordem": 35,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Reserva ao aguardar pagamento, confirma no pago, devolve em recusa, expiração, cancelamento ou estorno de item. Conversão em centavos no servidor, nunca do app. O restante em dinheiro nunca é cobrado sem reserva confirmada. No piloto, um programa por resgate.",
+  "titulo": "Resgate de benefícios orquestrado pelo Rock Mall: reserva, confirma, devolve"
+}

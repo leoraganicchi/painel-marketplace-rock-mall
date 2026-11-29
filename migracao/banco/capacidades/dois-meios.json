@@ -1,0 +1,29 @@
+{
+  "contexto": "",
+  "depende": [
+    "pagamento"
+  ],
+  "descricao": "Ex.: parte no cartão e parte no PIX.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 3,
+    "min": 2
+  },
+  "id": "dois-meios",
+  "lado": "cliente",
+  "mercado": "",
+  "modulo": "Pagamento e financeiro",
+  "ordem": 37,
+  "origem": "Estudo 24/11 · Phase 9b",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "f2",
+    "motivo": "Aumenta complexidade de estorno e conciliação; não é essencial no piloto."
+  },
+  "refs": [],
+  "titulo": "Dois meios de pagamento no mesmo pedido"
+}

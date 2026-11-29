@@ -1,0 +1,32 @@
+{
+  "contexto": "",
+  "depende": [
+    "oferta-regiao",
+    "login-atlas"
+  ],
+  "descricao": "Por pessoa e canal, agrupado por seller com total e frete de cada um; item indisponível fica marcado com 'trocar de vendedor'.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 4,
+    "min": 3
+  },
+  "id": "carrinho",
+  "lado": "cliente",
+  "mercado": "Mercur: carrinho único com split por seller no checkout.",
+  "modulo": "Carrinho e checkout",
+  "ordem": 34,
+  "origem": "Estudo 24/11 · Phase 9",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "vender-ponta-a-ponta"
+  ],
+  "recomendacao": {
+    "confianca": "alta",
+    "fase": "mvp",
+    "motivo": "Compra ponta a ponta."
+  },
+  "refs": [
+    "mercur"
+  ],
+  "titulo": "Carrinho multi-seller no servidor"
+}

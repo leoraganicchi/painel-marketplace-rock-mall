@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Nenhum comando avisa o pagamento que as reservas foram feitas.",
+  "data": "",
+  "estudo": "E02",
+  "id": "cartao-autoriza-antifraude-captura",
+  "onde": "tecnico/fluxos › F14; tecnico/api › Checkout",
+  "ordem": 98,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Recusa do antifraude cancela a autorização. Cartão tokenizado no navegador com chave pública da Pagar.me; o número nunca passa pelo Rock Mall. Pix: antifraude leve opcional, QR com validade.",
+  "titulo": "Cartão: autoriza, antifraude, só então captura (com estoque reservado)"
+}

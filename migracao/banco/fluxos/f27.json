@@ -1,0 +1,20 @@
+{
+  "codigo": "F27",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Ligar o fluxo é contratação de recurso pago e precisa de aprovação. rotas-do-push-sem-navigate. lacuna valor de N; o limite de 1 por 24 h é proposta; o corpo do contrato ainda descreve os destinos atlas e crm, superados.",
+  "eventos": "Ação carrinho_abandonado: acaoId, idVarejista, documentRef, carrinho (id, quantidade, subtotal em centavos, itens), linkDeVolta (shop://carrinho), mensagem.",
+  "gatilho": "Carrinho com itens sem alteração há N horas (configurável por canal), de dono identificado por documentRef e com opt-in. Carrinho anônimo não dispara.",
+  "id": "f27",
+  "ordem": 27,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Grava a chave carrinho-abandonado:{carrinhoId}:{janela} na outbox, com índice único, antes de chamar.",
+    "A porta AcaoDeCarrinhoAbandonado.disparar(acao) entrega a ação como fluxo da régua (F26): push pelo Atlas e e-mail pelo ll_emails.",
+    "Falha: retentativa exponencial até o fim da janela, depois fila de falhas. Nada de CPF em log, métrica ou fila."
+  ],
+  "phase": "9 (evento), 10 (régua).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Mexer no carrinho ou fechar o pedido cancela a ação. Limite por pessoa por canal (proposta: 1 a cada 24 h, configurável).",
+  "status": "a confirmar",
+  "titulo": "Carrinho abandonado"
+}

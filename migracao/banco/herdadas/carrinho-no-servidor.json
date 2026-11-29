@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "Valores padrão dos limites por pedido não definidos.",
+  "data": "",
+  "estudo": "E02",
+  "id": "carrinho-no-servidor",
+  "onde": "produto/telas › Carrinho multi-seller; tecnico/fluxos › F11, F04; tecnico/api",
+  "ordem": 27,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Item é oferta com quantidade absoluta, operação idempotente, dono vem da sessão. Anônimo por cookie HttpOnly, soma ao da pessoa no login. Expira em 60 dias (pessoa) e 7 (anônimo), ajustáveis. Item indisponível fica marcado, nada some sozinho. Sem retirada nem locker no piloto. Quantidade absoluta por oferta, idempotente; dono só da sessão. Limite padrão de 10 unidades por oferta; itens e valor por pedido limitados por canal. Expira em 60 dias (logado) ou 7 (anônimo). Item indisponível fica marcado. Carrinho anônimo é somado ao do login. Passo 'loja selecionada no app' retirado em 19/11.",
+  "titulo": "Carrinho no servidor, por pessoa e canal, agrupado por seller"
+}

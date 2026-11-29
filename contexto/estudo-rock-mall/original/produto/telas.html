@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telas e regras · Rock Mall</title>
+<meta name="description" content="As telas do Rock Mall como wireframes neutros, cada uma com a regra de negócio, o comportamento e o risco.">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="15" width="5" height="5" rx="1.2"/><rect x="16" y="15" width="5" height="5" rx="1.2"/><path d="M12 8v3.5M5.5 15v-1.5c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2V15"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m8 10 4 3 4-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4c0 5.3-7.5 9.7-7.5 9.7Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5v8h14v-8M10 19.5v-4.5h4v4.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 54 12"><g fill="#17161f"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/><rect x="44" y="2" width="9" height="8" rx="2"/></g></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+<!--HEADER--><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="mark" href="../"><span class="mark__glyph"><svg><use href="#i-store"/></svg></span>Rock Mall</a>
+  <nav class="nav" aria-label="Documentação"><div class="nav__group"><span class="nav__label">Produto</span><a href="../produto/visao.html">Visão</a><a href="../produto/telas.html" aria-current="page">Telas</a><a href="../produto/backoffice.html">Backoffice</a></div><div class="nav__group"><span class="nav__label">Técnico</span><a href="../tecnico/arquitetura.html">Arquitetura</a><a href="../tecnico/api.html">API</a><a href="../tecnico/estrutura.html">Estrutura</a><a href="../tecnico/pedido-e-dinheiro.html">Pedido e dinheiro</a><a href="../tecnico/fluxos.html">Fluxos</a><a href="../tecnico/pendencias.html">Pendências</a></div></nav>
+</div></header><!--/HEADER-->
+<main id="conteudo">
+
+<section class="board board--deep" aria-labelledby="t">
+  <h1 class="board__title" id="t">Telas e regras</h1>
+  <hr class="board__rule">
+  <p class="board__lead"><span class="wf-badge"><svg><use href="#i-pencil"/></svg>Ainda sem layout</span> O Rock Mall
+    ainda não tem design. Cada quadro abaixo é um <strong>wireframe neutro</strong>: mostra só a estrutura e os estados
+    que as decisões exigem (o que aparece, o que some, o que bloqueia, o que muda por canal). Cor, fonte, logo e textos
+    da vitrine vêm da configuração do canal (<code>canal-e-dado</code>, <code>vitrine-unica-por-configuracao</code>), com
+    o tema rock-encantech como padrão. "[Canal]" marca onde entra a marca do dono do Shop; Rock e Rock Mall não
+    aparecem para o cliente.</p>
+  <p class="board__lead" style="margin-top:-1.5rem">Cada número laranja liga a tela à anotação de risco ao lado: uma
+    pendência, um contrato a confirmar ou um estado sem definição. O Shop atual da MKPLACE não é referência de design.</p>
+</section>
+
+<!-- ═════════════ INÍCIO ═════════════ -->
+<section class="board" aria-labelledby="b-inicio">
+  <h2 class="board__title" id="b-inicio">Início e feed</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phases 4b e 8 · fluxos F01 e F02. A vitrine abre anônima, com o canal resolvido pela origem;
+    a página é composta pelo servidor.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe do início: busca, seções do servidor e cards de oferta">
+        <span class="flag" style="top:250px;right:-13px">1</span>
+        <span class="flag" style="top:430px;right:-13px">2</span>
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar">[Canal] Shop</div>
+        <div class="phone__body">
+          <div class="ph-search"><svg><use href="#i-search"/></svg>Buscar produtos</div>
+          <div class="ph-img" style="min-height:96px">Banner (seção do servidor)</div>
+          <p class="ph-h2">Vitrine da semana</p>
+          <div class="ph-grid">
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Produto A</span><s>R$ 129,90</s><b>R$ 99,90</b><span class="ph-small">ganhe 99 pontos</span></div>
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Produto B</span><b>R$ 45,00</b><span class="ph-small">10x sem juros</span></div>
+          </div>
+          <div class="ph-img" style="min-height:54px">Card de mídia, carrossel, deck ou row</div>
+        </div>
+        <div class="ph-tabs"><span class="on"><svg><use href="#i-home"/></svg>Início</span><span><svg><use href="#i-search"/></svg>Buscar</span><span><svg><use href="#i-cart"/></svg>Carrinho</span><span><svg><use href="#i-user"/></svg>Conta</span></div>
+      </div>
+      <p class="screen__cap"><b>Anônima.</b> Navegar, buscar e ver produto não pedem login; a vitrine só pede login quando a ação precisa de identidade.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Tema em tokens, variantes de componente de um catálogo fechado e composição da página vêm da configuração do canal, com vigência (<code>vitrine-unica-por-configuracao</code>). Nunca um <code>if</code> por canal.</li>
+          <li>Card de oferta consulta o preço na hora. Sem oferta, o card <strong>some ou avisa antes do clique</strong>; nunca leva a um 404 (<code>nada-de-404-seco</code>, caso do Encantech Shop em 21/10/2026).</li>
+          <li>Só aparecem ofertas de sellers da lista do canal, ativos, fora de categoria bloqueada (<code>sellers-por-canal-pela-rock</code>, <code>categorias-bloqueadas-por-canal</code>).</li>
+          <li>O ganho previsto de pontos é calculado pelo Rock Mall (<code>ganho-calculado-pelo-rock-mall</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Abertura: detecta o host (ponte v1 ou navegador), resolve o canal pela origem (<code>idvarejista</code> do Atlas), busca <code>GET /vitrine/config</code> em cache no CDN e monta as seções.</li>
+          <li>Canal desconhecido ou inativo responde 403 com mensagem, não 404.</li>
+          <li>Compartilhar, fechar e abrir link externo só aparecem se <code>app.getCapabilities</code> listar o comando.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>Quem renderiza o feed no piloto não está claro: <code>feed-pelo-rock-infinite-feed</code> parte do rock-infinite-feed, mas o código não foi encontrado, e a Phase 8 diz que o feed em si segue com a MKPLACE.</li>
+          <li>O primeiro catálogo de variantes depende de <code>personalizacao-dos-varejos-grandes</code>. A meta da primeira tela contra a MKPLACE ainda não foi registrada em decisão.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ BUSCA E FILTROS ═════════════ -->
+<section class="board" aria-labelledby="b-busca">
+  <h2 class="board__title" id="b-busca">Busca e filtros</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phase 7 · fluxo F09. Typesense atrás da porta <code>MotorDeBusca</code>; o filtro do canal é
+    aplicado no adaptador, antes do ranking.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe de resultado de busca com ordenação e cards">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>"fone bluetooth"</div>
+        <div class="phone__body">
+          <div class="ph-row"><span class="ph-small">248 resultados</span><span class="ph-chips"><span><svg style="width:11px;height:11px;stroke:#34324a;vertical-align:-1px"><use href="#i-filter"/></svg> Filtrar</span><span>Relevância</span></span></div>
+          <div class="ph-chips"><span class="on">Frete grátis</span><span>Até R$ 200</span><span>Marca</span></div>
+          <div class="ph-grid">
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Fone X</span><b>R$ 149,90</b><span class="ph-small">3 vendedores</span></div>
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Fone Y</span><s>R$ 99,90</s><b>R$ 79,90</b><span class="ph-small">Frete grátis</span></div>
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Fone Z</span><b>R$ 59,00</b></div>
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Fone W</span><b>R$ 219,00</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="screen__cap"><b>Resultado.</b> Um card por produto agrupado por EAN, com o preço da oferta eleita.</p>
+    </div>
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe do painel de filtros">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-x"/></svg>Filtrar</div>
+        <div class="phone__body">
+          <b>Categoria</b><div class="ph-chips"><span class="on">Áudio</span><span>Acessórios</span></div>
+          <b>Marca</b><div class="ph-chips"><span>Marca A (40)</span><span>Marca B (12)</span></div>
+          <b>Preço</b><div class="ph-chips"><span>Até R$ 100</span><span>R$ 100 a 300</span></div>
+          <b>Vendedor</b><div class="ph-chips"><span>Loja 1</span><span>Loja 2</span></div>
+          <b>Outros</b><div class="ph-chips"><span>Frete grátis</span><span>Em promoção</span></div>
+          <b>Atributos da categoria</b><div class="ph-chips"><span>Sem fio</span><span>Cancelamento de ruído</span></div>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Ver 248 resultados</span></div>
+      </div>
+      <p class="screen__cap"><b>Facetas.</b> As contagens contam só o que o canal pode ver.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Nunca aparece: seller fora da lista do canal, seller <code>novo</code> ou <code>pausado</code>, seller manual, categoria bloqueada no canal, produto sem classificação, oferta não publicada (<code>sellers-por-canal-pela-rock</code>, <code>categorias-bloqueadas-por-canal</code>, <code>categorias-marcas-e-sellers-no-rock-mall</code>).</li>
+          <li>Facetas: categoria, marca, preço, seller, frete grátis, promoção e atributos da categoria. Ordenação: relevância, preço, desconto, mais vendidos, novidades.</li>
+          <li>Preço no card: sem CEP, o menor preço com promoção; com CEP, o menor preço final com frete estimado (<code>oferta-eleita-por-menor-preco-final</code>).</li>
+          <li>Busca e feed nunca autorizam preço nem estoque: o carrinho revalida na origem (<code>produto-e-oferta-separados</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Tolera erro de digitação; sinônimos e curadoria (fixar e esconder) são editados no backoffice.</li>
+          <li>Preço e estoque chegam pelo hub a cada ~3 min e entram no índice só no que mudou (<code>action=update</code>).</li>
+          <li>Busca sem resultado é medida.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>A meta de p95 da busca só sai do spike da Phase 7. "Bloquear uma categoria bloqueia as filhas" ainda é proposta.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ PDP ═════════════ -->
+<section class="board" aria-labelledby="b-pdp">
+  <h2 class="board__title" id="b-pdp">Página de produto</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phases 6, 6b e 8 · fluxo F10. Slug estável do produto, variação como parâmetro. Um produto,
+    várias ofertas: aparece a eleita e as outras ficam em "outros vendedores".</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe da página de produto com oferta eleita, frete e outros vendedores">
+        <span class="flag" style="top:388px;right:-13px">1</span>
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg><span style="margin-left:auto;display:flex;gap:12px"><svg><use href="#i-heart"/></svg></span></div>
+        <div class="phone__body">
+          <div class="ph-img" style="min-height:120px">galeria</div>
+          <p class="ph-h2">Fone X sem fio</p>
+          <div class="ph-chips"><span class="on">Preto</span><span>Branco</span></div>
+          <div><s class="ph-small">R$ 199,90</s> <b style="font-size:18px">R$ 149,90</b><br><span class="ph-small">em até 10x sem juros · ganhe 149 pontos</span></div>
+          <div class="ph-card" style="display:grid;gap:4px">
+            <div class="ph-row"><span><svg style="width:14px;height:14px;stroke:#17161f;vertical-align:-2px"><use href="#i-truck"/></svg> CEP 30130-000</span><b>R$ 12,90</b></div>
+            <span class="ph-small">Econômica · 5 a 7 dias úteis (estimativa)</span>
+          </div>
+          <span class="ph-small">Vendido e entregue por <b>Loja 1</b></span>
+          <div class="ph-row"><span>Outros vendedores (2)</span><svg style="width:14px;height:14px;stroke:#17161f"><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Adicionar ao carrinho</span></div>
+      </div>
+      <p class="screen__cap"><b>Oferta eleita.</b> Menor preço final para o CEP; desempate por prazo e depois por seller.</p>
+    </div>
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe de produto indisponível com alternativas e avise-me">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg></div>
+        <div class="phone__body">
+          <div class="ph-img" style="min-height:110px;opacity:.6">galeria</div>
+          <p class="ph-h2">Fone X sem fio</p>
+          <div class="ph-warn"><b>Indisponível no momento.</b> Nenhum vendedor tem este produto agora.</div>
+          <span class="ph-btn ph-btn--line">Avise-me quando chegar</span>
+          <p class="ph-h2" style="font-size:14px">Parecidos que você pode comprar</p>
+          <div class="ph-grid">
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Fone Y</span><b>R$ 79,90</b></div>
+            <div class="ph-prod"><div class="ph-img">imagem</div><span>Fone Z</span><b>R$ 59,00</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="screen__cap"><b>Indisponível, nunca 404.</b> Produto que existiu continua com página, sem preço clicável.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Produto sem oferta disponível, ou que sumiu do LL, vira "indisponível" com alternativas e avise-me (<code>nada-de-404-seco</code>, <code>catalogo-lido-do-banco-do-ll</code>).</li>
+          <li>"Vendido e entregue por" mostra o nome da loja (<code>brand.label</code>), não o da empresa (<code>seller-cadastrado-no-ll</code>).</li>
+          <li>Desconto do seller só pelo de/por que ele manda; promoção do canal ou da Rock aparece por cima (<code>desconto-do-seller-so-pelo-de-por</code>, <code>preco-por-canal-so-por-promocao</code>).</li>
+          <li>Frete e prazo na PDP são estimativa da tabela aprendida, sem chamar o integrador (<code>motor-de-frete-no-rock-mall</code>, <code>tabela-de-frete-aprendida</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>CEP vem do endereço principal, ou do CEP digitado; sem nenhum, a página pede o CEP. Nunca usa CEP padrão (<code>cep-pelo-endereco-do-cliente</code>).</li>
+          <li>CEP sem cobertura na tabela, seller instável ou SKU sem dimensão real: "frete calculado no checkout", sem tirar o item.</li>
+          <li>Descrição em HTML sanitizado. Sem avaliações de produto no piloto (<code>favoritos-avise-me-e-vistos-no-piloto</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>Conflito sem decisão: o "Pronto quando" da Phase 6 diz que CEP fora da área tira a oferta; <code>motor-de-frete-no-rock-mall</code> diz "frete calculado no checkout" sem tirar. A ordem fixa de sellers no desempate também não está definida. O que a PDP mostra para produto de categoria bloqueada no canal não está dito.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ CARRINHO ═════════════ -->
+<section class="board" aria-labelledby="b-carrinho">
+  <h2 class="board__title" id="b-carrinho">Carrinho multi-seller</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phase 9 · fluxo F11. Carrinho no servidor, por pessoa e canal, agrupado por seller, com frete e
+    prazo de cada um.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe do carrinho com dois sellers, preço alterado e item indisponível">
+        <span class="flag" style="top:300px;right:-13px">1</span>
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Carrinho</div>
+        <div class="phone__body">
+          <div class="ph-row ph-small"><span>Entregar no CEP 30130-000</span><b>trocar</b></div>
+          <div class="ph-seller">
+            <b>Loja 1</b>
+            <div class="ph-row"><span>Fone X · 1 un.</span><b>R$ 149,90</b></div>
+            <div class="ph-warn">O preço mudou: era R$ 139,90.</div>
+            <div class="ph-row ph-small"><span>Frete estimado · 5 a 7 dias</span><span>R$ 12,90</span></div>
+          </div>
+          <div class="ph-seller">
+            <b>Loja 2</b>
+            <div class="ph-row" style="opacity:.55"><span>Capa Y · 2 un.</span><span>R$ 59,80</span></div>
+            <div class="ph-bad">Indisponível com este vendedor. <b>Trocar de vendedor</b> · Remover</div>
+            <div class="ph-row ph-small"><span>Frete calculado no checkout</span><span>–</span></div>
+          </div>
+          <div class="ph-sep"></div>
+          <div class="ph-row"><span>Cupom</span><b>Adicionar</b></div>
+          <div class="ph-row"><b>Total estimado</b><b>R$ 162,80</b></div>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Continuar</span></div>
+      </div>
+      <p class="screen__cap"><b>Nada some sozinho.</b> Preço que mudou aparece como de/para; item indisponível fica marcado com saída.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Item é oferta (seller × variante) com quantidade absoluta; chave única por carrinho e oferta; operação idempotente. O dono vem da sessão, nunca do corpo (<code>carrinho-no-servidor</code>).</li>
+          <li>Limites por canal: unidades da mesma oferta por compra (padrão 10), itens e valor por pedido, além do limite da oferta.</li>
+          <li>Seller pausado ou tirado do canal: item "indisponível" com "trocar de vendedor" (oferta eleita). Categoria bloqueada ou oferta despublicada: o carrinho recusa.</li>
+          <li>Promoções avaliadas pelo motor a cada leitura; cupom pela regra do canal (<code>cupons-por-pedido-configuravel</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Carrinho anônimo por cookie HttpOnly de dispositivo; no login, soma ao da pessoa respeitando os limites.</li>
+          <li>Expira em 60 dias sem mexer (pessoa) e 7 (anônimo), ajustáveis.</li>
+          <li>Carrinho parado por N horas, só com opt-in, vira o fluxo "carrinho abandonado" da régua (<code>destinatario-e-variaveis-da-regua</code>).</li>
+          <li>Sem retirada na loja nem locker no piloto.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>Como o carrinho revalida preço e estoque na origem, e qual a idade máxima aceitável, segue em aberto (<code>frescor-de-preco-e-estoque-do-ll</code>). Os valores padrão de itens e valor por pedido e o N horas do abandono não estão definidos.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ ONBOARDING ═════════════ -->
+<section class="board" aria-labelledby="b-onb">
+  <h2 class="board__title" id="b-onb">Onboarding e aceite</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phase 4c · fluxo F03. Na primeira ação identificada, quem ainda não é cliente do Shop daquele
+    canal passa pelo aceite. O Atlas não tem essa tela; a autorização é toda do Rock Mall.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe do onboarding com aceite obrigatório e opt-in opcional">
+        <span class="flag" style="top:420px;right:-13px">1</span>
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar">[Canal] Shop</div>
+        <div class="phone__body">
+          <div class="ph-img" style="min-height:80px">apresentação do Shop</div>
+          <p class="ph-h2">Antes de comprar</p>
+          <p class="ph-p">Leia e aceite as regras do Shop.</p>
+          <div class="ph-check"><i class="on"></i><span>Li e aceito os <b>Termos de uso</b>, as <b>Regras</b> e a <b>Política de privacidade</b> (obrigatório)</span></div>
+          <div class="ph-check"><i class="on"></i><span>Autorizo o uso dos meus dados do app [Canal] no Shop (obrigatório)</span></div>
+          <div class="ph-sep"></div>
+          <div class="ph-check"><i></i><span>Quero receber comunicações e ofertas por push e e-mail (opcional)</span></div>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Aceitar e continuar</span></div>
+      </div>
+      <p class="screen__cap"><b>Obrigatório e opcional separados.</b> O opt-in nunca vem marcado e muda no perfil a qualquer momento.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Sem aceite, toda rota identificada fora do onboarding responde <code>cadastro_pendente</code> com o que mostrar; nunca 404. A vitrine anônima segue aberta (<code>onboarding-com-aceite-no-primeiro-acesso</code>).</li>
+          <li>Termos, regras e privacidade são por canal, escritos pelo jurídico da Rock e versionados com hash no backoffice (<code>termos-por-varejista-pelo-juridico-da-rock</code>).</li>
+          <li>Versão nova só reabre a tela se estiver marcada "exige aceite". Histórico de aceites só cresce, sem CPF.</li>
+          <li>Aceite cria o cliente do Shop e publica <code>cliente.cadastrado</code> (cupom de boas-vindas, <code>cupom-de-boas-vindas</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>O app manda a versão que mostrou; se não for a vigente, a API responde "mudou" e a tela reabre.</li>
+          <li>Aceitar duas vezes não cria dois clientes nem dois eventos.</li>
+          <li>"Sair do Shop" revoga o aceite; pedidos em andamento seguem; dados guardados pelo prazo legal.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>Pré-preencher endereço e contato depende do perfil do Atlas (<code>perfil-do-atlas-para-o-shop</code>, contrato a confirmar); sem ele, a pessoa digita. O formato da resposta <code>cadastro_pendente</code>, o prazo legal de retenção e quais campos do perfil são guardados não estão definidos.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ PAGAMENTO ═════════════ -->
+<section class="board" aria-labelledby="b-pag">
+  <h2 class="board__title" id="b-pag">Pagamento na vitrine</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phases 9 e 9b · fluxos F12 a F15. A tela é do Rock Mall; o cartão é tokenizado no navegador com
+    a chave pública da Pagar.me e o número nunca passa pelos servidores do Rock Mall. O front só acompanha o status.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe da escolha do meio de pagamento com benefícios">
+        <span class="flag" style="top:262px;right:-13px">1</span>
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Pagamento</div>
+        <div class="phone__body">
+          <div class="ph-card" style="display:grid;gap:6px">
+            <div class="ph-row"><span>Loja 1 · Econômica</span><span>R$ 162,80</span></div>
+            <div class="ph-row"><span>Desconto (cupom)</span><span>– R$ 10,00</span></div>
+            <div class="ph-row"><b>Total</b><b>R$ 152,80</b></div>
+          </div>
+          <div class="ph-field" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--wf-3)"><b>Usar meus pontos</b><span>Saldo do programa · 1.200 pontos (até R$ 12,00)</span></div>
+          <b>Pagar o restante com</b>
+          <div class="ph-field" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--wf-ink)"><b>Pix</b><span>Aprovação na hora</span></div>
+          <div class="ph-field"><b>Cartão de crédito</b><span>Novo ou salvo · até 10x sem juros</span></div>
+          <div class="ph-field"><b>Dois meios</b><span>Dois cartões ou cartão + Pix</span></div>
+          <div class="ph-field"><b>Cartão [Canal]</b><span>Private Label, quando o canal tiver</span></div>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Pagar R$ 140,80</span></div>
+      </div>
+      <p class="screen__cap"><b>Benefício primeiro.</b> O resgate é reservado antes; o pagamento cobra só o restante em dinheiro.</p>
+    </div>
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe do Pix gerado aguardando pagamento">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Pagamento</div>
+        <div class="phone__body" style="text-align:center">
+          <span class="ph-tag" style="align-self:center">Aguardando pagamento</span>
+          <b style="font-size:20px">R$ 140,80</b>
+          <div class="ph-img" style="width:140px;height:140px;margin:0 auto">QR do Pix</div>
+          <div class="ph-field" style="text-align:left"><span>Pix copia e cola</span><b class="mono" style="font-size:11px">0002012…</b></div>
+          <p class="ph-small">Válido até 14:41. Avisamos aqui quando o pagamento for confirmado.</p>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Copiar código</span></div>
+      </div>
+      <p class="screen__cap"><b>Pendente não é pago.</b> O pedido fica em <code style="background:rgb(255 255 255 / .12);color:#fff">aguardando_pagamento</code> até o evento do pagamento.</p>
+    </div>
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe dos estados de resultado do pagamento">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__body" style="gap:14px">
+          <div class="ph-ok"><b>Pago.</b> Pedido confirmado; acompanhe em Meus pedidos.</div>
+          <div class="ph-warn"><b>Em análise.</b> Seu pagamento está sendo conferido. O pedido segue reservado até a validade da autorização.</div>
+          <div class="ph-bad"><b>Não aprovado.</b> Nada foi cobrado. Escolha outro meio.</div>
+          <div class="ph-bad"><b>Pix expirado.</b> O pedido foi cancelado e os itens voltaram ao carrinho.</div>
+          <div class="ph-warn"><b>O preço mudou</b> desde o carrinho. Confira o novo total antes de pagar.</div>
+        </div>
+      </div>
+      <p class="screen__cap"><b>Estados.</b> Cada um vem de um evento do pagamento; o app nunca confirma sozinho.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Meios: cartão novo e salvo, parcelamento, Pix, dois meios combinados e Private Label (<code>meios-de-pagamento-do-shop</code>, <code>dois-meios-de-pagamento</code>, <code>barramento-de-private-label</code>).</li>
+          <li>Dois meios: tudo ou nada. Recusa de um cancela a autorização do outro; Pix expirado cancela o cartão. Valor mínimo por canal, total e por meio, checado antes de criar a cobrança.</li>
+          <li>Cartão: autoriza, passa no antifraude e captura com o estoque reservado; recusa cancela a autorização (<code>cartao-autoriza-antifraude-captura</code>).</li>
+          <li>Resgate de pontos: reserva antes, confirma no pago, devolve se não pagar; piloto com um programa no resgate (<code>resgate-orquestrado-pelo-rock-mall</code>, <code>varios-programas-por-pedido</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Checkout responde 202 com o grupo em <code>aguardando_pagamento</code>; o status muda só por evento do pagamento (<code>pagamento-por-eventos-no-sqs</code>).</li>
+          <li>Hub de carteiras fora do ar: saldo e ganho previsto somem e a compra em dinheiro segue. Reserva de pontos recusada: pede outro meio.</li>
+          <li>Sem evento até a validade, o Rock Mall consulta o pagamento antes de expirar.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>Premissa a confirmar: Pagar.me v5 com dois pagamentos no mesmo pedido. Private Label sem liquidação nem repasse definidos (<code>cartao-private-label</code>). Validade do Pix e da autorização sem valor. Onde o desconto por Pix entra na ordem de cálculo é ambíguo.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ PEDIDOS ═════════════ -->
+<section class="board" aria-labelledby="b-ped">
+  <h2 class="board__title" id="b-ped">Pedidos e linha do tempo</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phase 10 · fluxos F16 e F17. Um grupo de pedido tem um pedido por seller, e cada pedido de seller
+    tem um ou mais pacotes. O status financeiro fica separado da etapa da entrega.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe do detalhe do pedido com dois sellers e pacotes">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Pedido 2026-0042</div>
+        <div class="phone__body">
+          <div class="ph-row"><span class="ph-small">Pagamento</span><span class="ph-tag">Pago</span></div>
+          <div class="ph-seller">
+            <b>Loja 1 · Pacote 1 de 2</b>
+            <ul class="ph-steps">
+              <li class="done"><div><b>Pedido confirmado</b><span class="ph-small">12/11</span></div></li>
+              <li class="done"><div><b>Nota emitida</b><span class="ph-small">13/11 · NF 12345</span></div></li>
+              <li class="done"><div><b>Enviado</b><span class="ph-small">Transportadora · rastrear</span></div></li>
+              <li><div><b>Entregue</b></div></li>
+            </ul>
+          </div>
+          <div class="ph-seller">
+            <b>Loja 1 · Pacote 2 de 2</b>
+            <div class="ph-row ph-small"><span>Entregue em 15/11</span><span>2 itens</span></div>
+          </div>
+          <div class="ph-seller">
+            <b>Loja 2</b>
+            <div class="ph-row ph-small"><span>Aguardando faturamento</span><span>Cancelar</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="screen__cap"><b>Por pacote.</b> Dois pacotes do mesmo seller podem estar em etapas diferentes.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Status financeiro (<code>aguardando_pagamento</code>, <code>pago</code>, <code>recusado</code>, <code>expirado</code>, <code>cancelado</code>, <code>estornado</code>, <code>estorno_parcial</code>) separado da etapa (<code>status-separado-da-etapa</code>).</li>
+          <li>Etapa do pedido de seller derivada dos pacotes: aguardando faturamento, parcialmente faturado, faturado, parcialmente enviado, enviado, parcialmente entregue, entregue (<code>rastreio-por-pacote-e-item</code>).</li>
+          <li>Erro de integrador nunca vira status do pedido.</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>A etapa só avança. <code>pacote.entregue</code> sem <code>pacote.enviado</code> é aceito e completa a lacuna; campo ausente não apaga valor conhecido.</li>
+          <li>Seller sem detalhe de itens no pacote (AnyMarket, Via Varejo): o pacote leva todos os itens, marcado como inferido.</li>
+          <li>O atendimento da Rock vê a mesma linha do tempo no backoffice, buscando pelo id do pedido.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>Os rótulos de rastreio para o cliente não estão escritos. Quais conectores detalham itens do pacote além da VTEX, e como o <code>pacoteId</code> fica estável sem id de pacote nem NF, seguem como perguntas do contrato <code>ll-pedido-do-seller</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ CANCELAMENTO ═════════════ -->
+<section class="board" aria-labelledby="b-canc">
+  <h2 class="board__title" id="b-canc">Cancelamento e devolução</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phase 10c · fluxos F18 a F20. Um fluxo só: a solicitação, por item e quantidade, com motivo e
+    origem.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe de cancelar itens antes do faturamento">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Cancelar itens</div>
+        <div class="phone__body">
+          <p class="ph-p">Loja 2 · ainda não faturado</p>
+          <div class="ph-check"><i class="on"></i><span>Capa Y · 1 de 2 un.</span></div>
+          <div class="ph-check"><i></i><span>Cabo Z · 1 un.</span></div>
+          <b>Motivo</b>
+          <div class="ph-chips"><span class="on">Desisti da compra</span><span>Comprei errado</span><span>Outro</span></div>
+          <div class="ph-card ph-small">O estorno volta para cada meio na proporção do que foi pago. O frete desta loja só volta se todos os itens dela forem cancelados.</div>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Cancelar 1 item</span></div>
+      </div>
+      <p class="screen__cap"><b>Até o faturamento.</b> Depois disso, o caminho é pedir devolução.</p>
+    </div>
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe de pedir devolução depois da entrega">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Pedir devolução</div>
+        <div class="phone__body">
+          <p class="ph-p">Loja 1 · entregue em 15/11</p>
+          <div class="ph-check"><i class="on"></i><span>Fone X · 1 un.</span></div>
+          <b>Motivo</b>
+          <div class="ph-chips"><span class="on">Arrependimento (até 7 dias)</span><span>Defeito</span></div>
+          <ul class="ph-steps">
+            <li class="done"><div><b>Solicitado</b></div></li>
+            <li><div><b>Aprovado pelo atendimento</b><span class="ph-small">coleta combinada com o vendedor</span></div></li>
+            <li><div><b>Produto recebido</b></div></li>
+            <li><div><b>Estorno</b></div></li>
+          </ul>
+        </div>
+        <div class="phone__foot"><span class="ph-btn">Enviar pedido de devolução</span></div>
+      </div>
+      <p class="screen__cap"><b>Conduzida pelo atendimento.</b> No piloto a logística reversa é combinada fora do sistema.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>O cliente cancela sozinho até o faturamento do pedido de seller; depois, só pede devolução (<code>cliente-cancela-ate-o-faturamento</code>). Sem troca (<code>troca-fora-do-escopo</code>).</li>
+          <li>Estorno só quando o cancelamento é efetivo (<code>estorno-depois-do-cancelamento-efetivo</code>), por componente: dinheiro proporcional entre meios, benefícios, acúmulo, cupom só se o pedido inteiro cair, frete pela regra.</li>
+          <li>Frete: no parcial, só quando o último item do seller sai; arrependimento ou defeito devolvem o frete inteiro na devolução total e proporcional na parcial (<code>frete-no-cancelamento-e-devolucao</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Antes da confirmação no seller: automático. Confirmado e não faturado: o LL tenta cancelar pelo conector; sem essa capacidade, vira tarefa do atendimento da Rock com prazo de 2 dias úteis.</li>
+          <li>Devolução: o atendimento aprova, combina a coleta com o seller e marca "produto recebido"; o estorno sai sozinho (<code>devolucao-conduzida-pelo-atendimento-no-piloto</code>).</li>
+          <li>Solicitação repetida não estorna duas vezes.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>A regra de frete para arrependimento e defeito ainda pede validação do jurídico, sem pendência registrada. Os motivos de cancelamento listados aqui são ilustrativos: a lista não está definida.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ CUPONS E FAVORITOS ═════════════ -->
+<section class="board" aria-labelledby="b-cup">
+  <h2 class="board__title" id="b-cup">Meus cupons e favoritos</h2>
+  <hr class="board__rule">
+  <p class="board__lead">Phases 8 e 11c · fluxos F23 a F25. Meus Cupons é do Rock Mall e substitui a página
+    <code>/coupons</code> da MKPLACE. Favoritos, avise-me e vistos recentemente entram no piloto; avaliações não.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe de Meus cupons com cupons atribuídos e usados">
+        <span class="flag" style="top:150px;right:-13px">1</span>
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Meus cupons</div>
+        <div class="phone__body">
+          <div class="ph-chips"><span class="on">Disponíveis</span><span>Usados</span></div>
+          <div class="ph-card" style="display:grid;gap:4px">
+            <div class="ph-row"><b>Boas-vindas · 10% off</b><svg style="width:16px;height:16px;stroke:#17161f"><use href="#i-tag"/></svg></div>
+            <span class="ph-small">Primeira compra neste Shop · válido até 30/11</span>
+          </div>
+          <div class="ph-card" style="display:grid;gap:4px">
+            <div class="ph-row"><b>Indicação · R$ 20 off</b><svg style="width:16px;height:16px;stroke:#17161f"><use href="#i-tag"/></svg></div>
+            <span class="ph-small">No lugar do de boas-vindas · mínimo R$ 100 sem frete</span>
+          </div>
+          <div class="ph-field"><b>Tenho um código</b><span>Cupom ou código de quem indicou</span></div>
+        </div>
+      </div>
+      <p class="screen__cap"><b>Carteira de cupons.</b> Push com link abre esta tela.</p>
+    </div>
+    <div class="screen">
+      <div class="phone" role="img" aria-label="Wireframe de favoritos com avise-me">
+        <div class="phone__status"><span>9:41</span><svg viewBox="0 0 54 12"><use href="#i-signal"/></svg></div>
+        <div class="phone__bar"><svg><use href="#i-back"/></svg>Favoritos</div>
+        <div class="phone__body">
+          <div class="ph-row"><span>Fone X</span><b>R$ 149,90</b></div>
+          <div class="ph-sep"></div>
+          <div class="ph-row" style="opacity:.6"><span>Mochila W</span><span>Indisponível</span></div>
+          <span class="ph-btn ph-btn--line">Avise-me quando chegar</span>
+          <div class="ph-sep"></div>
+          <p class="ph-h2" style="font-size:14px">Vistos recentemente</p>
+          <div class="ph-grid"><div class="ph-img">imagem</div><div class="ph-img">imagem</div></div>
+        </div>
+      </div>
+      <p class="screen__cap"><b>Por pessoa e canal.</b> Exigem login.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Cupom de boas-vindas: criado no aceite do primeiro acesso, vale só na primeira compra no canal (<code>cupom-de-boas-vindas</code>).</li>
+          <li>Indicação: o código do rocker vem do Indica Rock; substitui o de boas-vindas e não acumula com ele (<code>cupom-de-indicacao-pelo-indica-rock</code>, <code>regras-do-cupom-do-indicado</code>).</li>
+          <li>Cupons por pedido configuráveis por canal, padrão 1; mínimo calculado só nos itens elegíveis, sem frete (<code>cupons-por-pedido-configuravel</code>, <code>motor-de-promocoes-no-rock-mall</code>).</li>
+          <li>Avise-me dispara uma vez por volta de estoque (<code>favoritos-avise-me-e-vistos-no-piloto</code>).</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Código digitado que não é cupom do motor vai ao Indica Rock: respostas <code>vinculado</code>, <code>proprio_codigo</code>, <code>ja_indicado</code>, <code>rocker_na_lista</code>, <code>codigo_invalido</code>, <code>programa_desligado</code>. Indica Rock fora do ar: código não aceito agora, carrinho segue.</li>
+          <li>Estoque do cupom e uso por pessoa são reservados juntos no checkout e voltam em cancelamento ou expiração.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li>A diferença entre "atribuído" e "resgatado" no Meus Cupons não está definida, nem os textos de recusa. O push de cupom e de avise-me depende do mesmo endpoint novo do Atlas e da pendência <code>rotas-do-push-sem-navigate</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ E-MAILS DA RÉGUA ═════════════ -->
+<section class="board" aria-labelledby="b-regua">
+  <h2 class="board__title" id="b-regua">E-mails da régua transacional</h2>
+  <hr class="board__rule">
+  <p class="board__lead"><span class="wf-badge"><svg><use href="#i-pencil"/></svg>Ainda sem layout</span> Phase 10 ·
+    fluxo F26. Conteúdo e variáveis tirados dos exemplos em <code>referencia/layouts/emails/</code>. A operação da Rock
+    cola um HTML por fluxo e por canal; o <code>ll_emails</code> preenche os marcadores <code>:variavel</code>. Em
+    amarelo, cada variável.</p>
+  <div class="board__row">
+    <div class="screen">
+      <div class="mail" role="img" aria-label="Wireframe do e-mail de pedido com status, itens e frete">
+        <div class="mail__meta"><span>De: [Canal] Shop</span><span>Assunto: definido por fluxo no backoffice</span></div>
+        <div class="mail__head"><span class="var">:box_header_message</span></div>
+        <div class="mail__body">
+          <p>Olá, <span class="var">:client_name</span>.</p>
+          <p>Seu pedido <span class="var">:order_id</span> <span class="var">:description_status_message</span></p>
+          <p class="ph-small">Data do pedido <span class="var">:order_date</span> · Valor total com frete R$ <span class="var">:total_with_shipping</span> · Forma de pagamento <span class="var">:payment_method</span></p>
+          <p>Você juntou <span class="var">:points_earned</span> pontos.</p>
+          <div class="mail__loop"><span>:foreach items</span>
+            <div class="ph-row"><span><span class="var">:product_name</span> · <span class="var">:product_brand</span></span><span><span class="var">:product_count</span> × R$ <span class="var">:product_total</span></span></div>
+          <span>:endforeach</span></div>
+          <p class="ph-small">Frete desta compra: <span class="var">:delivery_days</span> dias úteis · R$ <span class="var">:delivery_value</span></p>
+          <p class="ph-small">Precisa de ajuda? Central de atendimento: <span class="var">:sac_email</span></p>
+        </div>
+      </div>
+      <p class="screen__cap"><b>pedido_pendente.</b> O mesmo corpo serve a vários fluxos de pedido, mudando o título e a frase de status.</p>
+    </div>
+    <div class="screen">
+      <div class="mail" role="img" aria-label="Wireframe do e-mail de pedido recebido aguardando Pix">
+        <div class="mail__meta"><span>De: [Canal] Shop</span><span>Assunto: definido por fluxo</span></div>
+        <div class="mail__head">Recebemos seu pedido!</div>
+        <div class="mail__body">
+          <p>Olá, <span class="var">:client_name</span>.</p>
+          <p>Seu pedido foi recebido. Realize o pagamento seguindo as instruções no app para garantir a sua compra.</p>
+          <p class="ph-small">Pedido <span class="var">:order_id</span> · Data <span class="var">:order_date</span></p>
+          <div class="mail__loop"><span>:foreach items</span>
+            <div class="ph-row"><span><span class="var">:product_name</span></span><span>R$ <span class="var">:product_total</span></span></div>
+          <span>:endforeach</span></div>
+          <p class="ph-small">Frete: <span class="var">:delivery_days</span> dias úteis · R$ <span class="var">:delivery_value</span></p>
+        </div>
+      </div>
+      <p class="screen__cap"><b>pedido_pix.</b> O exemplo não traz o código Pix nem a validade.</p>
+    </div>
+    <div class="screen">
+      <div class="mail" role="img" aria-label="Wireframe do e-mail de pontos confirmados">
+        <div class="mail__meta"><span>De: [Canal] Shop</span><span>Assunto: definido por fluxo</span></div>
+        <div class="mail__head">Confirmação de pontos!</div>
+        <div class="mail__body">
+          <p>Olá, <span class="var">:nome</span> → <span class="var">:client_name</span>.</p>
+          <p>Você recebeu <span class="var">:valor</span> pontos da sua compra. Os pontos do pedido <span class="var">:orderUuid</span> → <span class="var">:order_id</span> já estão na sua carteira.</p>
+          <p class="ph-small">As condições de acúmulo e resgate podem variar conforme a campanha e o parceiro.</p>
+        </div>
+      </div>
+      <p class="screen__cap"><b>pontos_confirmados.</b> Usa nomes fora do catálogo; a decisão manda ajustar ao colar.</p>
+    </div>
+    <div class="notes">
+      <div class="note note--rule">
+        <div class="note__head"><svg><use href="#i-book"/></svg>Regra de negócio</div>
+        <ul>
+          <li>Oito fluxos fixos no piloto: pedido criado, aprovado, saiu para entrega, entregue, pontos recebidos, cancelado, estorno feito e carrinho abandonado (<code>regua-transacional-envio-e-conteudo</code>).</li>
+          <li>Fluxo ativo envia push e e-mail; inativo não envia nada. Um envio por fluxo, evento e cliente (<code>regua-transacional-do-shop-no-backoffice</code>).</li>
+          <li>Catálogo fixo de variáveis por fluxo: <code>client_name</code>, <code>order_id</code>, <code>order_date</code>, <code>items</code> (<code>product_name</code>, <code>product_brand</code>, <code>product_count</code>, <code>product_total</code>), <code>delivery_value</code>, <code>delivery_days</code>, <code>total_with_shipping</code>, <code>payment_method</code>, <code>points_earned</code>, <code>sac_email</code> (<code>destinatario-e-variaveis-da-regua</code>).</li>
+          <li>Push pelo Atlas com <code>documentRef</code>; e-mail pelo <code>ll_emails</code> com o endereço buscado no perfil do Atlas na hora, sem guardar.</li>
+        </ul>
+      </div>
+      <div class="note note--behave">
+        <div class="note__head"><svg><use href="#i-nodes"/></svg>Comportamento</div>
+        <ul>
+          <li>Todo valor vai escapado em HTML (o <code>ll_emails</code> troca por <code>str_replace</code>, sem escape; nome de produto vem do seller).</li>
+          <li>Nome de variável não pode ser prefixo de outro nem coincidir com valor de CSS do HTML (<code>:center</code>, <code>:none</code>, <code>:collapse</code>).</li>
+          <li>Sem o endpoint novo do Atlas, o push da régua fica desligado e o e-mail segue. Fora de produção nada é enviado de verdade.</li>
+        </ul>
+      </div>
+      <div class="note note--risk">
+        <div class="note__head"><svg><use href="#i-alert"/></svg>Risco</div>
+        <ol>
+          <li><code>:box_header_message</code>, <code>:description_status_message</code> e <code>:valor</code> não estão no catálogo nem têm mapeamento; os exemplos também têm <code>:break</code>, <code>:separate</code> e <code>:Consolas</code>, valores de CSS fora da lista da decisão. Qual evento dispara cada fluxo e se os fluxos além do carrinho abandonado exigem opt-in não estão escritos.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page page--single">
+  <div class="prose">
+    <h2 style="border-top:0;margin-top:0;padding-top:0">Ainda sem layout</h2>
+    <p>Nenhuma tela do Rock Mall tem design. Os quadros acima mostram a estrutura que as decisões exigem; antes de cada
+      phase, a tela precisa de layout que respeite estas regras. O backoffice está em <a href="backoffice.html">Backoffice</a>.</p>
+    <div class="tbl-wrap">
+      <table class="tbl tbl--wrap">
+        <thead><tr><th>Tela</th><th>Regra que o layout precisa cumprir</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Início e feed</b></td><td>Composição pelo servidor; card sem oferta some ou avisa antes do clique.</td><td>4b, 8</td></tr>
+          <tr><td><b>Busca e filtros</b></td><td>Só o que o canal pode ver; facetas sem vazar outro canal.</td><td>7</td></tr>
+          <tr><td><b>Produto e indisponível</b></td><td>Oferta eleita e outros vendedores; indisponível com alternativas, nunca 404.</td><td>6, 8</td></tr>
+          <tr><td><b>Carrinho</b></td><td>Por seller, de/para de preço, indisponível com "trocar de vendedor".</td><td>9</td></tr>
+          <tr><td><b>Onboarding</b></td><td>Obrigatório e opcional separados; nada pré-marcado.</td><td>4c</td></tr>
+          <tr><td><b>Pagamento</b></td><td>Cartão tokenizado no navegador; estados vindos de evento; novo aceite se o preço mudou.</td><td>9, 9b</td></tr>
+          <tr><td><b>Pedidos</b></td><td>Status financeiro separado da etapa; pacote a pacote.</td><td>10</td></tr>
+          <tr><td><b>Cancelamento e devolução</b></td><td>Cancelar até o faturamento; depois, devolução conduzida pelo atendimento.</td><td>10c</td></tr>
+          <tr><td><b>Meus cupons, favoritos</b></td><td>Por pessoa e canal; indicação substitui boas-vindas.</td><td>8, 11c</td></tr>
+          <tr><td><b>Perfil</b></td><td>Alterar opt-in de comunicações; livro de endereços; "Sair do Shop". Sem quadro nesta página.</td><td>4c, 9</td></tr>
+          <tr><td><b>E-mails da régua</b></td><td>Um HTML por fluxo e canal, com as variáveis do catálogo.</td><td>10, 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+<!--FOOTER--><footer class="foot"><div class="foot__in"><span>Documentação gerada a partir de <code>.rock-pilot/</code> e <code>ROADMAP.md</code>, estado de 24/11/2026 (decisão mais recente lida).</span><span>Fonte de verdade: o repositório. Se este HTML divergir, vale o <code>.rock-pilot/</code>.</span></div></footer><!--/FOOTER-->
+</body>
+</html>

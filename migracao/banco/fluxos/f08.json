@@ -1,0 +1,22 @@
+{
+  "codigo": "F08",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "onboarding-de-conector-por-api trava o \"Pronto quando\" de cadastro da 5b. A tela depende da Phase 12 (backoffice-unificado, papeis-do-backoffice). sellers-do-encantech-shop. lacuna nome do cabeçalho de data da assinatura; corpo e resposta do PATCH; o contrato aceita conector manual, que seller-manual-fora-do-piloto tira do piloto; status da loja separado do seller não está modelado.",
+  "eventos": "Nenhum definido. Trilha de quem cadastrou e de quem mudou a lista.",
+  "gatilho": "Operador de alcance plataforma cadastra ou edita um seller no backoffice; a operação da Rock aprova e monta a lista de cada canal.",
+  "id": "f08",
+  "ordem": 8,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "POST /v1/sellers ou PATCH /v1/sellers/{id} no ll_produtos, com HMAC do corpo e Idempotency-Key igual ao id do pedido de cadastro. Credenciais do conector passam sem ser gravadas, logadas ou devolvidas.",
+    "Resposta 201 com sellerId, lojaId e o estado do conector (conectado ou pendente). Erros 400, 401, 409, 422.",
+    "O Rock Mall cria o espelho na hora, como novo, com os ids em referencia_externa; a loja já sai ligada ao hub em brands_hubs.",
+    "Aprovação global: novo → ativo ou pausado.",
+    "Por canal: incluir ou tirar o seller da lista do canal. Só o alcance plataforma faz isso."
+  ],
+  "phase": "5 (status), 5b (endpoints no LL), 7 (filtro na busca), 12 (telas).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Efeito imediato em vitrine, busca e feed. No carrinho, item de seller pausado ou tirado do canal fica \"indisponível\", com \"trocar de vendedor\". Pedido pago segue.",
+  "status": "pendente",
+  "titulo": "Cadastro de seller, aprovação e sellers por canal"
+}

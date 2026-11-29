@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Contrato aceita o tipo manual; não está dito se o formulário de cadastro oferece esse tipo.; O contrato ll-cadastro-de-seller.md aceita tipo manual.",
+  "data": "",
+  "estudo": "E02",
+  "id": "seller-manual-fora-do-piloto",
+  "onde": "produto/visao › Para quem; produto/backoffice › Sellers; tecnico/fluxos › F06, F08; tecnico/api › POST /v1/sellers",
+  "ordem": 42,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Só sellers com conector entram no piloto. Seller manual é espelhado mas não pode ser aprovado nem entrar em canal; não há tela de lançar nota ou rastreio pelo atendimento.",
+  "titulo": "Seller com conector manual fica fora do piloto"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "mkplace",
+  "nome": "MKPLACE (fornecedor atual)",
+  "notas": {
+    "busca": {
+      "hipotese": false,
+      "nivel": "forte",
+      "texto": "Busca rápida em catálogo grande (314 mil itens na demo)."
+    },
+    "escopo-config": {
+      "hipotese": false,
+      "nivel": "parcial",
+      "texto": "Admin bem avaliado, com 'propagar'."
+    },
+    "vitrine": {
+      "hipotese": false,
+      "nivel": "forte",
+      "texto": "Feed com cinco tipos de card e preço na hora."
+    }
+  },
+  "ordem": 8,
+  "resumo": "Shop atual em 11 apps e no Encantech Shop. Base da paridade.",
+  "rodada": 1,
+  "tipo": "fornecedor",
+  "url": ""
+}

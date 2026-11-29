@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Nenhum TTL tem valor; recusa de um seller antes do pago não tem tratamento descrito.",
+  "data": "",
+  "estudo": "E02",
+  "id": "reserva-de-estoque-no-pedido-pendente",
+  "onde": "tecnico/fluxos › F13; tecnico/pedido-e-dinheiro › Reserva de estoque",
+  "ordem": 96,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Reserva ao entrar em aguardando_pagamento, confirmada no pago, liberada em recusa, expiração ou cancelamento. A validade da reserva deve ser maior ou igual ao TTL do pagamento. Recusa de um seller cancela só o pedido dele.",
+  "titulo": "Estoque reservado no seller quando o grupo aguarda pagamento"
+}

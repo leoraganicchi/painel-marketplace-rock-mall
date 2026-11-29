@@ -1,0 +1,10 @@
+{
+  "id": "metricas-do-piloto",
+  "ordem": 11,
+  "origem": "Estudo 24/11",
+  "pergunta": "Quais métricas e limites decidem o go/no-go e o segundo canal?",
+  "quem": "Não dito; painel pelo time de dados",
+  "trava": [
+    "troca-aba"
+  ]
+}

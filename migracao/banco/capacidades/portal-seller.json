@@ -1,0 +1,33 @@
+{
+  "contexto": "",
+  "depende": [
+    "conciliacao"
+  ],
+  "descricao": "Pedidos do próprio seller e extrato de repasse, começando só leitura, com login próprio.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "esforco": {
+    "max": 10,
+    "min": 6
+  },
+  "habilitador": true,
+  "id": "portal-seller",
+  "lado": "admin",
+  "mercado": "Mercur e Vendure multivendor já trazem vendor portal.",
+  "modulo": "Sellers",
+  "ordem": 25,
+  "origem": "Estudo 24/11 · Próximas fases",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "problemas": [
+    "operacao-canal-a-canal"
+  ],
+  "recomendacao": {
+    "confianca": "media",
+    "fase": "depois",
+    "motivo": "Sellers chegam pelo LL e operam no conector; o portal é pré-requisito de Rock Ads."
+  },
+  "refs": [
+    "mercur",
+    "vendure"
+  ],
+  "titulo": "Portal do seller"
+}

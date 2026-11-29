@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "Regra de frete no arrependimento e defeito aguarda o jurídico, sem pendência registrada.",
+  "data": "",
+  "estudo": "E02",
+  "id": "devolucao-conduzida-pelo-atendimento-no-piloto",
+  "onde": "produto/backoffice › Pedidos e atendimento; produto/telas › Cancelamento e devolução; tecnico/fluxos › F19",
+  "ordem": 54,
+  "origem": "Estudo 24/11",
+  "quem": "atendimento da Rock",
+  "texto": "O atendimento aprova, combina a coleta com o seller e marca \"produto recebido\"; o estorno sai sozinho. Quando o conector não cancela, o atendimento cancela no seller em até 2 dias úteis, com alerta.",
+  "titulo": "Devolução é conduzida pelo atendimento da Rock; logística reversa fora do sistema"
+}

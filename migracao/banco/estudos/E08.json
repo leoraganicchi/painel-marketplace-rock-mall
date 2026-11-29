@@ -1,0 +1,18 @@
+{
+  "depende": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07"
+  ],
+  "entrega": "dados/decisoes.json → auditoria; dados/capacidades.json → recomendacao",
+  "id": "E08",
+  "modelo": "opus",
+  "objetivo": "Para cada decisão do estudo: aderente, divergente ou sem paralelo, com risco e recomendação. Atualizar recomendações de fase das capacidades.",
+  "ordem": 7,
+  "resultado": "",
+  "status": "ideia",
+  "titulo": "Auditoria do estudo contra o mercado"
+}

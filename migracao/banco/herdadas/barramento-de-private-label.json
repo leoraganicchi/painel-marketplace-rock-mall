@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Quem liquida e o repasse ao seller ficam em aberto.",
+  "data": "",
+  "estudo": "E02",
+  "id": "barramento-de-private-label",
+  "onde": "tecnico/fluxos › F14; tecnico/pendencias › Cartão Private Label",
+  "ordem": 99,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Operações: autorizar, capturar, cancelar, estornar parcial, consultar.",
+  "titulo": "Private Label por barramento único, com adaptadores DMCard e RPE"
+}

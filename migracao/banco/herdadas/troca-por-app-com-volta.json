@@ -1,0 +1,13 @@
+{
+  "area": "operacao",
+  "conflitos": "O critério de paridade e as métricas do go/no-go ainda são pendências.; Proposta ao comitê fala em piloto 'ao lado da MKPLACE'; a decisão diz 'a esclarecer'.",
+  "data": "",
+  "estudo": "E02",
+  "id": "troca-por-app-com-volta",
+  "onde": "produto/visao › O que não é, A jornada do piloto; tecnico/estrutura › SLOs e metas; tecnico/fluxos › F33",
+  "ordem": 53,
+  "origem": "Estudo 24/11",
+  "quem": "time do Atlas",
+  "texto": "A troca da aba é feita pelo time do Atlas (sdbox, DEV, PROD), com volta ensaiada em menos de 5 minutos, métricas acordadas antes e go/no-go assinado. A MKPLACE segue no ar nos outros apps até haver paridade. Go/no-go assinado por Matheus Gomes e pelo dono do canal piloto, após sdbox, DEV e PROD provados. O time do Atlas faz a troca; a volta é ensaiada em DEV. A MKPLACE segue nos outros apps e seus hubs no LL só desligam após a Phase 14. Pronto quando inclui o Indica Rock creditando Rokis de compra no Rock Mall.",
+  "titulo": "Troca da MKPLACE é negociada app por app, com volta imediata"
+}

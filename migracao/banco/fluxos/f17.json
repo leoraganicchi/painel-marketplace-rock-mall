@@ -1,0 +1,18 @@
+{
+  "codigo": "F17",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "Perguntas do contrato: quais conectores detalham itens do pacote além da VTEX; pacoteId estável sem id de pacote e sem NF; rastreio direto do ll_logisticas ou pelo ll_pedidos. lacuna o contrato ainda fala em montar shipments[].items[] do Order, revogado; \"pedido sem entregar no prazo\" não está na lista fechada de alertas. Risco aceito: webhook da Netshoes sem autenticação no LL.",
+  "eventos": "pacote.faturado, pacote.enviado, pacote.entregue, com pacoteId, nf (chave, série, número, emissão), transportadora, código e link de rastreio, itens e itensInferidos.",
+  "gatilho": "O conector do seller grava nota fiscal ou rastreio no LL.",
+  "id": "f17",
+  "ordem": 17,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "O LL publica o evento na gravação, pela outbox, e não pela SendTrackingHub. Proposta: rastreio direto do ll_logisticas."
+  ],
+  "phase": "10 (Rock Mall), 10b (LL).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "A etapa do pedido de seller é derivada dos pacotes e só avança: aguardando faturamento, parcialmente faturado, faturado, parcialmente enviado, enviado, parcialmente entregue, entregue. Campo ausente não apaga valor conhecido; entregue sem enviado é aceito. Erro de integração nunca vira status. Pedido sem faturar no prazo é alerta. entregue abre a contagem para liberar o acúmulo (F21).",
+  "status": "a confirmar",
+  "titulo": "Pacotes: faturado, enviado, entregue"
+}

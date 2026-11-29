@@ -1,0 +1,10 @@
+{
+  "entrega": "dados/problemas.json (evidência)",
+  "id": "E10",
+  "modelo": "humano",
+  "objetivo": "Entrevista com a operação: tempo por shop, tarefas repetidas, chamados de 'produto não aparece'. Valida os problemas de admin.",
+  "ordem": 9,
+  "resultado": "",
+  "status": "ideia",
+  "titulo": "Como a operação trabalha hoje na MKPLACE"
+}

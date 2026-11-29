@@ -1,0 +1,14 @@
+{
+  "descricao": "Sem carrinho, checkout, pagamento, conciliação e acompanhamento do pedido próprios, o Encantech Shop no Atlas não fecha uma venda sem a MKPLACE.",
+  "em": "2026-11-28T20:37:55.662Z",
+  "evidencia": "Criado para dar problema às soluções sem ligação; decisão D09.",
+  "id": "vender-ponta-a-ponta",
+  "impacto": 5,
+  "lado": "ambos",
+  "ordem": 100,
+  "origem": "Agente · refino do painel (D09)",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "status": "hipotese",
+  "titulo": "O piloto ainda não vende ponta a ponta",
+  "urgencia": 5
+}

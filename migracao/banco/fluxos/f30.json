@@ -1,0 +1,19 @@
+{
+  "codigo": "F30",
+  "em": "2026-11-28T22:20:00.000Z",
+  "emAberto": "lacuna cotacao-de-frete-direto-nos-integradores (16/11) migra as credenciais dos sellers para o Rock Mall; seller-cadastrado-no-ll (20/11) diz que o Rock Mall não guarda credencial nem fala com o integrador. Falta dizer como o motor cota sem credencial. \"Tempo limite curto\", \"divergência alta\" e validade da cotação sem número. Falha da cotação fora da lista fechada de alertas. Uso de credencial real precisa de aprovação.",
+  "eventos": "Nenhum de domínio. Métricas por integrador (latência, falha, uso da estimativa) e divergência estimativa × real por seller.",
+  "gatilho": "Checkout.",
+  "id": "f30",
+  "ordem": 30,
+  "origem": "Estudo 24/11 · fluxos.html",
+  "passos": [
+    "Uma chamada por seller com todos os itens, sellers em paralelo, tempo limite curto e circuit breaker por integrador. Adaptadores próprios de cotação, só leitura (VTEX, AnyMarket, Via Varejo, Netshoes, Magalu, PluggTo), todas as modalidades, cache compartilhado.",
+    "Falha (integrador fora, circuit breaker aberto, timeout): usa a estimativa da tabela quando confiável (célula com menos de 7 dias, mesma região e faixa, SKUs com dimensão real, seller sem divergência alta). Sem estimativa confiável, trava só os itens daquele seller, com mensagem clara."
+  ],
+  "phase": "6b (motor), 9 (checkout).",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg",
+  "resultado": "Cotação congelada (id e validade). Se mudou em relação à estimativa, o cliente aceita de novo antes de pagar. A tabela aprende com a cotação. O seller recebe o valor congelado pelo pedido no LL, sem recotar.",
+  "status": "decidido",
+  "titulo": "Cotação real de frete e fallback"
+}

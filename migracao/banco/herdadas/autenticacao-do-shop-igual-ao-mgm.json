@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "2026-11-16",
+  "estudo": "E02",
+  "id": "autenticacao-do-shop-igual-ao-mgm",
+  "onde": "tecnico/estrutura › Autenticação",
+  "ordem": 76,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Código próprio adaptado de rock-mgm-core-api, sem lib ou serviço compartilhado. Só esse módulo lê cookie e token; a Phase 4 prova isso com teste.",
+  "titulo": "Autenticação copia e adapta o código do Indica Rock, isolada em api/src/auth"
+}

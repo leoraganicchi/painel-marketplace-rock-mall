@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de API · Rock Mall</title>
+<meta name="description" content="Convenções, endpoints e mensagens SQS do Rock Mall como os contratos descrevem; onde o contrato não define rota ou campo, a lacuna fica marcada.">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="15" width="5" height="5" rx="1.2"/><rect x="16" y="15" width="5" height="5" rx="1.2"/><path d="M12 8v3.5M5.5 15v-1.5c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2V15"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m8 10 4 3 4-3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.5-2 1.5-1.5-1.5-1.5 1.5-2-1.5L6 20.5v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4c0 5.3-7.5 9.7-7.5 9.7Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5v8h14v-8M10 19.5v-4.5h4v4.5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 54 12"><g fill="#17161f"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/><rect x="44" y="2" width="9" height="8" rx="2"/></g></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+<!--HEADER--><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="topbar__in">
+  <a class="mark" href="../"><span class="mark__glyph"><svg><use href="#i-store"/></svg></span>Rock Mall</a>
+  <nav class="nav" aria-label="Documentação"><div class="nav__group"><span class="nav__label">Produto</span><a href="../produto/visao.html">Visão</a><a href="../produto/telas.html">Telas</a><a href="../produto/backoffice.html">Backoffice</a></div><div class="nav__group"><span class="nav__label">Técnico</span><a href="../tecnico/arquitetura.html">Arquitetura</a><a href="../tecnico/api.html" aria-current="page">API</a><a href="../tecnico/estrutura.html">Estrutura</a><a href="../tecnico/pedido-e-dinheiro.html">Pedido e dinheiro</a><a href="../tecnico/fluxos.html">Fluxos</a><a href="../tecnico/pendencias.html">Pendências</a></div></nav>
+</div></header><!--/HEADER-->
+<main id="conteudo">
+  <section class="board board--deep" aria-labelledby="t">
+    <h1 class="board__title" id="t">Proposta de API</h1>
+    <hr class="board__rule">
+    <p class="board__lead">O que entra e sai do Rock Mall, rota por rota e mensagem por mensagem, como está nos contratos de
+      <code>.rock-pilot/contexto/contratos/</code>. Tudo é <strong>proposta a confirmar</strong>, menos o partner handoff do
+      Atlas. Onde o contrato não define rota ou campo, a página não inventa: marca a <strong>lacuna</strong>.</p>
+  </section>
+
+  <div class="page">
+    <aside class="toc" aria-label="Nesta página">
+      <b>Nesta página</b>
+      <ol>
+        <li><a href="#convencoes">Convenções</a></li>
+        <li><a href="#vitrine">Vitrine, carrinho e checkout</a></li>
+        <li><a href="#login">Login pelo Atlas</a></li>
+        <li><a href="#ll-entrada">Entradas do LL</a></li>
+        <li><a href="#ll-saida">Saídas ao LL</a></li>
+        <li><a href="#atlas">Atlas: selo, perfil, push</a></li>
+        <li><a href="#email">E-mail da régua</a></li>
+        <li><a href="#sqs">Comandos e eventos SQS</a>
+          <ol>
+            <li><a href="#sqs-pagamento">Pagamento</a></li>
+            <li><a href="#sqs-pedido">Pedido do seller</a></li>
+            <li><a href="#sqs-carteiras">Carteiras</a></li>
+            <li><a href="#sqs-outros">Indicação e cadastro</a></li>
+          </ol>
+        </li>
+        <li><a href="#indica">Indica Rock síncrono</a></li>
+        <li><a href="#atendimento">Atendimento SmartNX</a></li>
+        <li><a href="#feed">API de ofertas para o feed</a></li>
+        <li><a href="#lake">Data lake</a></li>
+      </ol>
+    </aside>
+
+    <article class="prose">
+      <p class="lead">Estado de 24/11/2026, sem código. Cada bloco diz quem chama, o estado e o contrato de origem. A regra de
+        transporte (SQS ou HTTP), as garantias e o envelope estão em <a href="arquitetura.html#mensageria">Arquitetura e
+        mensageria</a>.</p>
+
+      <h2 id="convencoes">Convenções</h2>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--wrap">
+          <thead><tr><th>Regra</th><th>Como</th><th>Fonte</th></tr></thead>
+          <tbody>
+            <tr><td>Dinheiro</td><td>Sempre em centavos, inteiro. O LL manda reais em texto com duas casas no hub; o Rock Mall converte na entrada. Arredondamento explícito e testado.</td><td>Guardrails</td></tr>
+            <tr><td>Idempotência</td><td>Toda escrita tem chave: <code>Idempotency-Key</code> no HTTP, chave de negócio e <code>id</code> do envelope no SQS. Mesma chave e mesmo corpo devolvem a mesma resposta; mesma chave com corpo diferente, 409.</td><td><code>idempotencia-e-ordem-das-mensagens-sqs</code>, <code>ll-cadastro-de-seller.md</code></td></tr>
+            <tr><td>Assinatura</td><td>Webhook de entrada assinado: <code>t=&lt;unix&gt;,v1=&lt;hex de HMAC-SHA256(segredo, "&lt;t&gt;.&lt;corpo bruto&gt;")&gt;</code>, janela de ±300 s, dois <code>v1</code> aceitos durante a troca de segredo. Ou credencial servidor a servidor.</td><td>Guardrails, <code>ll-hub-rock-mall.md</code></td></tr>
+            <tr><td>Erros</td><td>Nada de 404 seco: produto que existiu responde "indisponível" com alternativas; sessão sem cadastro no canal responde <code>cadastro_pendente</code>. Mensagem de erro nunca leva dado pessoal.</td><td><code>nada-de-404-seco</code>, <code>onboarding-com-aceite-no-primeiro-acesso</code></td></tr>
+            <tr><td>Token</td><td>Nunca na URL. Só o código de uso único do partner handoff passa pela URL e sai com <code>replaceState</code> depois da troca.</td><td><code>login-pelo-partner-handoff-do-atlas</code></td></tr>
+            <tr><td>CPF</td><td>Nunca guardado nem logado. A pessoa é o <code>documentRef</code> v1 do Atlas. Única exceção: o corpo do <code>POST</code> da rota de atendimento da SmartNX, só em memória.</td><td><code>cpf-em-memoria-na-api-de-atendimento</code></td></tr>
+            <tr><td>Canal</td><td><code>canal_id</code> vem da sessão (vitrine) ou das claims do JWT (atendimento), nunca do corpo. O dono do carrinho e do pedido também vem só da sessão.</td><td><code>carrinho-no-servidor</code>, <code>smartnx-atendimento.md</code></td></tr>
+            <tr><td>Sessão</td><td>Sessão própria curta em cookie HttpOnly, renovada em silêncio por novo código do Atlas. Carrinho anônimo por cookie HttpOnly de dispositivo. Só <code>api/src/auth/**</code> lê cookie e token.</td><td><code>autenticacao-do-shop-igual-ao-mgm</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Duração da sessão "curta" não está definida. <span class="pill pill--warn">lacuna</span></p>
+
+      <h2 id="vitrine">Vitrine, carrinho e checkout</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--get">GET</span><span class="ep__path">/vitrine/config</span><span class="ep__who">vitrine · em cache no CDN</span></div>
+        <div class="ep__body">
+          <p>Na abertura, depois de resolver o canal pela origem. Devolve tema (tokens), variantes de componente, módulos,
+            provedor de login e versão (<code>vitrine-unica-por-configuracao</code>). Canal desconhecido ou inativo: 403
+            (Phase 3). Phase 4b. <span class="pill pill--ok">decidido</span> Sem contrato em <code>contratos/</code>.</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Grupos da resposta</span>
+<pre><code>{ <span class="k">"tema"</span>: …, <span class="k">"variantes"</span>: …, <span class="k">"modulos"</span>: …,
+  <span class="k">"provedorDeLogin"</span>: …, <span class="k">"versao"</span>: … }
+<span class="c">// nomes dos grupos como na decisão; schema não definido</span></code></pre></div>
+            <div><span class="ep__lbl">Respostas</span><div class="codes"><span>200 configuração</span><span>403 canal desconhecido ou inativo</span></div>
+              <p><span class="pill pill--warn">lacuna</span> schema dos campos não definido.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--put">SEM ROTA</span><span class="ep__path">carrinho: adicionar, alterar, ler</span><span class="ep__who">vitrine</span></div>
+        <div class="ep__body">
+          <p>Decisão <code>carrinho-no-servidor</code>: carrinho por pessoa e canal; item = oferta com quantidade absoluta;
+            chave única por carrinho e oferta; operação idempotente; dono só da sessão, nunca do corpo. Limites por canal
+            (padrão 10 unidades da mesma oferta). A leitura compara preço guardado com o vivo (de/para), marca indisponível
+            sem apagar e traz totais por seller com frete estimado e promoções do motor. Phase 9.
+            <span class="pill pill--warn">lacuna: rota/campos não definidos</span></p>
+        </div>
+      </div>
+
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--put">SEM ROTA</span><span class="ep__path">checkout</span><span class="ep__who">vitrine</span></div>
+        <div class="ep__body">
+          <p>Decisão <code>pagamento-por-eventos-no-sqs</code>: grava numa transação o grupo de pedido (um pedido por seller),
+            a reserva do cupom, o rateio por item, <code>split_percent</code> e recebedor congelados, e na outbox
+            <code>pagamento.solicitar</code> e <code>pedido_seller.reservar</code>. Responde <b>202</b> com o grupo em
+            <code>aguardando_pagamento</code>. Idempotente por carrinho; preço mudado exige novo aceite. O front só
+            acompanha o status, nunca confirma pagamento. Cartão tokenizado no navegador com a chave pública da Pagar.me; o
+            número nunca passa pelo Rock Mall (<code>tela-de-pagamento-na-vitrine</code>). Phase 9.
+            <span class="pill pill--warn">lacuna: rota/campos não definidos</span></p>
+          <div class="codes"><span>202 grupo em aguardando_pagamento</span></div>
+        </div>
+      </div>
+
+      <h2 id="login">Login pelo Atlas</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/api/partner-login-codes/exchange</span><span class="ep__who">API do Rock Mall → Core do Atlas</span></div>
+        <div class="ep__body">
+          <p>Troca o código de uso único (cerca de 60 s) que a vitrine pegou com <code>auth.getHandoffCode</code> pela ponte v1.
+            O Rock Mall valida o <code>identityToken</code> HS256 (<code>iss</code>, <code>aud</code>, <code>exp</code>,
+            <code>jti</code> único) e abre a sessão própria com <code>sub</code> = <code>documentRef</code>. Código reutilizado,
+            vencido ou de outro canal é recusado. Phase 4. <span class="pill pill--ok">confirmado 03/11/2026</span> Contrato do
+            Atlas, cópia viva no Indica Rock (<code>atlas-bridge.md</code>). Registro do Rock Mall no alvo <code>shop</code>:
+            <a href="pendencias.html#p-alvo-shop-no-atlas"><code>alvo-shop-no-atlas</code></a>
+            <span class="pill pill--warn">pendente</span>.</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Requisição</span>
+<pre><code>POST /api/partner-login-codes/exchange
+x-partner-key: &lt;chave do alvo shop&gt;
+
+{ <span class="k">"code"</span>: <span class="s">"…"</span> }</code></pre></div>
+            <div><span class="ep__lbl">200</span>
+<pre><code>{ <span class="k">"identityToken"</span>: <span class="s">"…"</span>, <span class="k">"customerId"</span>: <span class="s">"…"</span>,
+  <span class="k">"idvarejista"</span>: <span class="s">"…"</span>, <span class="k">"target"</span>: <span class="s">"shop"</span>,
+  <span class="k">"expiresAt"</span>: <span class="s">"…"</span> }
+<span class="c">// token: iss=atlas-core, sub, aud, idvarejista,</span>
+<span class="c">// token_type=partner_identity, exp=iat+300, jti,</span>
+<span class="c">// document_ref=v1.&lt;base64url&gt;</span></code></pre></div>
+          </div>
+          <div class="codes"><span>200</span><span>401 código ou chave inválidos</span></div>
+        </div>
+      </div>
+
+      <h2 id="ll-entrada">Entradas do LL</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/integracoes/ll/preco-estoque</span><span class="ep__who">LL (ll_produtos, rotina de 3 min) → Rock Mall</span></div>
+        <div class="ep__body">
+          <p>Lote de preço e estoque do hub <code>rock-mall</code> (<code>preco-e-estoque-pelo-hub-do-ll</code>,
+            <code>todo-produto-vendavel-no-hub-rock-mall</code>). Idempotente pelo <code>syncId</code>; não aplica mudança mais
+            antiga que a última aplicada; ignora sellers fora dos canais. Lote de até 500 itens (premissa). Phases 5 e 5b.
+            <span class="pill pill--info">a confirmar</span> <code>ll-hub-rock-mall.md</code></p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Requisição</span>
+<pre><code>POST /integracoes/ll/preco-estoque
+content-type: application/json
+x-rockmall-assinatura: t=&lt;unix&gt;,v1=&lt;hex&gt;
+
+{ <span class="k">"itens"</span>: [ {
+  <span class="k">"syncId"</span>: <span class="s">"uuid da linha em product_channel_sync"</span>,
+  <span class="k">"productUuid"</span>: <span class="s">"SKU do LL"</span>,
+  <span class="k">"externalSku"</span>: <span class="s">"RCK-…"</span>,        <span class="c">// opcional</span>
+  <span class="k">"partner"</span>: <span class="s">"…"</span>,                <span class="c">// opcional</span>
+  <span class="k">"estoque"</span>: 12,                  <span class="c">// inteiro, 0 em diante</span>
+  <span class="k">"preco"</span>: <span class="s">"199.90"</span>,            <span class="c">// reais em texto</span>
+  <span class="k">"precoBase"</span>: null,              <span class="c">// pode ser null</span>
+  <span class="k">"alteradoEm"</span>: <span class="s">"2026-11-24T10:00:00-03:00"</span>
+} ] }</code></pre></div>
+            <div><span class="ep__lbl">200, mesmo com recusa de item</span>
+<pre><code>{ <span class="k">"aplicados"</span>: [<span class="s">"syncId"</span>],
+  <span class="k">"ignorados"</span>: [<span class="s">"syncId"</span>],
+  <span class="k">"recusados"</span>: { <span class="k">"&lt;syncId&gt;"</span>: <span class="s">"&lt;motivo&gt;"</span> } }</code></pre>
+              <span class="ep__lbl">Erros</span>
+<pre><code>401 { <span class="k">"erro"</span>: <span class="s">"assinatura_invalida"</span> }
+400 { <span class="k">"erro"</span>: <span class="s">"requisicao_invalida"</span> }</code></pre></div>
+          </div>
+          <p><code>ignorados</code> = já aplicado, fora da curadoria ou <code>alteradoEm</code> mais antigo: o LL marca
+            <code>SUCCESS</code>. <code>recusados</code>: o LL marca só esses como <code>ERROR</code>. 401, 400, 5xx ou timeout:
+            o lote todo vira <code>ERROR</code>, e a busca diária corrige. Em aberto: se <code>ERROR</code> volta a
+            <code>PENDING</code>, URL e segredo por ambiente. <span class="pill pill--warn">lacuna</span></p>
+        </div>
+      </div>
+
+      <h2 id="ll-saida">Saídas ao LL</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/v1/sellers</span><span class="ep__who">backoffice do Rock Mall → LL (ll_produtos)</span></div>
+        <div class="ep__body">
+          <p>Cadastro de seller novo pela operação da Rock (só alcance <code>plataforma</code>). Endpoint novo na API de
+            produtos (<code>cadastro-de-seller-pelo-backoffice-no-ll</code>, <code>endpoint-de-seller-na-api-de-produtos</code>).
+            Credenciais do conector passam sem gravar, sem logar e sem voltar na resposta. Loja criada já ligada ao hub
+            <code>rock-mall</code>; o Rock Mall cria o espelho como <code>novo</code> na hora. Phases 5b e 12.
+            <span class="pill pill--info">a confirmar</span> <code>ll-cadastro-de-seller.md</code></p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Requisição</span>
+<pre><code>POST /v1/sellers
+Idempotency-Key: &lt;id do pedido de cadastro&gt;
+&lt;assinatura HMAC do corpo + cabeçalho de data&gt;
+
+<span class="c">// campos descritos sem nome formal:</span>
+<span class="c">// seller: nome, documento da empresa (CNPJ)</span>
+<span class="c">// loja: label, logos (URL), sold_delivered</span>
+<span class="c">// conector: tipo (vtex, anymarket, pluggto…)</span>
+<span class="c">//   e credenciais do tipo</span></code></pre></div>
+            <div><span class="ep__lbl">201</span>
+<pre><code>{ <span class="k">"sellerId"</span>: <span class="s">"sellers.uuid"</span>,
+  <span class="k">"lojaId"</span>: <span class="s">"brand.uuid"</span>,
+  <span class="c">// estado do conector: conectado | pendente</span> }</code></pre></div>
+          </div>
+          <div class="codes"><span>201</span><span>400 campo inválido</span><span>401 assinatura</span><span>409 chave repetida com corpo diferente ou loja com o mesmo nome</span><span>422 credencial recusada pelo integrador, sem ecoar</span></div>
+          <p><span class="pill pill--warn">lacuna</span> nomes dos campos do corpo, nome do cabeçalho de data e assinatura,
+            nome do campo de estado do conector; campos por conector e síncrono × <code>pendente</code> em
+            <a href="pendencias.html#p-onboarding-de-conector-por-api"><code>onboarding-de-conector-por-api</code></a>. Split e
+            frete da loja não entram (ficam no admin do LL). O contrato aceita tipo <code>manual</code>, mas
+            <code>seller-manual-fora-do-piloto</code> não deixa aprová-lo.</p>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--put">PATCH</span><span class="ep__path">/v1/sellers/{id}</span><span class="ep__who">backoffice do Rock Mall → LL (ll_produtos)</span></div>
+        <div class="ep__body">
+          <p>Edição de seller e loja: nome, logos, credencial nova do conector. Mesma autenticação e idempotência do
+            <code>POST</code>. <span class="pill pill--info">a confirmar</span> <code>ll-cadastro-de-seller.md</code>
+            <span class="pill pill--warn">lacuna</span> corpo e resposta não definidos.</p>
+        </div>
+      </div>
+
+      <h2 id="atlas">Atlas: selo, perfil, push</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/api/partner-identities/seal</span><span class="ep__who">API do Rock Mall → Core do Atlas, no checkout</span></div>
+        <div class="ep__body">
+          <p>Selo do documento do comprador para cada destinatário (<code>documento-selado-pelo-atlas</code>). O Rock Mall não
+            decifra, não loga o conteúdo e não tem chave privada; o selo vai opaco em <code>pagamento.solicitar</code> e
+            <code>pedido_seller.reservar</code>. Nome da rota a confirmar. Phase 9.
+            <span class="pill pill--info">a confirmar</span> <code>atlas-selo-do-documento.md</code></p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Requisição</span>
+<pre><code>x-partner-key: &lt;chave do alvo shop&gt;
+
+{ <span class="k">"documentRef"</span>: <span class="s">"v1…"</span>,
+  <span class="k">"idVarejista"</span>: <span class="s">"…"</span>,
+  <span class="k">"grupoPedidoId"</span>: <span class="s">"uuid"</span>,
+  <span class="k">"destinatarios"</span>: [<span class="s">"ll"</span>, <span class="s">"pagamento"</span>],
+  <span class="k">"campos"</span>: [<span class="s">"documento"</span>],
+  <span class="k">"validadeSegundos"</span>: 7200 }</code></pre></div>
+            <div><span class="ep__lbl">200</span>
+<pre><code>{ <span class="k">"selos"</span>: { <span class="k">"ll"</span>: <span class="s">"&lt;JWE compacto&gt;"</span>,
+             <span class="k">"pagamento"</span>: <span class="s">"&lt;JWE compacto&gt;"</span> },
+  <span class="k">"expiraEm"</span>: <span class="s">"…"</span> }</code></pre></div>
+          </div>
+          <div class="codes"><span>200</span><span>401 credencial</span><span>404 documentRef desconhecido para o canal</span><span>422 destinatário não registrado ou campo não permitido</span></div>
+          <p>Grafia do <code>documentRef</code>: o exemplo do contrato usa <code>"v1:…"</code>; o token do Atlas traz
+            <code>v1.&lt;base64url&gt;</code>. <span class="pill pill--warn">lacuna</span></p>
+        </div>
+      </div>
+
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/partner-profiles/resolve</span><span class="ep__who">API do Rock Mall → Core do Atlas, depois do aceite</span></div>
+        <div class="ep__body">
+          <p>Perfil do cliente para preencher livro de endereços e contato (<code>perfil-do-atlas-para-o-shop</code>,
+            <code>dados-do-superapp-no-shop</code>). Nome da rota a combinar. Sem o contrato, a pessoa digita. Phases 4c e 9.
+            <span class="pill pill--info">a confirmar</span> <code>atlas-perfil-e-loja-para-o-shop.md</code></p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Requisição</span>
+<pre><code>x-partner-key: &lt;chave do alvo shop&gt;
+
+{ <span class="k">"documentRef"</span>: <span class="s">"…"</span>, <span class="k">"idvarejista"</span>: <span class="s">"…"</span> }</code></pre></div>
+            <div><span class="ep__lbl">200 (cada campo opcional)</span>
+<pre><code>{ <span class="k">"nome"</span>: <span class="s">"…"</span>, <span class="k">"email"</span>: <span class="s">"…"</span>, <span class="k">"telefone"</span>: <span class="s">"…"</span>,
+  <span class="k">"endereco"</span>: { <span class="k">"cep"</span>, <span class="k">"logradouro"</span>, <span class="k">"numero"</span>,
+    <span class="k">"complemento"</span>, <span class="k">"bairro"</span>, <span class="k">"cidade"</span>, <span class="k">"uf"</span> } }</code></pre></div>
+          </div>
+          <div class="codes"><span>200</span><span>404 documentRef desconhecido no canal (proposto)</span></div>
+          <p>O contrato diz que os dados vão para o cadastro do cliente; <code>destinatario-e-variaveis-da-regua</code> diz que o
+            e-mail vem do perfil na hora e não é guardado. Quais campos persistir não está decidido.
+            <span class="pill pill--warn">lacuna</span></p>
+        </div>
+      </div>
+
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--put">SEM ROTA</span><span class="ep__path">push da régua (endpoint novo)</span><span class="ep__who">API do Rock Mall → Atlas → mensageria do CRM</span></div>
+        <div class="ep__body">
+          <p>O Rock Mall manda <code>documentRef</code>, título, texto, deeplink e id do envio; o Atlas acha o CPF e chama
+            <code>POST /ativacao/v1/mensageria</code> com o id em <code>extra.idorigem</code>, deduplicando por ele. O Rock Mall
+            nunca vê CPF nem token do aparelho. Enquanto o endpoint não existir, o push da régua fica desligado e o e-mail
+            segue (<code>destinatario-e-variaveis-da-regua</code>). Vale também para o carrinho abandonado. Phase 10.
+            <span class="pill pill--info">a confirmar</span> <code>carrinho-abandonado.md</code>
+            <span class="pill pill--warn">lacuna</span> rota, formato, dedup pelo id e validade do item na caixa não definidos.
+            O deeplink depende de <a href="pendencias.html#p-rotas-do-push-sem-navigate"><code>rotas-do-push-sem-navigate</code></a>.</p>
+        </div>
+      </div>
+
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">CPF → documentRef</span><span class="ep__who">API de atendimento → Core do Atlas</span></div>
+        <div class="ep__body">
+          <p>Troca usada só pela rota de atendimento da SmartNX. Candidato: <code>POST /api/partner-identities/resolve</code>,
+            que hoje existe no Atlas mas recebe <code>{customerId, idvarejista}</code> e devolve <code>{documentRef}</code>; não
+            recebe CPF. <span class="pill pill--info">a confirmar</span> <code>smartnx-atendimento.md</code>
+            <span class="pill pill--warn">lacuna</span> endpoint e credencial não definidos.</p>
+        </div>
+      </div>
+
+      <h2 id="email">E-mail da régua</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/sent-emails/send</span><span class="ep__who">Rock Mall → LL (ll_emails)</span></div>
+        <div class="ep__body">
+          <p>Decisão <code>regua-transacional-envio-e-conteudo</code> (24/11). O endpoint não recebe HTML: preenche um template
+            guardado no <code>ll_emails</code> (<code>email_templates</code>, por <code>channel</code>, <code>type</code> e
+            <code>email_type</code>) com os valores de <code>body</code> (marcadores <code>:chave</code> e laços
+            <code>:foreach lista … :endforeach</code>). O HTML colado no backoffice é gravado pela API de templates
+            (<code>/email-template/create</code> e <code>/update</code>), com cópia versionada no Rock Mall. Um HTML por canal,
+            por fluxo. Phase 10. <span class="pill pill--ok">decidido</span> Sem arquivo em <code>contratos/</code>.</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Campos citados na decisão</span>
+<pre><code><span class="k">subject</span>       assunto, por envio
+<span class="k">from_email</span>    remetente, por envio
+<span class="k">from_name</span>     remetente, por envio
+<span class="k">body</span>          valores das variáveis do fluxo
+<span class="k">callback</span>      confirma o envio
+<span class="k">callback_data</span> dado devolvido no callback
+<span class="c">// template escolhido por channel, type, email_type</span></code></pre></div>
+            <div><span class="ep__lbl">Variáveis do catálogo</span>
+<pre><code>client_name, order_id, order_date,
+items { product_name, product_brand,
+        product_count, product_total },
+delivery_value, delivery_days,
+total_with_shipping, payment_method,
+points_earned, sac_email</code></pre></div>
+          </div>
+          <p>O <code>ll_emails</code> não tem idempotência: a dedup é do Rock Mall, um envio por (fluxo, evento, cliente). A
+            troca é um <code>str_replace</code> sem escape: todo valor vai escapado em HTML. Nome de variável não pode ser
+            prefixo de outro nem valor de CSS do HTML (<code>:center</code>, <code>:none</code>, <code>:collapse</code>). O
+            endereço vem do perfil do Atlas na hora. A validação do endpoint, lida no código do <code>ll_emails</code>
+            (<code>SentEmailController.php:57-69</code>, citado pela decisão), pede também <code>channel</code>,
+            <code>type</code> e <code>email_type</code> (que escolhem o template), <code>recipient_email</code> e
+            <code>recipient_name</code>; <code>body</code> é obrigatório e <code>callback</code> é opcional. Responde 200 e
+            enfileira o envio (fila <code>sent_email</code>). <span class="pill pill--info">a confirmar</span> sem contrato
+            escrito em <code>contratos/</code>.</p>
+        </div>
+      </div>
+
+      <h2 id="sqs">Comandos e eventos SQS</h2>
+      <p>Todos com o envelope de <a href="arquitetura.html#envelope">Arquitetura</a>; aqui só os <code>dados</code>. Chave de
+        negócio e escopo da <code>versao</code> estão em <a href="arquitetura.html#chaves">Chaves de negócio</a>.</p>
+
+      <h3 id="sqs-pagamento">Pagamento</h3>
+      <p>Rock Mall ↔ módulo de pagamento da Phase 9b (depois, o time de pagamento). Filas <code>rock-mall-para-pagamento</code>
+        e <code>pagamento-para-rock-mall</code>, cada uma com DLQ. Phases 9 e 9b. <span class="pill pill--info">a confirmar</span>
+        <code>checkout-handoff.md</code></p>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">CMD</span><span class="ep__path">pagamento.solicitar</span><span class="ep__who">Rock Mall publica</span></div>
+        <div class="ep__body">
+          <p><code>dados</code> como escritos: total em dinheiro em centavos (já sem a parte paga com benefícios, reservada
+            antes); um item por pedido de seller (<code>pedidoSellerId</code>, seller, valor, frete, desconto e quem paga);
+            cupom; meio escolhido e referência da sessão de pagamento; comprador (<code>documentRef</code> e selo JWE);
+            <code>expiraEm</code>. Chave: <code>grupoPedidoId</code> + operação.</p>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">CMD</span><span class="ep__path">pagamento.cancelar · pagamento.estornar</span><span class="ep__who">Rock Mall publica</span></div>
+        <div class="ep__body">
+          <p><code>cancelar</code>: antes do pagamento (expirou do nosso lado, todos os sellers recusaram a reserva); campos
+            não listados. <code>estornar</code>: por pedido de seller, <code>pedidoSellerId</code>, valor e motivo (estorno
+            parcial da cobrança única). <span class="pill pill--warn">lacuna</span> a chave de <code>estornar</code> exige
+            <code>solicitacaoId</code>, que não está nos <code>dados</code>.</p>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">EVT</span><span class="ep__path">pagamento.*</span><span class="ep__who">módulo de pagamento publica</span></div>
+        <div class="ep__body">
+          <div class="tbl-wrap">
+            <table class="tbl tbl--wrap">
+              <thead><tr><th>Tipo</th><th>Efeito no Rock Mall</th></tr></thead>
+              <tbody>
+                <tr><td><code>pagamento.pendente</code></td><td>segue <code>aguardando_pagamento</code> (revisão manual do antifraude; PIX gerado, com QR e validade)</td></tr>
+                <tr><td><code>pagamento.pago</code></td><td><code>pago</code>: confirma reservas no LL e de benefícios, provisiona acúmulo, eventos para a régua</td></tr>
+                <tr><td><code>pagamento.recusado</code></td><td><code>recusado</code>: cancela reservas, devolve cupom</td></tr>
+                <tr><td><code>pagamento.expirado</code></td><td><code>expirado</code>: idem</td></tr>
+                <tr><td><code>pagamento.estornado</code></td><td>estorno total ou por pedido de seller confirmado</td></tr>
+                <tr><td><code>pagamento.chargeback</code></td><td>abre tratamento; nunca regride a etapa sozinho</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span class="pill pill--warn">lacuna</span> campos de <code>dados</code> dos eventos não especificados (valor
+            estornado, meio, id da cobrança, motivo da recusa, QR do PIX). Evento desconhecido vai para a DLQ.</p>
+        </div>
+      </div>
+
+      <h3 id="sqs-pedido">Pedido do seller</h3>
+      <p>Rock Mall ↔ <code>ll_pedidos</code>, entrada nova só do Rock Mall; o <code>buildOrder</code> fica para a MKPLACE.
+        Filas <code>rock-mall-para-ll-pedidos</code> e <code>ll-pedidos-para-rock-mall</code>. Phases 9, 10 e 10b.
+        <span class="pill pill--info">a confirmar</span> <code>ll-pedido-do-seller.md</code></p>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">CMD</span><span class="ep__path">pedido_seller.*</span><span class="ep__who">Rock Mall publica</span></div>
+        <div class="ep__body">
+          <div class="tbl-wrap">
+            <table class="tbl tbl--wrap">
+              <thead><tr><th>Tipo</th><th>Quando</th><th><code>dados</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>pedido_seller.reservar</code></td><td>grupo entra em <code>aguardando_pagamento</code></td><td>seller; itens (<code>external_sku</code>, quantidade, preço unitário); frete da cotação congelada (valor, modalidade, id do serviço no integrador, prazo; o LL não recota); endereço de entrega; <code>reservaValidaAte</code>; comprador (<code>documentRef</code> e selo JWE)</td></tr>
+                <tr><td><code>pedido_seller.confirmar</code></td><td>grupo <code>pago</code></td><td>nada além do envelope</td></tr>
+                <tr><td><code>pedido_seller.cancelar</code></td><td><code>recusado</code>, <code>expirado</code>, <code>cancelado</code> ou solicitação depois do pago</td><td><code>solicitacaoId</code>, <code>motivo</code>, <code>origem</code>, itens (<code>external_sku</code>, quantidade); sem itens = pedido de seller inteiro</td></tr>
+                <tr><td><code>pedido_seller.cancelamento_confirmado_manualmente</code></td><td>atendimento cancelou no seller e confirmou no backoffice</td><td><code>solicitacaoId</code>, quem confirmou</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">EVT</span><span class="ep__path">pedido_seller.* · pacote.*</span><span class="ep__who">LL publica</span></div>
+        <div class="ep__body">
+          <p>Pedido: <code>reservado</code> (com <code>reservaValidaAte</code> efetiva), <code>recusado_pelo_seller</code>,
+            <code>reserva_expirada</code>, <code>confirmado</code>, <code>cancelado</code> (com <code>solicitacaoId</code> e
+            itens), <code>cancelamento_manual_necessario</code>, <code>cancelado_pelo_seller</code> (itens). Pacote:
+            <code>pacote.faturado</code>, <code>pacote.enviado</code>, <code>pacote.entregue</code>, publicados na gravação
+            (<code>rastreio-por-pacote-e-item</code>).</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl"><code>dados</code> de todo <code>pacote.*</code> (exato)</span>
+<pre><code>{
+  <span class="k">"pacoteId"</span>: <span class="s">"uuid estável gerado pelo LL"</span>,
+  <span class="k">"nf"</span>: { <span class="k">"chave"</span>: <span class="s">"44 dígitos"</span>, <span class="k">"serie"</span>: <span class="s">"1"</span>,
+          <span class="k">"numero"</span>: <span class="s">"12345"</span>, <span class="k">"emitidaEm"</span>: <span class="s">"2026-11-14T10:00:00Z"</span> },
+  <span class="k">"transportadora"</span>: <span class="s">"…"</span>,
+  <span class="k">"codigoRastreio"</span>: <span class="s">"…"</span>,
+  <span class="k">"urlRastreio"</span>: <span class="s">"…"</span>,
+  <span class="k">"enviadoEm"</span>: null,
+  <span class="k">"entregueEm"</span>: null,
+  <span class="k">"itens"</span>: [{ <span class="k">"externalSku"</span>: <span class="s">"RCK-…"</span>, <span class="k">"quantidade"</span>: 1 }],
+  <span class="k">"itensInferidos"</span>: false
+}</code></pre></div>
+            <div><span class="ep__lbl">Regras</span>
+              <p>Campo ausente não apaga valor publicado. Etapa só avança; <code>entregue</code> sem <code>enviado</code>
+                completa a lacuna. Conector sem detalhe de itens: o pacote leva todos e <code>itensInferidos</code>. Erro de
+                integração nunca vira evento. Cancelamento só onde o conector tem a capacidade; PluggTo e Manual respondem
+                <code>cancelamento_manual_necessario</code>, nunca sucesso.</p>
+              <p><span class="pill pill--warn">lacuna</span> <code>dados</code> dos eventos de pedido além dos citados não
+                definidos.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 id="sqs-carteiras">Carteiras</h3>
+      <p>Rock Mall ↔ hub <code>ll_processamento_canais</code>, que tem um adaptador por dono (STIX, Safra FIS, Ambev, Rokiz).
+        Filas <code>rock-mall-para-carteiras</code> e <code>carteiras-para-rock-mall</code>; envelope com <code>programa</code>.
+        Unidades inteiras, valores em centavos. Phases 11 e 11b. <span class="pill pill--info">a confirmar</span>
+        <code>carteira-de-beneficios.md</code></p>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">CMD</span><span class="ep__path">resgate.* · acumulo.*</span><span class="ep__who">Rock Mall publica</span></div>
+        <div class="ep__body">
+          <div class="tbl-wrap">
+            <table class="tbl tbl--wrap">
+              <thead><tr><th>Tipo</th><th>Quando</th><th><code>dados</code></th><th>Chave</th></tr></thead>
+              <tbody>
+                <tr><td><code>resgate.reservar</code></td><td>grupo em <code>aguardando_pagamento</code></td><td>unidades, valor em centavos, <code>reservaValidaAte</code>, rateio por item</td><td><code>pedidoSellerId</code> + <code>programa</code> + operação</td></tr>
+                <tr><td><code>resgate.confirmar</code></td><td>grupo <code>pago</code></td><td>nada além do envelope</td><td><code>pedidoSellerId</code> + <code>programa</code> + operação</td></tr>
+                <tr><td><code>resgate.devolver</code></td><td>recusado, expirado, cancelado ou estorno de item</td><td>itens e unidades a devolver (parcial permitido)</td><td>+ <code>solicitacaoId</code></td></tr>
+                <tr><td><code>acumulo.provisionar</code></td><td>grupo <code>pago</code></td><td>por item: <code>itemId</code>, <code>externalSku</code>, base em centavos (sem frete), unidades, <code>liberaEm</code></td><td>+ <code>itemId</code> + operação</td></tr>
+                <tr><td><code>acumulo.liberar</code></td><td>entregue + N dias do programa</td><td>itens</td><td>+ <code>itemId</code> + operação</td></tr>
+                <tr><td><code>acumulo.estornar</code></td><td>cancelamento ou devolução de item</td><td>itens e unidades</td><td>+ <code>itemId</code> + <code>solicitacaoId</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">EVT</span><span class="ep__path">resgate.* · acumulo.*</span><span class="ep__who">hub de carteiras publica</span></div>
+        <div class="ep__body">
+          <p><code>resgate.reservado</code>, <code>resgate.recusado</code> (saldo insuficiente ou parceiro recusou),
+            <code>resgate.confirmado</code>, <code>resgate.devolvido</code>, <code>acumulo.provisionado</code>,
+            <code>acumulo.liberado</code>, <code>acumulo.estornado</code>. Erro técnico do parceiro é retentativa, não vira
+            evento. Em canal com Indica Rock, o Rock Mall sempre manda o acúmulo do Rokiz, mesmo com ganho 0, e o Indica Rock
+            credita comprador e indicador (<code>indicacao-pelo-acumulo-do-hub</code>).</p>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--get">GET</span><span class="ep__path">saldo da carteira</span><span class="ep__who">Rock Mall → hub de carteiras</span></div>
+        <div class="ep__body">
+          <p>Consulta síncrona, servidor a servidor, por programa e comprador (<code>documentRef</code> + selo JWE para o LL).
+            Responde saldo em unidades inteiras, cotação vigente e capacidades ligadas (<code>reservaNativa</code>,
+            <code>devolucaoParcial</code>, <code>estornoDeProvisao</code>). Hub fora: saldo e ganho previsto somem, a compra em
+            dinheiro segue. <span class="pill pill--info">a confirmar</span> <span class="pill pill--warn">lacuna</span> rota não
+            definida.</p>
+        </div>
+      </div>
+
+      <h3 id="sqs-outros">Indicação e cadastro</h3>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">EVT</span><span class="ep__path">indicacao.vinculada</span><span class="ep__who">Indica Rock publica</span></div>
+        <div class="ep__body">
+          <p>Pessoa entrou pelo link de convite e o Indica Rock fez o vínculo. Campos: <code>varejistaId</code>,
+            <code>indicacaoId</code>, pessoa (<code>documentRef</code>, nunca CPF) e quando. O motor de promoções cria o cupom do
+            indicado no Meus Cupons, idempotente por <code>indicacaoId</code>. Phase 11c.
+            <span class="pill pill--info">a confirmar</span> <code>indica-rock-cupom-de-indicacao.md</code>
+            <span class="pill pill--warn">lacuna</span> nome da fila não definido.</p>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">EVT</span><span class="ep__path">cliente.cadastrado</span><span class="ep__who">Rock Mall publica (outbox)</span></div>
+        <div class="ep__body">
+          <p>Publicado no aceite do primeiro acesso ao Shop daquele canal; idempotente (aceitar duas vezes não gera dois
+            eventos). Dispara o cupom de boas-vindas (<code>onboarding-com-aceite-no-primeiro-acesso</code>,
+            <code>cupom-de-boas-vindas</code>). Phase 4c. <span class="pill pill--ok">decidido</span>
+            <span class="pill pill--warn">lacuna</span> payload não definido.</p>
+        </div>
+      </div>
+
+      <h2 id="indica">Indica Rock síncrono</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">validar e vincular código digitado</span><span class="ep__who">Rock Mall → Indica Rock</span></div>
+        <div class="ep__body">
+          <p>Quando o código digitado no carrinho não é cupom do motor, o Rock Mall pede ao Indica Rock que valide e vincule
+            com as regras dele, servidor a servidor, com canal, código e pessoa. Idempotente por canal + pessoa + código. Só na
+            primeira compra no canal; substitui o cupom de boas-vindas (<code>cupom-de-indicacao-pelo-indica-rock</code>,
+            <code>regras-do-cupom-do-indicado</code>). Phase 11c. <span class="pill pill--info">a confirmar</span>
+            <code>indica-rock-cupom-de-indicacao.md</code> <span class="pill pill--warn">lacuna</span> rota não definida.</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Respostas listadas</span><div class="codes"><span>vinculado (com indicacaoId)</span><span>proprio_codigo</span><span>ja_indicado</span><span>rocker_na_lista</span><span>codigo_invalido</span><span>programa_desligado</span></div></div>
+            <div><span class="ep__lbl">Indica Rock fora</span><p>O código não é aceito naquele momento, com mensagem clara; o resto do carrinho segue.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="atendimento">Atendimento SmartNX</h2>
+      <p>API no formato da API SNX do <code>ll_pedidos</code>, JWT RS256 emitido para a SmartNX com <code>canal_id</code> nas
+        claims; toda resposta filtrada por ele. No piloto o bot só consulta; cancelamento e devolução viram atendimento humano
+        no backoffice (<code>atendimento-pela-smartnx</code>). Phase 10. <span class="pill pill--info">a confirmar</span>
+        <code>smartnx-atendimento.md</code></p>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--post">POST</span><span class="ep__path">/atendimento/v1/clientes/pedidos</span><span class="ep__who">bot da SmartNX</span></div>
+        <div class="ep__body">
+          <p>O CPF vem só no corpo, nunca na URL. A API troca CPF por <code>documentRef</code> no Atlas, descarta o CPF e devolve
+            os pedidos do cliente naquele canal, paginados, com filtro por data. O CPF fica só em memória: nunca em banco,
+            log, atributo de span, métrica, fila, cache ou mensagem de erro (<code>cpf-em-memoria-na-api-de-atendimento</code>).</p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Requisição</span>
+<pre><code>POST /atendimento/v1/clientes/pedidos
+Authorization: Bearer &lt;JWT RS256 da SmartNX&gt;
+
+{ <span class="k">"cpf"</span>: <span class="s">"…"</span> }</code></pre></div>
+            <div><span class="ep__lbl">Respostas</span><p>Erros sem 404 seco e sem dado pessoal na mensagem.
+              <span class="pill pill--warn">lacuna</span> campos da resposta, parâmetros de paginação e filtro, códigos de
+              erro.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--get">GET</span><span class="ep__path">/atendimento/v1/pedidos/{grupoPedidoId}</span><span class="ep__who">bot da SmartNX</span></div>
+        <div class="ep__body">
+          <p>Detalhe: status financeiro, etapa por pedido de seller, pacotes com rastreio e link, chave da NF-e por pedido de
+            seller, cancelamentos, devoluções e estornos. <span class="pill pill--warn">lacuna</span> formato SNX como está ou
+            novo, e quais campos o bot usa (pergunta 1 do contrato).</p>
+        </div>
+      </div>
+
+      <h2 id="feed">API de ofertas para o feed</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--put">SEM ROTA</span><span class="ep__path">ofertas por id em lote · itens de coleção</span><span class="ep__who">serviço do feed, Home do Atlas</span></div>
+        <div class="ep__body">
+          <p>Decisão <code>api-de-ofertas-para-o-feed</code>: o feed infinito segue com a MKPLACE (depois
+            <code>rock-infinite-feed</code>); o Rock Mall entrega ofertas por id em lote (preço, de/por, disponibilidade,
+            imagem, link da PDP, deeplink de compra) e itens de coleção (oferta relâmpago, vitrines). Servidor a servidor, por
+            canal, sem dado pessoal, cache curto. Card sem oferta some ou avisa antes do clique. Phase 8.
+            <span class="pill pill--ok">decidido</span> <span class="pill pill--warn">lacuna</span> o contrato não existe em
+            <code>contratos/</code>: rota, verbo, campos e autenticação não definidos.</p>
+        </div>
+      </div>
+
+      <h2 id="lake">Data lake</h2>
+      <div class="ep">
+        <div class="ep__head"><span class="verb verb--evt">LOTE</span><span class="ep__path">exportação diária em Parquet</span><span class="ep__who">Rock Mall → data lake (time de dados)</span></div>
+        <div class="ep__body">
+          <p>Decisão <code>mall-data-pelo-time-de-dados</code>. Particionada por <code>dt</code> e <code>canal_id</code>, uma
+            pasta por entidade, com manifesto (linhas, hash, versão do schema). Reexportar o mesmo dia substitui a partição
+            inteira. Só <code>documentRef</code>; CEP truncado em 5 dígitos; nenhum CPF, e-mail, telefone, nome ou endereço.
+            Schema versionado; mudança que quebra vira versão nova, em paralelo por um período. Eventos de produto seguem pelo
+            coletor do Atlas. Phase 13. <span class="pill pill--info">a confirmar</span> <code>data-lake.md</code></p>
+          <div class="ep__cols">
+            <div><span class="ep__lbl">Entidades</span>
+<pre><code>grupo_pedido        pedido_seller
+pacote              livro_pedido_seller
+uso_promocao        envio_regua
+divergencia_conciliacao
+oferta_diaria       seller_canal</code></pre></div>
+            <div><span class="ep__lbl">Em aberto com o time de dados</span><p>Onde gravar (conta, bucket, Glue) e credencial;
+              formato e particionamento que já usam; se diária basta; retenção e quem apaga quando o cliente sai do Shop;
+              quem monta o painel de go/no-go. <span class="pill pill--warn">lacuna</span></p></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+</main>
+<!--FOOTER--><footer class="foot"><div class="foot__in"><span>Documentação gerada a partir de <code>.rock-pilot/</code> e <code>ROADMAP.md</code>, estado de 24/11/2026 (decisão mais recente lida).</span><span>Fonte de verdade: o repositório. Se este HTML divergir, vale o <code>.rock-pilot/</code>.</span></div></footer><!--/FOOTER-->
+</body>
+</html>

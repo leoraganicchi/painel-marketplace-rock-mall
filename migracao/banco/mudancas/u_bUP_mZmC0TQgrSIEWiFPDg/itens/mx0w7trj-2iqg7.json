@@ -1,0 +1,18 @@
+{
+  "alvo": {
+    "colecao": "capacidades",
+    "id": "login-atlas",
+    "titulo": "Login pelo partner handoff do Atlas e modo anônimo"
+  },
+  "area": [
+    "roadmap",
+    "mvp"
+  ],
+  "campo": "fase",
+  "de": "Não classificado",
+  "em": "2026-11-28T20:59:00.079Z",
+  "evidencia": "Recomendação dos estudos: Sem login não há compra; resolve o 'sessão expirada' do caso de 21/10.",
+  "executor": "pessoa",
+  "para": "MVP",
+  "por": "u_bUP_mZmC0TQgrSIEWiFPDg"
+}

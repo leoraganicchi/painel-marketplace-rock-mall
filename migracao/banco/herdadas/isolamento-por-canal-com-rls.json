@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "isolamento-por-canal-com-rls",
+  "onde": "tecnico/estrutura › Dados e RLS; tecnico/arquitetura › Isolamento por canal",
+  "ordem": 73,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "canal_id not null com RLS desde a primeira migration; papéis mall_admin e mall_user (a API recusa subir como dono); canal da requisição vem da origem e da sessão, nunca do corpo. Teste A × B em toda phase que cria tabela.",
+  "titulo": "Isolamento por canal com RLS forçada em toda tabela"
+}

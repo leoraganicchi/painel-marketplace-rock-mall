@@ -1,0 +1,13 @@
+{
+  "area": "tecnica",
+  "conflitos": "Conflito com preco-por-canal-so-por-promocao (pendencias › Conflitos).",
+  "data": "",
+  "estudo": "E02",
+  "id": "produto-e-oferta-separados",
+  "onde": "produto/visao › Regras que não se negociam; tecnico/estrutura › Catálogo e taxonomia; tecnico/fluxos › F10, F11",
+  "ordem": 67,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Produto/variante (EAN, eixos, NCM) é catálogo; oferta é seller × variante com preço, estoque e limite por compra; publicação decide o que aparece. Busca e feed nunca autorizam preço nem estoque: o carrinho revalida na origem.",
+  "titulo": "Produto, oferta e publicação por canal são coisas separadas"
+}

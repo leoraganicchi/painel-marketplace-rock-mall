@@ -1,0 +1,13 @@
+{
+  "area": "produto",
+  "conflitos": "",
+  "data": "",
+  "estudo": "E02",
+  "id": "cliente-cancela-ate-o-faturamento",
+  "onde": "produto/telas › Cancelamento e devolução; tecnico/fluxos › F18, F19; tecnico/pedido-e-dinheiro › Estorno",
+  "ordem": 30,
+  "origem": "Estudo 24/11",
+  "quem": "",
+  "texto": "Cancelamento e devolução são uma solicitação por item e quantidade, com motivo e origem. Estorno só quando o cancelamento é efetivo, por componente, e solicitação repetida não estorna duas vezes.",
+  "titulo": "Cliente cancela sozinho até o faturamento; depois, só devolução"
+}
