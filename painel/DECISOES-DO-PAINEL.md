@@ -167,4 +167,4 @@ O que for refinado no painel precisa estar estruturado para, quando o Leonardo p
 - História: camada nova de refino dentro da solução, com título, critério de aceite e, quando mexer em tela, botão, banner, busca, listagem, carrinho ou checkout, os eventos do tagbook GA4 (evento, id_da_tag, parâmetros, página). Segue a aprovação dupla.
 - Task: fica com o time na planning, fora do painel.
 - Cada nível guarda um campo para o id do item no Azure, vazio até a criação, para a criação ser incremental e sem duplicar.
-A confirmar antes da primeira criação: nome dos tipos no processo do projeto (se existe "Iniciativa"), projeto e área.
+Projeto e área: Conecta > Retornai (Leonardo, 30/11). A confirmar antes da primeira criação: nome dos tipos no processo do Conecta (se existe "Iniciativa").
