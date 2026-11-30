@@ -10,7 +10,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const LEO = "u_bUP_mZmC0TQgrSIEWiFPDg";
+export const LEO = "u_FWq3ozyTgU9nJY1s0NcFaQ";
 export const MAT = "u_mat";
 
 /** Lê a cópia do banco: { "<caminho da coleção>": { <id>: dados } }. */

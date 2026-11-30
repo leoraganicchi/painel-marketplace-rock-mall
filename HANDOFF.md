@@ -4,12 +4,12 @@ Para retomar: abra este arquivo e diga "continua o handoff do painel". O próxim
 
 ## Onde estamos
 
-- Painel publicado: https://claude.ai/artifact/8X5u73m6FwuBoUmjoqVy1Q (versão 2, privado: o Matheus só abre depois que o Leonardo compartilhar pelo menu Share como Contributor).
+- Painel publicado: https://claude.ai/artifact/JnaFSs8ZRc37mw3p2U7sSD (versão 2, privado: o Matheus só abre depois que o Leonardo compartilhar pelo menu Share como Contributor).
 - Código: `painel/rock-mall.html` (página única; dados no banco do artifact, um documento por item).
 - Carga inicial: `dados/*.json` (só a semente; a verdade é o banco). Servidor local `painel/server.mjs` (porta 4320) é alternativa offline e não tem as funções novas.
 - Já existe: Visão geral, **Mudanças** (DE → PARA, quem, evidência; autor garantido pela regra `mudancas/{self}`), Problemas, Benchmarks, Auditoria, Soluções, Roadmap com arrastar e soltar e linha do tempo por fase, Decisões, Estudos.
 - Teste de fluxo em DOM simulado: `scratchpad/smoke.cjs` (temporário; recriar em `testes/` quando o painel estabilizar).
-- Id do Leonardo no banco: `u_bUP_mZmC0TQgrSIEWiFPDg` (agentes do Leonardo gravam o registro nesse caminho).
+- Id do Leonardo no banco: `u_FWq3ozyTgU9nJY1s0NcFaQ` (agentes do Leonardo gravam o registro nesse caminho).
 
 ## O que o Leonardo pediu (28/11, nesta ordem)
 
@@ -156,8 +156,17 @@ Para retomar: abra este arquivo e diga "continua o handoff do painel". O próxim
 - Revisar com o Matheus no refino. O campo é editável na gaveta da solução e cada mudança vai para Mudanças.
 
 ## Regras que continuam valendo
-- Sem commits; o Rock Pilot é só referência de método.
+- Commit e push só quando o Leonardo pedir, numa branch; ele abre o PR. O Rock Pilot é só referência de método.
 - O estudo de 24/11 é premissa a auditar, não verdade.
 - Nada de dado real de cliente, CPF ou credencial no painel. O estudo cita falhas de segurança do LL: não copiar detalhes para o painel compartilhado.
 - Não mexer no servidor do Plantão Finanças na porta 4310.
 - Toda escrita de agente no banco: ler antes, gravar com `if_version` e registrar em Mudanças.
+
+## Sessão de 30/11 (conta nova)
+- Painel instalado nesta conta: https://claude.ai/artifact/JnaFSs8ZRc37mw3p2U7sSD. 351 documentos importados e conferidos (`migracao/INSTALADO.md`). Repo clonado em `claude-cowork/8-ferramentas/painel-rock-mall`.
+- Compartilhado pelo Leonardo com o Matheus Gomes. **Falta:** pôr o Matheus como titular de Técnica (Esperando vocês → Definir papéis → buscar "Matheus Gomes"). O banco antigo não tinha titular de Técnica, então nada a remapear.
+- O Matheus usa **o mesmo painel** (mesmo link, mesmo banco). O repo só leva o código e o comando `/orquestrador-painel`, que já aponta para o link novo. Ele **não** deve seguir a seção "instalar o painel" do CLAUDE.md: `migracao/INSTALADO.md` existe justamente para isso.
+- [x] **Item 7 (D33), versão 2 do artifact novo:** histórias dentro da solução (gaveta da solução → Histórias → + História), com história (como, quero, para), critérios de aceite, "mexe em tela" e eventos do tagbook GA4. Coleção `historias` (`solucao`, `criterios[]`, `tocaTela`, `tagueamento[]`, `azureId: null`). Voto `his--<id>`, só depois da solução aprovada; critério e tagueamento entram na marca do voto. Aparecem em Esperando vocês e no .md de O Produto. Mapeamento e regras de criação em `azure/ESTRUTURA-AZURE.md`. Nada é criado no Azure. Teste `testes/historias.test.mjs`.
+- [x] Tutorial do Matheus (`TUTORIAL-MATHEUS.md`) e seção "Já tenho o link do painel" no CLAUDE.md: o repo instala só o orquestrador e nunca publica outro painel.
+- Testes no Windows: `CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe" PAINEL_BANCO=migracao/lotes/docs node --test testes/painel.test.mjs testes/votos.test.mjs testes/historias.test.mjs` (5/5 em 30/11).
+- Próximos: item 5 (Impeccable) e testar com o Matheus. Item 6 (press release) segue em espera.

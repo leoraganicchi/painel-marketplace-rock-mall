@@ -13,11 +13,26 @@ O **painel** (`painel/rock-mall.html`, publicado como artifact do claude.ai com 
 - Mudanças: toda alteração no produto vira uma linha DE → PARA, com autor e evidência;
 - O Produto (contexto): o produto inteiro num documento, pronto para colar numa conversa com IA.
 
-Mais contexto: `PRODUCT.md` (quem usa e como), `HANDOFF.md` (estado do trabalho e próximos passos), `painel/DECISOES-DO-PAINEL.md` (decisões sobre o painel em si).
+Mais contexto: `PRODUCT.md` (quem usa e como), `HANDOFF.md` (estado do trabalho e próximos passos), `painel/DECISOES-DO-PAINEL.md` (decisões sobre o painel em si), `azure/ESTRUTURA-AZURE.md` (como o refino vira Iniciativa, Épico, Feature e User Story no Azure DevOps, sem o painel criar nada lá).
 
-## Primeira vez nesta conta: instalar o painel
+## Painel no ar
 
-A pessoa vai pedir algo como **"Leia o CLAUDE.md e instale o painel"**. Se `migracao/INSTALADO.md` não existe, o painel ainda não foi criado nesta conta. Siga os passos abaixo, explicando cada um em uma linha.
+O painel está publicado em **https://claude.ai/artifact/JnaFSs8ZRc37mw3p2U7sSD** (conta do Leonardo, instalado em 30/11/2026, ver `migracao/INSTALADO.md`). É o único painel: **nunca publique outro**. Quem tem acesso usa este link; o repositório só guarda o código e o comando do orquestrador.
+
+## Já tenho o link do painel: instalar só o orquestrador
+
+É o caminho do Matheus (e de qualquer pessoa com quem o Leonardo compartilhar o painel). A pessoa vai dizer algo como **"Já tenho o link do painel. Instale só o meu orquestrador."** Tutorial para ela: `TUTORIAL-MATHEUS.md`. Siga, explicando cada passo em uma linha:
+
+1. **Não publique nada.** Não rode a instalação abaixo nem o `montar-lotes`.
+2. **Conferir o acesso.** Carregue o ArtifactData (ToolSearch `select:ArtifactData`) e faça `list` de `config` no link do painel. Se falhar, a pessoa ainda não tem acesso: peça para ela abrir o link e pedir ao Leonardo o acesso de Contributor.
+3. **Pegar o id.** Peça para ela abrir o painel, clicar em "Orquestradores" (canto inferior direito) e copiar o id de `/loop /orquestrador-painel u_...`.
+4. **Testar.** Peça para ela clicar em "Testar conexão" no mesmo lugar e, em seguida, rode um ciclo do orquestrador com o id dela: `/orquestrador-painel <id>`. O pedido de teste deve ir para "feito".
+5. **Ensinar a ligar.** Diga que, para usar, ela roda `/loop /orquestrador-painel <id>` nesta pasta, com o Claude Code aberto, e para com Esc.
+6. Se ela for titular de Técnica e o painel ainda não mostrar isso, lembre que só o Leonardo define papéis (Esperando vocês → Definir papéis).
+
+## Primeira vez numa conta sem painel: instalar o painel (só o Leonardo)
+
+Use **apenas** se o Leonardo pedir explicitamente para recriar o painel numa conta nova. Se `migracao/INSTALADO.md` existe, o painel já está instalado: pare e use o link acima. Siga os passos abaixo, explicando cada um em uma linha.
 
 O painel foi usado em outra conta até 29/11/2026. `migracao/banco/` tem a cópia completa do banco dele (351 documentos): problemas, soluções, votos, Mudanças, estudos, telas, fluxos e decisões herdadas. Nada se perde, mas o id da pessoa muda de uma conta para outra. Por isso o script troca o id antigo pelo novo antes de importar.
 

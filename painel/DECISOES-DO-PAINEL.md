@@ -158,3 +158,13 @@ A tela não usa mais "capacidade" para o item do produto (a coleção continua `
 
 ## D32 · Esperando vocês sem fila; boas práticas em votação (29/11)
 Pedido do Leonardo: a tela mostrava um item por vez, numa ordem a seguir. Agora mostra tudo de uma vez, agrupado (perguntas, problemas, soluções, boas práticas), com filtro por tipo e voto em cada card. O contexto completo abre no próprio card. A regra do funil continua: solução só aparece depois que o problema dela é aprovado. Boas práticas passam a ser votadas como os outros itens (`bp--<id>`), e o estado delas vem dos votos.
+
+## D33 · Estrutura pronta para o Azure DevOps, sem criar nada lá (30/11)
+O que for refinado no painel precisa estar estruturado para, quando o Leonardo pedir, o Claude dele ler o banco e criar os itens no Azure DevOps pelo MCP. O painel nunca cria nada no Azure sozinho (custo de token); aqui é só refino. Mapeamento aprovado pelo Leonardo:
+- Iniciativa: Rock Mall (uma só).
+- Épico: módulo da solução (`capacidades.modulo`). Cada solução tem um módulo, então o pai é único.
+- Feature: solução aprovada pelos dois. Problema, esforço, dependências e mercado vão na descrição; a fase vira tag (MVP, Fase 2...) e iteração.
+- História: camada nova de refino dentro da solução, com título, critério de aceite e, quando mexer em tela, botão, banner, busca, listagem, carrinho ou checkout, os eventos do tagbook GA4 (evento, id_da_tag, parâmetros, página). Segue a aprovação dupla.
+- Task: fica com o time na planning, fora do painel.
+- Cada nível guarda um campo para o id do item no Azure, vazio até a criação, para a criação ser incremental e sem duplicar.
+A confirmar antes da primeira criação: nome dos tipos no processo do projeto (se existe "Iniciativa"), projeto e área.
