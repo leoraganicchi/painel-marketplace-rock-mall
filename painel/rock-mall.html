@@ -563,6 +563,10 @@ body.travado{overflow:hidden}
 .para{background:var(--ok-bg);color:var(--ok)}
 .dps{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:220px;overflow:auto}
 .dp{display:flex;flex-direction:column;gap:3px;font-size:13px;border-left:2px solid var(--line);padding-left:8px}
+.hist{border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--s3);margin:var(--s2) 0;display:grid;gap:6px}
+.hist h4{margin:0;font-size:14px}
+.hist p{margin:0}
+.hist .doc-lista{margin:0;font-size:13px}
 .historico{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .historico li{border-left:2px solid var(--line);padding-left:10px;font-size:13px}
 .lotes{display:flex;flex-direction:column;gap:var(--s3)}
@@ -633,7 +637,7 @@ body.travado{overflow:hidden}
 // Painel do Rock Mall. Dados no banco compartilhado do artifact (capability db), um documento por item.
 // Coleções: capacidades, problemas, referencias, estudos, pendencias, decisoes, propostas, auditoria,
 // alocacao (fase escolhida por capacidade: {fase, nota, por, em}) e config (roadmap, catalogo).
-const COLECOES = ["capacidades", "problemas", "referencias", "estudos", "pendencias", "decisoes", "propostas", "auditoria", "alocacao", "config", "fluxos", "telas", "orquestradores", "herdadas"];
+const COLECOES = ["capacidades", "problemas", "referencias", "estudos", "pendencias", "decisoes", "propostas", "auditoria", "alocacao", "config", "fluxos", "telas", "orquestradores", "herdadas", "historias"];
 const NAO = "nao-classificado";
 // Registro de mudanças: mudancas/<id da pessoa>/itens/<id>. A regra do banco só deixa cada pessoa gravar no próprio
 // caminho, então o autor de cada linha é garantido pelo servidor (não dá para registrar em nome de outro).
@@ -1556,13 +1560,22 @@ const papeis = () => ({ negocio: null, tecnica: null, ...(S.col.config.papeis ??
 const meuPapel = () => Object.keys(PAPEIS).find((k) => papeis()[k] && papeis()[k] === S.eu) ?? null;
 /** Marca do texto votado: se o título ou a descrição mudarem, o voto deixa de valer. */
 function marca(item) {
-  let h = 0; const t = `${item.titulo ?? item.pergunta}\n${item.descricao ?? ""}`;
+  // História: critério de aceite e tagueamento também entram na marca (só nela, para não invalidar votos antigos).
+  let h = 0; const t = `${item.titulo ?? item.pergunta}\n${item.descricao ?? ""}${item.criterios ? `\n${item.criterios.join("\n")}` : ""}${item.tagueamento ? `\n${JSON.stringify(item.tagueamento)}` : ""}`;
   for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
   return String(h >>> 0);
 }
 /** Boa prática como item votável: o texto é o título e "no Rock Mall" é a descrição (os dois entram na marca). */
 const boaPratica = (id) => { const b = (catalogo().boasPraticas ?? []).find((x) => x.id === id); return b ? { ...b, titulo: b.texto, descricao: b.aplica ?? "" } : undefined; };
-const itemDe = (tipo, id) => (tipo === "prob" ? S.col.problemas[id] : tipo === "prop" ? S.col.propostas[id] : tipo === "her" ? S.col.herdadas?.[id] : tipo === "bp" ? boaPratica(id) : S.col.capacidades[id]);
+const itemDe = (tipo, id) => (tipo === "prob" ? S.col.problemas[id] : tipo === "prop" ? S.col.propostas[id] : tipo === "her" ? S.col.herdadas?.[id] : tipo === "bp" ? boaPratica(id) : tipo === "his" ? S.col.historias?.[id] : S.col.capacidades[id]);
+/** Histórias de uma solução (D33): refino para virar User Story no Azure DevOps, sem criar nada lá. */
+const historiasDe = (cid) => lista("historias").filter((h) => h.solucao === cid);
+const TOCA_TELA = "Mexe em tela, botão, banner, busca, listagem, carrinho ou checkout";
+const criteriosHtml = (h) => ((h.criterios ?? []).length ? `<ol class="doc-lista">${h.criterios.map((c) => `<li>${esc(c)}</li>`).join("")}</ol>` : '<p class="aviso">Sem critério de aceite. Peça ajuste: história sem critério não vai para o Azure.</p>');
+const tagHtml = (h) => (!h.tocaTela ? '<p class="meta">Não mexe em tela: sem evento de tagueamento.</p>'
+  : (h.tagueamento ?? []).length ? `<div class="rolagem"><table><tr><th>Evento</th><th>id_da_tag</th><th>Parâmetros</th><th>Página</th></tr>${h.tagueamento.map((t) => `<tr><td class="mono">${esc(t.evento)}</td><td class="mono">${esc(t.id_da_tag)}</td><td>${esc(t.parametros)}</td><td>${esc(t.pagina)}</td></tr>`).join("")}</table></div>`
+  : '<p class="aviso">Mexe em tela, mas ainda sem eventos do tagbook GA4. Peça ajuste.</p>');
+const azureHtml = (id) => (id ? `<span class="tag ok">no Azure #${esc(id)}</span>` : '<span class="tag">ainda não está no Azure</span>');
 /** Decisões que valem: as aprovadas aqui e as herdadas do estudo que vocês dois confirmaram. */
 function decisoesProduto() {
   const proprias = lista("decisoes").filter((d) => d.escopo === "produto");
@@ -1614,7 +1627,9 @@ function pendentesPapel(papel) {
   const cs = caps().filter((c) => okProb(c) && falta("cap", c.id)).map((c) => ({ tipo: "cap", id: c.id }));
   const prs = lista("propostas").filter((x) => x.status === "aberta" && !votos("prop", x.id)[papel]?.valido).map((x) => ({ tipo: "prop", id: x.id }));
   const bps = (catalogo().boasPraticas ?? []).filter((b) => b.id && falta("bp", b.id)).map((b) => ({ tipo: "bp", id: b.id }));
-  return [...prs, ...ps, ...cs, ...bps];
+  // História só entra em votação depois que a solução dela é aprovada pelos dois (mesmo funil).
+  const his = lista("historias").filter((h) => estado("cap", h.solucao) === "aprovada" && falta("his", h.id)).map((h) => ({ tipo: "his", id: h.id }));
+  return [...prs, ...ps, ...cs, ...his, ...bps];
 }
 function faixaDecisao(tipo, id) {
   const vs = votos(tipo, id), ps = papeis(), eu = meuPapel(), e = estado(tipo, id);
@@ -1645,7 +1660,7 @@ async function votar(tipo, id, voto) {
     await S.db.doc(`aprovacoes/${S.eu}/itens/${chave}`).set({ tipo, id, voto, comentario, papel, marca: marca(it), ...carimbo() });
   });
   if (!ok) return;
-  await registrar([{ area: [tipo === "prob" ? "problemas" : tipo === "her" ? "decisoes" : tipo === "bp" ? "benchmarks" : "solucoes"], alvo: { colecao: tipo === "prob" ? "problemas" : tipo === "her" ? "herdadas" : tipo === "bp" ? "boasPraticas" : "capacidades", id, titulo: it.titulo },
+  await registrar([{ area: [tipo === "prob" ? "problemas" : tipo === "her" ? "decisoes" : tipo === "bp" ? "benchmarks" : "solucoes"], alvo: { colecao: tipo === "prob" ? "problemas" : tipo === "her" ? "herdadas" : tipo === "bp" ? "boasPraticas" : tipo === "his" ? "historias" : "capacidades", id, titulo: it.titulo },
     campo: `voto (${PAPEIS[papel].toLowerCase()})`, de: antes ? ROT_VOTO[antes.voto] : "—", para: ROT_VOTO[voto], evidencia: comentario || "Voto de aprovação." }]);
   S.foco = null;
   toast(tipo === "her" ? (voto === "aprovar" ? "Voto registrado: manter." : "Voto registrado: rever.") : `Voto registrado: você ${ROT_VOTO[voto]}.`);
@@ -1657,6 +1672,13 @@ function contextoVoto(tipo, id) {
   const it = itemDe(tipo, id), ehProb = tipo === "prob", ehBp = tipo === "bp";
   const nivel = (n) => ["", "muito baixo", "baixo", "médio", "alto", "muito alto"][n] ?? "—";
   const bloco = (t, corpo) => (corpo ? `<section class="vb"><h3>${t}</h3>${corpo}</section>` : "");
+  if (tipo === "his") {
+    const sol = capPorId(it.solucao);
+    return { decidindo: `Se esta história <b>está pronta para virar User Story</b> da solução “${esc(sol?.titulo ?? it.solucao)}”: escopo claro, critérios de aceite testáveis e tagueamento certo. Aprovada por vocês dois, ela fica pronta para ir ao Azure DevOps quando o Leonardo pedir.`,
+      corpo: bloco("Solução (Feature no Azure)", `<p><a href="#votar" data-cap="${esc(it.solucao)}"><b>${esc(sol?.titulo ?? it.solucao)}</b></a> · ${esc(sol?.modulo ?? "")}</p>`)
+        + bloco("Critérios de aceite", criteriosHtml(it))
+        + bloco("Tagueamento GA4", tagHtml(it)) };
+  }
   const probsDaCap = (it.problemas ?? []).map((pid) => S.col.problemas[pid]).filter(Boolean);
   const decidindo = ehBp
     ? `Se esta prática <b>vale como regra para construir o Rock Mall</b>. Ela veio de um estudo de referência: não é uma decisão de adotar a plataforma, só de copiar o jeito de resolver. Aprovada por vocês dois, ela passa a valer nos próximos estudos e no refino das soluções.`
@@ -1698,10 +1720,10 @@ function cardVoto(x, outro, ps) {
   const chave = `${x.tipo}|${esc(x.id)}`, dis = S.podeEscrever ? "" : "disabled", k = `${x.tipo}:${x.id}`;
   const situ = !outro || !ps[outro] ? `${PAPEIS[outro ?? "tecnica"]} ainda sem titular.` : !vOutro ? `${esc(nomeOutro)} ainda não votou.` : !vOutro.valido ? `${esc(nomeOutro)} votou numa versão anterior do texto.` : `${esc(nomeOutro)} ${ROT_VOTO[vOutro.voto]}${vOutro.comentario ? `: “${esc(vOutro.comentario)}”` : "."}`;
   return `<article class="cartao voto-card" id="voto-${esc(x.tipo)}-${esc(x.id)}" aria-labelledby="vt-${esc(x.tipo)}-${esc(x.id)}">
-    <div class="tags"><span class="tag ${ehProb ? "" : "roxo"}">${ehBp ? "Boa prática" : ehProb ? "Problema" : it.habilitador ? "Solução habilitadora" : "Solução"}</span>${it.lado ? tagLado(it.lado) : ""}${tagEstado(x.tipo, x.id)}${meu && !meu.valido ? '<span class="tag alerta">texto mudou desde o seu voto</span>' : ""}</div>
+    <div class="tags"><span class="tag ${ehProb ? "" : "roxo"}">${ehBp ? "Boa prática" : ehProb ? "Problema" : x.tipo === "his" ? "História" : it.habilitador ? "Solução habilitadora" : "Solução"}</span>${it.lado ? tagLado(it.lado) : ""}${tagEstado(x.tipo, x.id)}${meu && !meu.valido ? '<span class="tag alerta">texto mudou desde o seu voto</span>' : ""}</div>
     <h3 id="vt-${esc(x.tipo)}-${esc(x.id)}">${esc(it.titulo)}</h3>
     ${ehBp ? "" : `<p class="voto-desc">${esc(it.descricao)}</p>`}
-    ${x.tipo === "cap" ? `<p class="meta"><b>Você decide:</b> ${decidindo}</p>` : ""}
+    ${x.tipo === "cap" || x.tipo === "his" ? `<p class="meta"><b>Você decide:</b> ${decidindo}</p>` : ""}
     <details class="voto-ctx" data-voto-ctx="${esc(k)}" ${S.votoAberto?.[k] ? "open" : ""}><summary>Ver contexto e evidência</summary>${corpo}</details>
     <p class="meta situ">${situ}</p>
     <div class="votar">
@@ -1725,6 +1747,7 @@ function vVotar() {
   const GRUPOS = [["prop", "Perguntas abertas", "Escolhas que valem para o produto todo. Cada uma só vira decisão quando vocês dois escolhem a mesma opção."],
     ["prob", "Problemas", "Em cada um, você decide se o problema é real e vale o time resolver. Aprovado por vocês dois, ele vira base para soluções. Não é hora de julgar a solução."],
     ["cap", "Soluções", "Só aparecem as de problemas já aprovados. Em cada uma, você decide se é uma boa forma de resolver, com um custo que faz sentido."],
+    ["his", "Histórias", "Só aparecem as de soluções já aprovadas. Em cada uma, você decide se está pronta para virar User Story: escopo claro, critérios de aceite testáveis e tagueamento certo. Nada é criado no Azure por aqui."],
     ["bp", "Boas práticas", "Jeitos de resolver aprendidos nos estudos de referência. Em cada uma, você decide se vale como regra para construir o Rock Mall; não é decisão de adotar a plataforma. Aprovada por vocês dois, passa a valer nos próximos estudos e no refino das soluções."]];
   const filtro = S.votoFiltro ?? "todos";
   const chips = `<div class="filtros" role="group" aria-label="Mostrar">${[["todos", "Tudo", meus.length], ...GRUPOS.map(([t, n]) => [t, n, meus.filter((x) => x.tipo === t).length]).filter(([, , c]) => c)].map(([t, n, c]) => `<button type="button" class="chip ${filtro === t ? "on" : ""}" data-voto-filtro="${t}" aria-pressed="${filtro === t}">${esc(n)} <span class="meta">${c}</span></button>`).join("")}</div>`;
@@ -1733,7 +1756,7 @@ function vVotar() {
     return `<section class="voto-grupo"><h2>${esc(n)} <span class="meta">${l.length}</span></h2><p class="meta grupo-sub">${esc(sub)}</p><div class="voto-lista">${l.map((x) => cardVoto(x, outro, ps)).join("")}</div></section>`; }).join("");
   const nomeO = outro && ps[outro] ? nome(ps[outro]) : null;
   const titulo = (x) => { const it = itemDe(x.tipo, x.id); return it?.titulo ?? it?.pergunta ?? x.id; };
-  const ROT = { prop: "Pergunta", prob: "Problema", cap: "Solução", bp: "Boa prática" };
+  const ROT = { prop: "Pergunta", prob: "Problema", cap: "Solução", his: "História", bp: "Boa prática" };
   $("#vista").innerHTML = `${papeisHtml}
   <p class="meta fila-pos"><b>${meus.length}</b> ${meus.length === 1 ? "item espera" : "itens esperam"} o seu voto (${esc(PAPEIS[eu].toLowerCase())}). Vote na ordem que quiser: cada item vale sozinho e só fecha com os votos de vocês dois.</p>
   ${meus.length ? chips : ""}
@@ -1868,7 +1891,7 @@ async function somarEvidencia(pid) {
 function contextoMd() {
   const hoje = new Date().toLocaleDateString("pt-BR"), r = cfg(), c = r.config;
   const linhaProb = (p) => `- **${p.titulo}** (${p.status === "validado" ? "validado" : "hipótese"}; lado ${p.lado}; impacto ${p.impacto}/5, urgência ${p.urgencia}/5)\n  ${p.descricao}\n  Evidência: ${p.evidencia}${(p.evidencias ?? []).map((e) => `\n  Evidência adicional: ${e.texto}`).join("")}${p.diferenca ? `\n  Diferente de ${(p.diferenteDe ?? []).map((d) => S.col.problemas[d]?.titulo ?? d).join(", ")}: ${p.diferenca}` : ""}`;
-  const linhaCap = (x) => `  - ${x.titulo}${x.habilitador ? " (habilitador)" : ""}: ${x.descricao} [fase ${nomeFase(faseDe(x.id))}; recomendação ${nomeFase(x.recomendacao?.fase ?? NAO)}; esforço ${x.esforco?.min}–${x.esforco?.max} semanas-dev]`;
+  const linhaCap = (x) => `  - ${x.titulo}${x.habilitador ? " (habilitador)" : ""}: ${x.descricao} [fase ${nomeFase(faseDe(x.id))}; recomendação ${nomeFase(x.recomendacao?.fase ?? NAO)}; esforço ${x.esforco?.min}–${x.esforco?.max} semanas-dev]${historiasDe(x.id).map((h) => `\n    - História (${ROT_ESTADO[estado("his", h.id)][0]}): ${h.titulo}. ${h.descricao}${(h.criterios ?? []).map((k) => `\n      - Critério: ${k}`).join("")}`).join("")}`;
   const porEstado = (e) => probs().filter((p) => estado("prob", p.id) === e);
   const ativos = probs().filter((p) => estado("prob", p.id) !== "descartado").sort((a, b) => scoreProb(b) - scoreProb(a));
   const fasesTxt = fases().map((f) => { const it = caps().filter((x) => faseDe(x.id) === f.id); const k = calendario()[f.id];
@@ -2126,7 +2149,7 @@ function renderDock() {
         : on ? '<p class="meta">Sem agentes agora. Esperando pedidos.</p>' : ""}
       ${abertos.length ? `<ul class="pedidos">${abertos.map((p) => `<li><span class="tag ${p.status === "rodando" ? "roxo" : ""}">${ROT_PED[p.status]}</span> ${esc(p.titulo)}${meu && p.status !== "cancelar" ? ` <button type="button" class="btn leve" data-cancelar-pedido="${esc(p.id)}">${p.status === "na-fila" ? "Cancelar" : "Parar"}</button>` : ""}</li>`).join("")}</ul>` : ""}
       ${recentes.length ? `<ul class="pedidos feitos">${recentes.map((p) => `<li><span class="tag ${p.status === "feito" ? "ok" : p.status === "erro" ? "crit" : ""}">${ROT_PED[p.status] ?? p.status}</span> ${esc(p.titulo)}${p.resumo ? `<span class="meta">${esc(p.resumo)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-      ${meu && !on ? `<div class="ligar"><p><b>Para ligar o seu:</b> abra o Claude Code na pasta do projeto <code>marketplace</code> e rode</p>
+      ${meu && !on ? `<div class="ligar"><p><b>Para ligar o seu:</b> abra o Claude Code na pasta do repositório <code>painel-marketplace-rock-mall</code> e rode</p>
         <div class="cmd"><code id="cmd-orq">/loop /orquestrador-painel ${esc(S.eu)}</code><button type="button" class="btn leve" data-acao="copiar-cmd">Copiar</button></div>
         <p class="meta">Ele fica escutando os seus pedidos enquanto o Claude Code estiver aberto. Feche com Esc.</p></div>` : ""}
       ${meu ? `<button type="button" class="btn leve" data-acao="testar-orq">Testar conexão</button>` : ""}
@@ -2164,6 +2187,7 @@ function renderGaveta() {
   if (S.gaveta.tipo === "bench") return gavetaBench(g);
   if (S.gaveta.tipo === "estudo") return gavetaEstudo(g);
   if (S.gaveta.tipo === "preparar") return gavetaPreparar(g);
+  if (S.gaveta.tipo === "historia") return gavetaHistoria(g);
   const c = capPorId(S.gaveta.id);
   if (!c) return fecharGaveta();
   const aloc = S.col.alocacao[c.id], f = faseDe(c.id), rec = c.recomendacao ?? {}, quebradas = depsQuebradas(c);
@@ -2191,7 +2215,57 @@ function renderGaveta() {
     <div class="sec"><h3>Depende de</h3>${(c.depende ?? []).length ? `<div class="tags">${c.depende.map((d) => `<a href="#${esc(S.vista)}" class="tag ${quebradas.includes(d) ? "alerta" : ""}" data-cap="${esc(d)}">${esc(capPorId(d)?.titulo ?? d)} · ${esc(nomeFase(faseDe(d)))}</a>`).join("")}</div>` : '<p class="vazio">Nada.</p>'}</div>
     <div class="sec"><h3>É pré-requisito de</h3>${usadoPor.length ? `<div class="tags">${usadoPor.map((x) => `<a href="#${esc(S.vista)}" class="tag" data-cap="${esc(x.id)}">${esc(x.titulo)}</a>`).join("")}</div>` : '<p class="vazio">Nada.</p>'}</div>
     <div class="sec"><h3>Pendências que travam</h3>${travas.length ? `<ul class="lista-simples">${travas.map((p) => `<li><b>${esc(p.id)}</b>: ${esc(p.pergunta)}</li>`).join("")}</ul>` : '<p class="vazio">Nenhuma.</p>'}</div>
+    ${secaoHistorias(c)}
     <div class="sec"><h3>Histórico de mudanças</h3>${historico((m) => m.alvo?.id === c.id)}</div>`;
+}
+/** Histórias da solução, no formato que vira User Story no Azure DevOps (D33). Nada é criado lá por aqui. */
+function secaoHistorias(c) {
+  const hs = historiasDe(c.id), ok = estado("cap", c.id) === "aprovada";
+  const card = (h) => `<div class="hist">
+      <div class="tags">${tagEstado("his", h.id)}${azureHtml(h.azureId)}</div>
+      <h4>${esc(h.titulo)}</h4><p>${esc(h.descricao)}</p>
+      <p class="meta"><b>Critérios de aceite</b></p>${criteriosHtml(h)}
+      ${h.tocaTela ? `<p class="meta"><b>Tagueamento GA4</b></p>${tagHtml(h)}` : ""}
+      <div class="votar">${S.podeEscrever ? `<button type="button" class="btn leve" data-editar-hist="${esc(h.id)}">Editar</button>` : ""}${meuPapel() && S.podeEscrever && ok && !fechado(estado("his", h.id)) ? `<button type="button" class="btn" data-ir-votar="his|${esc(h.id)}">${votos("his", h.id)[meuPapel()]?.valido ? "Mudar meu voto" : "Votar"}</button>` : ""}</div>
+    </div>`;
+  return `<div class="sec"><h3>Histórias <span class="meta">${hs.length}</span></h3>
+    <p class="meta">No Azure DevOps esta solução vira a <b>Feature</b>, filha do Épico “${esc(c.modulo)}”. ${azureHtml(c.azureId)} Cada história vira uma User Story. Nada é criado no Azure por aqui: quando o Leonardo pedir, o Claude dele lê as histórias aprovadas e cria só o que ainda não tem id.</p>
+    ${ok ? "" : '<p class="meta">As histórias só entram em votação depois que a solução for aprovada pelos dois. Dá para escrever antes.</p>'}
+    ${hs.map(card).join("") || '<p class="vazio">Nenhuma história ainda.</p>'}
+    ${S.podeEscrever ? `<button type="button" class="btn" data-nova-hist="${esc(c.id)}">+ História</button>` : ""}</div>`;
+}
+function gavetaHistoria(g) {
+  const st = S.gaveta, h = st.id ? S.col.historias[st.id] : null, c = capPorId(h?.solucao ?? st.solucao);
+  if (!c) return fecharGaveta();
+  const tags = (h?.tagueamento ?? []).map((t) => [t.evento, t.id_da_tag, t.parametros, t.pagina].join(" | ")).join("\n");
+  g.innerHTML = `<button type="button" class="btn leve fechar" data-acao="fechar">Fechar</button>
+    <h2 id="gaveta-titulo">${h ? "Editar história" : "Nova história"}</h2>
+    <p class="meta">Da solução “${esc(c.titulo)}”. ${h ? "Se o texto, os critérios ou o tagueamento mudarem, os votos já dados deixam de valer e vocês votam de novo." : "Ela entra como rascunho e é votada por vocês dois depois que a solução for aprovada."}</p>
+    <form class="form" id="form-hist">
+      <label>Título<input id="hist-titulo" name="titulo" required value="${esc(h?.titulo)}" placeholder="Ex.: Ver o preço e o seller no card do produto"></label>
+      <label>História (como, quero, para)<textarea id="hist-desc" name="descricao" required placeholder="Como cliente do Shop, quero ver o preço final e quem vende no card, para decidir sem abrir o produto.">${esc(h?.descricao)}</textarea></label>
+      <label>Critérios de aceite (um por linha)<textarea id="hist-crit" name="criterios" required rows="5" placeholder="Dado que… quando… então…">${esc((h?.criterios ?? []).join("\n"))}</textarea></label>
+      <label class="check"><input type="checkbox" id="hist-tela" name="tocaTela" ${h?.tocaTela ? "checked" : ""}> ${TOCA_TELA}</label>
+      <label>Eventos do tagbook GA4 (um por linha: evento | id_da_tag | parâmetros | página)<textarea id="hist-tag" name="tagueamento" rows="3" placeholder="select_item | ... | item_id, item_list_name | listagem">${esc(tags)}</textarea></label>
+      <p class="meta">Use o tagbook da squad (7-referencias/tagueamento/tagbook-ga4-2026-10.md). Divergência no tagbook vira questão em aberto para o Tech Lead.</p>
+      <label>Com base em qual evidência?<textarea id="hist-ev" name="evidencia" placeholder="Ex.: fluxo F05, tela b-pdp, conversa com o Matheus"></textarea></label>
+      <button class="btn prim" type="submit">${h ? "Salvar história" : "Criar história"}</button>
+    </form>`;
+  $("#form-hist").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target), titulo = String(fd.get("titulo")).trim();
+    const linhas = (k) => String(fd.get(k) ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+    const tocaTela = fd.get("tocaTela") === "on";
+    const tagueamento = tocaTela ? linhas("tagueamento").map((l) => { const [evento = "", id_da_tag = "", parametros = "", pagina = ""] = l.split("|").map((x) => x.trim()); return { evento, id_da_tag, parametros, pagina }; }) : [];
+    const dados = { titulo, descricao: String(fd.get("descricao")).trim(), criterios: linhas("criterios"), tocaTela, tagueamento };
+    let id = h?.id;
+    if (!id) { id = `${c.id}--${titulo.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "historia"}`; while (S.col.historias[id]) id += "-2"; }
+    const ok = await aplicar(() => (h ? S.db.doc(`historias/${id}`).update({ ...dados, ...carimbo() })
+        : S.db.doc(`historias/${id}`).set({ id, solucao: c.id, ...dados, azureId: null, ordem: Date.now(), ...carimbo() })),
+      [{ area: areasCap(c.id, ["solucoes"]), alvo: { colecao: "historias", id, titulo }, campo: h ? "história editada" : "história criada", de: h ? h.titulo : "—",
+        para: `${titulo} · ${dados.criterios.length} critérios${tocaTela ? ` · ${tagueamento.length} eventos GA4` : ""}`, evidencia: String(fd.get("evidencia") ?? "").trim() }], h ? "História salva." : "História criada.");
+    if (ok) { S.gaveta = { tipo: "cap", id: c.id }; renderGaveta(); }
+  });
 }
 function gavetaBench(g) {
   const r = S.col.referencias[S.gaveta.ref], t = (catalogo().temas ?? []).find((x) => x.id === S.gaveta.tema);
@@ -2243,6 +2317,8 @@ const prazoMvp = () => { const r = resumoFase("mvp"); return r.itens.length ? `$
 const alvoFase = (f) => ({ colecao: "config", id: `fase:${f.id}`, titulo: `Fase ${f.nome}` });
 
 document.addEventListener("click", async (e) => {
+  const hi = e.target.closest("[data-nova-hist],[data-editar-hist]");
+  if (hi) { e.preventDefault(); return abrirGaveta(hi.dataset.novaHist ? { tipo: "historia", solucao: hi.dataset.novaHist } : { tipo: "historia", id: hi.dataset.editarHist }); }
   const vf = e.target.closest("[data-voto-filtro]");
   if (vf) { S.votoFiltro = vf.dataset.votoFiltro; return render(); }
   const ler = e.target.closest("[data-ler-estudo]");
