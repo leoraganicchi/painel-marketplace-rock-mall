@@ -9,7 +9,7 @@ Painel: https://claude.ai/artifact/JnaFSs8ZRc37mw3p2U7sSD
 - Organização: rockencantech
 - Projeto: **Conecta**
 - Time e área: **Retornai** (Conecta > Retornai), confirmado pelo Leonardo em 30/11/2026. O time existe no projeto (conferido pelo MCP em 30/11).
-- Ainda a confirmar: o nome dos tipos no processo do Conecta (se existe "Iniciativa" ou se o topo tem outro nome). A busca de itens pelo MCP falhou em 30/11, então isso não foi verificado.
+- Tipos do processo: o Conecta tem **Iniciativa** (confirmado pelo Leonardo em 30/11/2026), acima de Épico, Feature, User Story e Task.
 
 ## Mapeamento
 
@@ -47,5 +47,5 @@ Painel: https://claude.ai/artifact/JnaFSs8ZRc37mw3p2U7sSD
 1. Só o que está aprovado pelos dois. Rascunho, ajuste pedido e descartado ficam de fora.
 2. Incremental: crie só o que tem `azureId` vazio. Nunca duplique.
 3. Mostre ao Leonardo a lista do que vai ser criado antes de criar.
-4. Antes da primeira vez, confira os tipos de item do processo do Conecta (se existe "Iniciativa") e confirme com o Leonardo. Projeto e área já estão definidos: Conecta > Retornai.
+4. Projeto, área e tipos já estão definidos (Conecta > Retornai; Iniciativa > Épico > Feature > User Story). Se a criação recusar algum tipo, pare e avise o Leonardo.
 5. Toda escrita de volta no painel: ler antes, gravar com `if_version`, linha em `mudancas/<uid>/itens`.
