@@ -7,13 +7,13 @@ import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { montarPrevia, MAT } from "./previa.mjs";
+import { montarPrevia, MAT, GUI } from "./previa.mjs";
 import { abrir } from "./navegador.mjs";
 
 const BANCO = process.env.PAINEL_BANCO;
 const pular = !BANCO ? "defina PAINEL_BANCO" : !existsSync(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome") ? "sem Chrome" : false;
 
-test("Esperando vocês mostra tudo e os dois votos fecham o item", { skip: pular, timeout: 60000 }, async () => {
+test("Esperando vocês mostra tudo e os três votos fecham o item", { skip: pular, timeout: 60000 }, async () => {
   const saida = join(mkdtempSync(join(tmpdir(), "painel-previa-")), "index.html");
   montarPrevia(BANCO, saida);
   const nav = await abrir();
@@ -33,7 +33,7 @@ test("Esperando vocês mostra tudo e os dois votos fecham o item", { skip: pular
     assert.ok(nBp > 0, "deveria haver boas práticas a votar");
     assert.equal(await nav.js(`document.querySelectorAll(".voto-card").length`), nBp);
 
-    // Boa prática: Leonardo aprova, continua aberta; Matheus aprova, fecha.
+    // Boa prática: Leonardo e Matheus aprovam, continua aberta; Guilherme aprova, fecha.
     const bp = await nav.js(`pendentesDe(S.eu).find((x) => x.tipo === "bp").id`);
     await nav.js(`document.querySelector('[data-votar="bp|${bp}|aprovar"]').click()`);
     await nav.ate(`S.votos[S.eu + "/bp--${bp}"]`);
@@ -43,12 +43,22 @@ test("Esperando vocês mostra tudo e os dois votos fecham o item", { skip: pular
     await nav.js(`__comoUsuario(${JSON.stringify(MAT)})`);
     await nav.ate(`document.querySelector('[data-votar="bp|${bp}|aprovar"]')`);
     await nav.js(`document.querySelector('[data-votar="bp|${bp}|aprovar"]').click()`);
+    await nav.ate(`S.votos[${JSON.stringify(MAT)} + "/bp--${bp}"]`);
+    assert.equal(await nav.js(`estado("bp", ${JSON.stringify(bp)})`), "rascunho", "com dois votos ainda não fecha");
+    // Quem já votou vê o item em "falta" com o nome de quem ainda não votou.
+    assert.match(await nav.js(`document.querySelector(".fila-toda")?.textContent ?? ""`), /falta Guilherme/);
+
+    await nav.js(`__comoUsuario(${JSON.stringify(GUI)})`);
+    await nav.ate(`document.querySelector('[data-votar="bp|${bp}|aprovar"]')`);
+    assert.equal(await nav.js(`document.querySelectorAll("#voto-bp-${bp} .outro-voto").length`), 2, "Guilherme vê o voto dos outros dois");
+    await nav.js(`document.querySelector('[data-votar="bp|${bp}|aprovar"]').click()`);
     await nav.ate(`estado("bp", ${JSON.stringify(bp)}) === "aprovada"`);
 
-    // A trilha registrou os dois votos, e ninguém gravou no caminho do outro.
+    // A trilha registrou os três votos, e ninguém gravou no caminho do outro.
     const escritas = await nav.js(`__ESCRITAS.map((x) => x.p)`);
     assert.ok(escritas.some((p) => p.startsWith(`aprovacoes/${MAT}/itens/bp--`)));
-    assert.ok(escritas.filter((p) => p.startsWith("mudancas/")).length >= 2);
+    assert.ok(escritas.filter((p) => p.startsWith("mudancas/")).length >= 3);
+    assert.ok(escritas.some((p) => p.startsWith(`aprovacoes/${GUI}/itens/bp--`)));
 
     // "Votar com o contexto" leva ao card certo, com o contexto aberto.
     await nav.js(`S.votoFiltro = "todos"; location.hash = "visao"`);

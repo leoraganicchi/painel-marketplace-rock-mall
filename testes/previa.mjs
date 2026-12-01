@@ -4,7 +4,8 @@
 //
 // <pasta-do-banco> é uma cópia baixada com ArtifactData (out_dir): <coleção>/<doc>.json,
 // e subcoleções como aprovacoes/<uid>/itens/<doc>.json. A página roda como Leonardo;
-// o Matheus de teste é "u_mat" e assume o papel técnico se ele estiver sem titular.
+// o Matheus de teste é "u_mat" e assume o papel técnico se ele estiver sem titular;
+// o Guilherme de teste é "u_gui" e assume o papel de design se ele estiver sem titular.
 // No navegador, __comoUsuario("u_mat") troca a pessoa sem recarregar (o banco falso continua).
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -12,6 +13,7 @@ import { fileURLToPath } from "node:url";
 
 export const LEO = "u_FWq3ozyTgU9nJY1s0NcFaQ";
 export const MAT = "u_mat";
+export const GUI = "u_gui";
 
 /** Lê a cópia do banco: { "<caminho da coleção>": { <id>: dados } }. */
 export function lerBanco(pasta) {
@@ -28,6 +30,7 @@ export function lerBanco(pasta) {
   andar(pasta);
   const papeis = out.config?.papeis;
   if (papeis && !papeis.tecnica) papeis.tecnica = MAT;
+  if (papeis && !papeis.design) papeis.design = GUI;
   return out;
 }
 
@@ -44,7 +47,7 @@ const doc = (p) => { const i = p.lastIndexOf("/"), c = p.slice(0, i), id = p.sli
     update: async (v) => { checar(p); (B[c] ??= {})[id] = { ...(B[c][id] || {}), ...structuredClone(v) }; window.__ESCRITAS.push({ op: "update", p }); emitir(); },
     delete: async () => { checar(p); delete (B[c] || {})[id]; window.__ESCRITAS.push({ op: "delete", p }); emitir(); } }; };
 const db = { collection: (c) => ({ onSnapshot: (f) => { subs.push([c, f]); setTimeout(() => f(snap(c)), 0); return () => {}; } }), doc };
-const NOMES = { "${LEO}": "Leonardo Raganicchi", "${MAT}": "Matheus Gomes" };
+const NOMES = { "${LEO}": "Leonardo Raganicchi", "${MAT}": "Matheus Gomes", "${GUI}": "Guilherme Florim" };
 const user = { id: async () => window.__EU, can: async () => true, isOwner: async () => window.__EU === "${LEO}",
   profiles: async (ids) => Object.fromEntries(ids.map((i) => [i, { id: i, name: NOMES[i] ?? "" }])),
   search: async () => [{ id: "${MAT}", name: "Matheus Gomes" }] };

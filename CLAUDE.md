@@ -6,9 +6,9 @@ Conversa em pt-BR. Código em inglês.
 
 O **Rock Mall** é o marketplace 3P, só de sellers, que fica dentro dos superapps dos canais (varejistas, bancos e empresas de serviço; canal = dono do superapp e do Shop). A Rock opera cerca de 100 shops; os sellers vêm do LL. O piloto é o Encantech Shop no Atlas, e o Rock Mall substitui a MKPLACE app a app.
 
-O **painel** (`painel/rock-mall.html`, publicado como artifact do claude.ai com banco compartilhado) é onde Leonardo (negócio) e Matheus (técnica) decidem o produto antes de construir:
+O **painel** (`painel/rock-mall.html`, publicado como artifact do claude.ai com banco compartilhado) é onde Leonardo (negócio), Matheus (técnica) e Guilherme (design) decidem o produto antes de construir:
 
-- funil auditável **problema → solução → roadmap**, com aprovação dupla: nada vale sem os dois votos;
+- funil auditável **problema → solução → roadmap**, com aprovação tripla: nada vale sem os três votos;
 - estudos e benchmarks feitos por agentes, com fonte, que viram propostas;
 - Mudanças: toda alteração no produto vira uma linha DE → PARA, com autor e evidência;
 - O Produto (contexto): o produto inteiro num documento, pronto para colar numa conversa com IA.
@@ -21,14 +21,14 @@ O painel está publicado em **https://claude.ai/artifact/JnaFSs8ZRc37mw3p2U7sSD*
 
 ## Já tenho o link do painel: instalar só o orquestrador
 
-É o caminho do Matheus (e de qualquer pessoa com quem o Leonardo compartilhar o painel). A pessoa vai dizer algo como **"Já tenho o link do painel. Instale só o meu orquestrador."** Tutorial para ela: `TUTORIAL-MATHEUS.md`. Siga, explicando cada passo em uma linha:
+É o caminho do Matheus, do Guilherme (e de qualquer pessoa com quem o Leonardo compartilhar o painel). A pessoa vai dizer algo como **"Já tenho o link do painel. Instale só o meu orquestrador."** Tutorial para ela: `TUTORIAL-MATHEUS.md` (vale para o Guilherme também). Siga, explicando cada passo em uma linha:
 
 1. **Não publique nada.** Não rode a instalação abaixo nem o `montar-lotes`.
 2. **Conferir o acesso.** Carregue o ArtifactData (ToolSearch `select:ArtifactData`) e faça `list` de `config` no link do painel. Se falhar, a pessoa ainda não tem acesso: peça para ela abrir o link e pedir ao Leonardo o acesso de Contributor.
 3. **Pegar o id.** Peça para ela abrir o painel, clicar em "Orquestradores" (canto inferior direito) e copiar o id de `/loop /orquestrador-painel u_...`.
 4. **Testar.** Peça para ela clicar em "Testar conexão" no mesmo lugar e, em seguida, rode um ciclo do orquestrador com o id dela: `/orquestrador-painel <id>`. O pedido de teste deve ir para "feito".
 5. **Ensinar a ligar.** Diga que, para usar, ela roda `/loop /orquestrador-painel <id>` nesta pasta, com o Claude Code aberto, e para com Esc.
-6. Se ela for titular de Técnica e o painel ainda não mostrar isso, lembre que só o Leonardo define papéis (Esperando vocês → Definir papéis).
+6. Se ela for titular de Técnica ou de Design e o painel ainda não mostrar isso, lembre que só o Leonardo define papéis (Esperando vocês → Definir papéis).
 
 ## Primeira vez numa conta sem painel: instalar o painel (só o Leonardo)
 
@@ -70,7 +70,7 @@ Não apague `migracao/banco/`: é o backup do painel antigo.
 
 ## Regras do projeto (valem sempre)
 
-- **Decisão só com os dois.** Nenhuma decisão de produto vale se vier de uma pessoa só, de um estudo ou de um agente: só quando Leonardo e Matheus aprovam.
+- **Decisão só com os três.** Nenhuma decisão de produto vale se vier de uma ou duas pessoas, de um estudo ou de um agente: só quando Leonardo (negócio), Matheus (técnica) e Guilherme (design) aprovam (D35 em `painel/DECISOES-DO-PAINEL.md`).
   - Estudos e agentes gravam apenas achados com fonte (notas da rubrica, relatório, resultado).
   - O resto entra como proposta: problema em votação, pergunta em `propostas`, boa prática com status `proposta`.
   - Uma resposta do Leonardo no chat é só o voto dele. Nunca grave em `decisoes`, `alocacao` ou `config/roadmap` por conta própria.

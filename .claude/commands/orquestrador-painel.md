@@ -73,7 +73,7 @@ O problema entra em **Esperando vocês** como proposto. Na tela de voto, os pare
 
 ## Nada é decidido por estudo
 
-Uma decisão só existe quando **Leonardo e Matheus** aprovam. O orquestrador e os agentes nunca decidem. O que o estudo pode gravar direto é **achado com fonte**: notas da rubrica, relatório e resultado do estudo. Todo o resto entra como **proposta**:
+Uma decisão só existe quando **Leonardo, Matheus e Guilherme** aprovam (negócio, técnica e design). O orquestrador e os agentes nunca decidem. O que o estudo pode gravar direto é **achado com fonte**: notas da rubrica, relatório e resultado do estudo. Todo o resto entra como **proposta**:
 - problema novo: `status: "hipotese"`, entra em votação;
 - escolha de produto (escopo, fase, prioridade, como fazer): pergunta em `propostas/<Pnn>` com `{pergunta, opcoes[], recomendacao, motivo, status: "aberta"}`;
 - boa prática: `status: "proposta"`.

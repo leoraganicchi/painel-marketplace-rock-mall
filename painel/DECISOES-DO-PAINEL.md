@@ -168,3 +168,16 @@ O que for refinado no painel precisa estar estruturado para, quando o Leonardo p
 - Task: fica com o time na planning, fora do painel.
 - Cada nível guarda um campo para o id do item no Azure, vazio até a criação, para a criação ser incremental e sem duplicar.
 Projeto e área: Conecta > Retornai (Leonardo, 30/11). O processo do Conecta tem o tipo Iniciativa (Leonardo, 30/11).
+
+## D34 · Dock do orquestrador mostra só o trabalho atual (30/11)
+
+Pedido do Leonardo: o dock não lista mais pedidos encerrados (feito, erro, cancelado). Cada orquestrador mostra só o pedido em andamento, os agentes abaixo dele e a fila com Cancelar. O histórico de estudos fica na tela Estudos. Publicado na versão 8 do artifact (1796071492-f65e).
+
+## D35 · Terceiro aprovador: Guilherme Florim, papel Design (01/12)
+
+Pedido do Leonardo: o Guilherme Florim (UX) entra como aprovador com o papel **Design**, e a decisão só vale com os três votos (negócio, técnica e design). Antes da mudança só o Leonardo tinha votado (3 votos), então nada aprovado foi reaberto.
+- `PAPEIS` ganhou `design`; foto do Guilherme no `AVATAR`; `estado()` já exigia todos os papéis, sem mudança na regra.
+- Pergunta aberta vira decisão quando os três escolhem a mesma opção; o aviso diz quem falta ou quem escolheu diferente.
+- Em Esperando vocês, o cartão mostra o voto de cada um dos outros dois, e "Você já votou" diz quem falta em cada item.
+- Textos "os dois" e "vocês dois" passaram para "os três" e "vocês três".
+- Falta: o Leonardo definir o Guilherme como titular de Design (Esperando vocês → Definir papéis) depois que ele abrir o painel.

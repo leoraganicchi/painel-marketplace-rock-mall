@@ -178,7 +178,7 @@ tr:last-child td{border-bottom:0}
 body{padding-bottom:72px}
 @media (max-width:700px){.dock{right:8px;bottom:8px}.dock-pill span{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .avatar{border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;margin-right:6px;background:var(--line-soft)}
-.hero-pessoas{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s2) 0}
+.hero-pessoas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin:var(--s2) 0}
 .hero-p{display:flex;gap:var(--s3);align-items:center;color:inherit;text-decoration:none;padding:var(--s2);border-radius:var(--radius-md)}
 .hero-p:hover,.hero-p:focus-visible{background:var(--accent-soft)}
 .hero-p .avatar{width:56px;height:56px;margin:0}
@@ -215,6 +215,10 @@ body{padding-bottom:72px}
 .leitor li{margin-bottom:6px}
 .leitor table{font-size:13px;line-height:1.45}
 .leitor code{font-family:var(--f-mono);font-size:.9em;background:var(--line-soft);padding:1px 5px;border-radius:5px}
+.leitor pre{margin:0 0 var(--s3);padding:var(--s3);background:var(--line-soft);border-radius:var(--radius-sm);overflow-x:auto;font:12.5px/1.5 var(--f-mono)}
+.leitor pre code{background:none;padding:0;font-size:inherit}
+.leitor ol{margin:0 0 var(--s3);padding-left:22px}
+.leitor hr{border:0;border-top:1px solid var(--line);margin:var(--s6) 0}
 .fila-toda{margin:0 0 var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--panel)}
 .fila-toda summary{cursor:pointer}
 .fila-lista{margin:var(--s3) 0 0;padding-left:22px;max-height:320px;overflow:auto;display:grid;gap:2px}
@@ -324,6 +328,19 @@ a.bn:hover,a.bn:focus-visible{border-color:var(--ink-3)}
 .voto-ctx summary{cursor:pointer;font-weight:600;font-size:13px}
 .voto-ctx .vb{margin-top:var(--s4)}
 .voto-card.realce{outline:2px solid var(--accent);outline-offset:2px}
+.outro-voto{margin:var(--s3) 0;padding:var(--s3) var(--s4);border-radius:var(--radius-sm);border-left:4px solid var(--line);background:var(--line-soft)}
+.outro-voto .ov-cab{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.outro-voto .ov-cab .avatar{margin-right:0}
+.outro-voto .ov-cab .meta:last-child{margin-left:auto}
+.outro-voto .ov-rot{font-weight:700}
+.outro-voto .ov-motivo{margin:var(--s2) 0 0;max-width:68ch;line-height:1.55}
+.outro-voto.aprovar{border-left-color:var(--ok);background:var(--ok-bg)}
+.outro-voto.aprovar .ov-rot{color:var(--ok)}
+.outro-voto.ajuste,.outro-voto.descartar{border-left-color:var(--warn);background:var(--warn-bg)}
+.outro-voto.ajuste .ov-rot,.outro-voto.descartar .ov-rot{color:var(--warn)}
+.outro-voto.opcao{border-left-color:var(--accent);background:var(--accent-soft)}
+.outro-voto.opcao .ov-rot{color:var(--accent-ink)}
+.outro-voto.velho{border-left-style:dashed}
 .btn.perigo{color:var(--crit)}
 .voto-item h2{margin:var(--s3) 0 var(--s2);font-size:22px;line-height:1.3}
 .voto-desc{font-size:16px;line-height:1.6;max-width:68ch}
@@ -527,6 +544,52 @@ a.bn:hover,a.bn:focus-visible{border-color:var(--ink-3)}
 .g-fase .g-max{height:18px}
 .g-rot{position:absolute;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--ink-2);white-space:nowrap}
 @media (max-width:700px){.g-nome{flex-basis:170px}}
+.grafo{margin-top:var(--s6)}
+.grafo h2{margin-top:0}
+.grafo-leia{max-width:80ch;line-height:1.6;margin:0 0 var(--s2)}
+.grafo-svg{width:100%;height:auto;display:block}
+.grafo-rol{border:0}
+.grafo-rol .grafo-svg{min-width:860px}
+.grafo-svg text{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.grafo-svg .ar{stroke:var(--line);stroke-width:1.2;fill:none}
+.grafo-svg .ar.forte{stroke:var(--ink-3);stroke-width:2}
+.grafo-svg .ar.fino{stroke-width:.9}
+.grafo-svg .ar.bp{stroke:var(--warn);stroke-dasharray:4 3;stroke-width:1.1}
+.grafo-svg .no-centro circle{fill:var(--lat-bg);stroke:var(--amarelo);stroke-width:3}
+.grafo-svg .no-centro text{fill:var(--amarelo);stroke:var(--lat-bg);font-weight:800;font-size:19px}
+.grafo-svg .no-pilar circle{fill:var(--accent-solid);stroke:var(--panel);stroke-width:3}
+.grafo-svg .no-pilar text{fill:var(--on-accent);stroke:none;font-weight:700;font-size:14px}
+.grafo-svg .no-pilar text.sub{font-size:11.5px;font-weight:500}
+.grafo-svg .no-mod circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.grafo-svg .rot-mod{fill:var(--accent-ink);font-size:12px;font-weight:600}
+.grafo-svg .rot-grupo{fill:var(--warn);font-size:12px;font-weight:600}
+.grafo-svg .rot-no{fill:var(--ink);font-size:13px}
+.grafo-svg .rot-no.rot-bp{fill:var(--warn);font-style:italic}
+.grafo-svg .sol circle{stroke:var(--panel);stroke-width:1.5}
+.grafo-svg .sol.mvp circle{fill:var(--accent)}
+.grafo-svg .sol.outra circle{fill:var(--ink-3)}
+.grafo-svg .sol.fora circle{fill:var(--line)}
+.grafo-svg .bp-no rect{fill:var(--panel);stroke:var(--ok);stroke-width:1.8}
+.grafo-svg .bp-no.proposta rect{stroke:var(--warn);stroke-dasharray:3 2.5;fill:var(--warn-bg)}
+.grafo-svg a{cursor:pointer}
+.grafo-svg .no-mod:hover circle,.grafo-svg .no-mod:focus-visible circle{fill:var(--accent);stroke:var(--ink)}
+.grafo-svg .no-pilar:hover circle,.grafo-svg .no-pilar:focus-visible circle{stroke:var(--amarelo);stroke-width:4}
+.gg-lista{list-style:none;margin:0 0 var(--s4);padding:0}
+.gg-item{padding:var(--s3) 0;border-top:1px solid var(--line-soft);display:grid;gap:4px}
+.gg-cab{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gg-cab a{color:var(--ink);text-decoration:none}
+.gg-cab a:hover{text-decoration:underline}
+.gg-item p{margin:0;line-height:1.5}
+.gg-bp{font-size:12.5px;padding:4px 8px;border-radius:var(--radius-sm);border-left:3px solid var(--ok);background:var(--ok-bg)}
+.gg-bp.a-validar{border-left:3px dashed var(--warn);background:var(--warn-bg)}
+.gg-grupo{font-size:15px;margin:var(--s6) 0 var(--s1)}
+.gg-grupo a{color:var(--accent-ink);text-decoration:none}
+.grafo-svg a:hover circle,.grafo-svg a:focus-visible circle,.grafo-svg a:hover rect,.grafo-svg a:focus-visible rect{stroke:var(--ink);stroke-width:2.5}
+.grafo-svg a:hover text,.grafo-svg a:focus-visible text{font-weight:700}
+.g-leg-sol{background:var(--accent);border-radius:50%!important;width:12px!important;height:12px!important}
+.g-leg-outra{background:var(--ink-3);border-radius:50%!important;width:12px!important;height:12px!important}
+.g-leg-bp{background:var(--panel);border:1.8px solid var(--ok)}
+.g-leg-bpp{background:var(--warn-bg);border:1.8px dashed var(--warn)}
 .lt-linha{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:10px;align-items:center;margin:8px 0;font-size:12px}
 .lt-trilho{position:relative;height:20px;background:var(--line-soft);border-radius:6px}
 .lt-trilho span{position:absolute;top:0;bottom:0;border-radius:6px}
@@ -1033,7 +1096,7 @@ function grade(max, y, w, l) {
 }
 /** Barras empilhadas: mudanças por dia, uma cor por pessoa. */
 function graficoMudancas(dias) {
-  const pessoas = [...new Set([papeis().negocio, papeis().tecnica, ...mudancas().map((m) => m.por)].filter(Boolean))].slice(0, 4);
+  const pessoas = [...new Set([papeis().negocio, papeis().tecnica, papeis().design, ...mudancas().map((m) => m.por)].filter(Boolean))].slice(0, 4);
   const idx = Object.fromEntries(dias.map((d, i) => [d, i]));
   const cont = pessoas.map(() => dias.map(() => ({ n: 0, ag: 0 })));
   for (const m of mudancas()) { const i = idx[diaDe(m.em)], p = pessoas.indexOf(m.por); if (i == null || p < 0) continue; cont[p][i].n++; if (m.executor === "agente") cont[p][i].ag++; }
@@ -1118,7 +1181,7 @@ function vVisao() {
 
     <a href="#roadmap" class="cartao bn"><div class="rot">${!mvp.itens.length ? "MVP recomendado" : mvp.itens.every((x) => estado("cap", x.id) === "aprovada") ? "MVP fechado" : "MVP em planejamento"}</div>
       <div class="val">${mvp.itens.length ? `${num(mvp.semMin, 0)}–${num(mvp.semMax, 0)}<small> sem</small>` : `${num(recMin, 0)}–${num(recMax, 0)}<small> sem</small>`}</div>
-      <div class="det">${mvp.itens.length && mvp.fimMin ? `${mvp.itens.length} soluções · fim entre ${dataBR(mvp.fimMin)} e ${dataBR(mvp.fimMax)}${(() => { const f = mvp.itens.filter((x) => estado("cap", x.id) !== "aprovada").length; return f ? `. <b>${f}</b> ainda sem os dois votos: o prazo só vale quando todas forem aprovadas.` : ""; })()}` : `${recMvp.length} capacidades sugeridas. Escolher no Roadmap →`}</div></a>
+      <div class="det">${mvp.itens.length && mvp.fimMin ? `${mvp.itens.length} soluções · fim entre ${dataBR(mvp.fimMin)} e ${dataBR(mvp.fimMax)}${(() => { const f = mvp.itens.filter((x) => estado("cap", x.id) !== "aprovada").length; return f ? `. <b>${f}</b> ainda sem os três votos: o prazo só vale quando todas forem aprovadas.` : ""; })()}` : `${recMvp.length} capacidades sugeridas. Escolher no Roadmap →`}</div></a>
     ${tile("Problemas aprovados", `${probAp}<small>/${probs().length}</small>`, barra(probAp, probs().length) + delta(ultimos7(ms.prob)), "#problemas")}
     ${tile("Soluções aprovadas", `${capAp}<small>/${caps().length}</small>`, barra(capAp, caps().length) + delta(ultimos7(ms.cap)), "#solucoes")}
     ${tile("Estudos concluídos", `${feitos}<small>/${estudos.length}</small>`, barra(feitos, estudos.length) + delta(ultimos7(ms.est)), "#estudos")}
@@ -1194,7 +1257,7 @@ function vBenchmarks() {
         return `<td class="cel" tabindex="0" data-ref="${esc(r.id)}" data-tema="${esc(t.id)}"><span class="nivel ${nivel}">${rot[nivel]}${n?.hipotese ? '<span class="h">h</span>' : ""}</span></td>`; }).join("")}</tr>`).join("")}
   </table></div>
   <h2>Boas práticas</h2>
-  <p class="meta" style="max-width:80ch">Vindas dos estudos. Nenhuma vale até Leonardo e Matheus aprovarem. Dá para votar aqui ou em Esperando vocês, onde elas aparecem junto com o resto.</p>
+  <p class="meta" style="max-width:80ch">Vindas dos estudos. Nenhuma vale até Leonardo, Matheus e Guilherme aprovarem. Dá para votar aqui ou em Esperando vocês, onde elas aparecem junto com o resto.</p>
   <div class="rolagem"><table><tr><th>Prática</th><th>Onde aparece</th><th>Aprovação</th><th>No Rock Mall</th></tr>
   ${(cat.boasPraticas ?? []).map((b) => `<tr><td>${esc(b.texto)}</td><td>${(b.refs ?? []).map((id) => esc(S.col.referencias[id]?.nome ?? id)).join(", ")}</td>
     <td>${b.id ? `${tagEstado("bp", b.id)}${meuPapel() && S.podeEscrever && !fechado(estado("bp", b.id)) ? `<div><button type="button" class="btn leve" data-ir-votar="bp|${esc(b.id)}">${votos("bp", b.id)[meuPapel()]?.valido ? "Mudar meu voto" : "Votar"}</button></div>` : ""}` : '<span class="tag">sem id</span>'}</td><td class="meta">${esc(b.aplica)}</td></tr>`).join("")}</table></div>`;
@@ -1235,11 +1298,11 @@ function vSolucoes() {
       : `<p class="aviso">${todas.length ? "Nenhuma solução deste problema com essa tag." : `Nenhuma solução proposta para este problema.${aberto ? " Use “Propor solução”." : ""}`}</p>`}
     </section>`;
   };
-  $("#vista").innerHTML = `<ol class="passos-sol"><li><b>Problema aprovado</b> pelos dois, em Problemas.</li><li><b>Solução votada aqui:</b> abra a solução proposta e vote, ou proponha outra.</li><li><b>Solução aprovada</b> vai para o Roadmap, com fase e prazo.</li></ol>
+  $("#vista").innerHTML = `<ol class="passos-sol"><li><b>Problema aprovado</b> pelos três, em Problemas.</li><li><b>Solução votada aqui:</b> abra a solução proposta e vote, ou proponha outra.</li><li><b>Solução aprovada</b> vai para o Roadmap, com fase e prazo.</li></ol>
     <div class="filtros">${filtroTags("capacidades", caps().map((c) => c.id))}</div>
     ${orfas.length ? `<div class="aviso"><b>${orfas.length} ${orfas.length === 1 ? "solução não responde" : "soluções não respondem"} a nenhum problema.</b> Ligue cada uma a um problema: ${orfas.map((c) => `<a href="#solucoes" data-cap="${esc(c.id)}">${esc(c.titulo)}</a>`).join(", ")}.</div>` : ""}
     <h2>Problemas aprovados <span class="meta">${aprov.length}</span></h2>
-    ${aprov.length ? aprov.map((p) => bloco(p, true)).join("") : '<p class="vazio">Nenhum problema aprovado pelos dois ainda. Quando vocês aprovarem um em Problemas, ele aparece aqui com as soluções para votar.</p>'}
+    ${aprov.length ? aprov.map((p) => bloco(p, true)).join("") : '<p class="vazio">Nenhum problema aprovado pelos três ainda. Quando vocês aprovarem um em Problemas, ele aparece aqui com as soluções para votar.</p>'}
     ${emVoto.length ? `<details class="sol-espera" ${S.solEspera ? "open" : ""}><summary><b>Problemas ainda em votação</b> <span class="meta">${emVoto.length} · as soluções deles só entram em votação quando o problema for aprovado</span></summary>${emVoto.map((p) => bloco(p, false)).join("")}</details>` : ""}`;
 }
 
@@ -1292,6 +1355,7 @@ function vRoadmap() {
   <p class="meta dica-quadro" id="dica-quadro" hidden>Há mais fases à direita: role o quadro para o lado.</p>
   <h2 class="sr">Quadro de fases</h2>
   <div class="quadro">${[NAO, ...fases().map((f) => f.id)].map(coluna).join("")}</div>
+  ${grafoRockMall()}
   ${linhaDoTempo()}`;
   ligarArraste();
   const q = $(".quadro"), dica = $("#dica-quadro");
@@ -1304,7 +1368,7 @@ function cartaoCap(c) {
   if (rec && f === NAO) selo = `<span class="tag roxo">sugestão: ${esc(nomeFase(rec))}</span>`;
   else if (rec && rec !== f) selo = `<span class="tag alerta">rec.: ${esc(nomeFase(rec))}</span>`;
   else if (rec) selo = '<span class="tag ok">recomendado</span>';
-  if (estado("cap", c.id) !== "aprovada") selo = `<span class="tag" title="Ainda sem os dois votos">falta aprovação</span>` + selo;
+  if (estado("cap", c.id) !== "aprovada") selo = `<span class="tag" title="Ainda sem os três votos">falta aprovação</span>` + selo;
   return `<div class="item ${rec && f !== NAO && rec !== f ? "diverge" : ""}" draggable="${S.podeEscrever}" data-id="${esc(c.id)}" tabindex="0">
     <div class="t">${esc(c.titulo)}</div>
     ${ligacao(c)}
@@ -1342,6 +1406,151 @@ function plano(cenario) {
   }
   return grupos;
 }
+// ---------- grafo do Rock Mall ----------
+// Centro: Rock Mall. Em volta: Admin (com os módulos dentro), Mini App (front do cliente) e Integrações.
+// Das bolas saem as soluções; das soluções, as boas práticas. Boa prática ainda sem os três votos fica tracejada.
+const PILARES = {
+  admin: { nome: "Admin", ang: 180, dica: "Backoffice da Rock e dos sellers" },
+  miniapp: { nome: "Mini App", ang: -48, dica: "Front do cliente, dentro do superapp do canal" },
+  integracoes: { nome: "Integrações", ang: 48, dica: "Plataforma e integrações com canais, sellers, pagamento e dados" },
+};
+const pilarDe = (c) => (c.lado === "admin" ? "admin" : c.lado === "plataforma" ? "integracoes" : "miniapp");
+// Grupos dentro de cada parte. Admin: os módulos. Mini App: a jornada do cliente. Integrações: com quem integramos.
+// O grupo vem do módulo da solução; GRUPO_ID corrige o que o módulo não diz (ex.: onboarding é ativação, não vitrine).
+const GRUPOS_PILAR = {
+  miniapp: { ordem: ["Acesso e ativação", "Vitrine e descoberta", "Produto e oferta", "Carrinho e pagamento", "Pós-venda", "Benefícios", "Comunicação"],
+    modulo: { Plataforma: "Acesso e ativação", "Vitrine e descoberta": "Vitrine e descoberta", "Produto e oferta": "Produto e oferta", "Carrinho e checkout": "Carrinho e pagamento", "Pagamento e financeiro": "Carrinho e pagamento", "Pedidos e pós-venda": "Pós-venda", "Promoções e benefícios": "Benefícios", "Comunicação": "Comunicação" } },
+  integracoes: { ordem: ["Canais e superapp", "Catálogo e sellers do LL", "Checkout, frete e pagamento", "Dados e monitoramento", "Base técnica"],
+    modulo: { "Canal e configuração": "Canais e superapp", Plataforma: "Canais e superapp", "Lançamento": "Canais e superapp", "Catálogo e curadoria": "Catálogo e sellers do LL", "Produto e oferta": "Catálogo e sellers do LL", "Vitrine e descoberta": "Catálogo e sellers do LL", "Carrinho e checkout": "Checkout, frete e pagamento", "Pagamento e financeiro": "Checkout, frete e pagamento", "Dados e observabilidade": "Dados e monitoramento" } },
+};
+const GRUPO_ID = { "onboarding-termos": "Acesso e ativação", "cupom-boas-vindas": "Acesso e ativação", indicacao: "Acesso e ativação", "rock-ads": "Vitrine e descoberta", "base-tecnica": "Base técnica" };
+function grupoDe(c) { const k = pilarDe(c); if (k === "admin") return c.modulo; return GRUPO_ID[c.id] ?? GRUPOS_PILAR[k].modulo[c.modulo] ?? c.modulo; }
+const ordGrupo = (c) => { const k = pilarDe(c), l = k === "admin" ? catalogo().modulos ?? [] : GRUPOS_PILAR[k].ordem, i = l.indexOf(grupoDe(c)); return i < 0 ? 99 : i; };
+/** Fase usada no grafo: a escolhida no quadro; sem escolha, a recomendada pelos estudos. */
+const faseGrafo = (c) => { const f = faseDe(c.id); return f !== NAO ? f : c.recomendacao?.fase ?? NAO; };
+/** Soluções ligadas a uma boa prática: campo solucoes, ou ids e títulos citados em "No Rock Mall". */
+function solucoesDaPratica(b) {
+  const txt = String(b.aplica ?? "").toLowerCase();
+  return caps().filter((c) => (b.solucoes ?? []).includes(c.id) || txt.includes(c.id) || txt.includes(String(c.titulo).toLowerCase())).map((c) => c.id);
+}
+/** O que o mapa mostra no recorte escolhido: soluções e boas práticas (com as soluções ligadas). */
+function recorteGrafo(modo = S.grafoFiltro ?? "tudo") {
+  const vivas = caps().filter((c) => estado("cap", c.id) !== "descartada");
+  const sols = vivas.filter((c) => modo === "tudo" || (modo === "mvp" ? faseGrafo(c) === "mvp" : ![NAO, "fora"].includes(faseGrafo(c))));
+  const ids = new Set(sols.map((c) => c.id));
+  const bps = (catalogo().boasPraticas ?? []).filter((b) => b.id && (!fechado(estado("bp", b.id)) || estado("bp", b.id) === "aprovada"))
+    .map((b) => ({ ...b, ok: estado("bp", b.id) === "aprovada", liga: solucoesDaPratica(b) }))
+    .filter((b) => (modo === "tudo" || b.ok) && (modo !== "mvp" || b.liga.some((id) => ids.has(id))));
+  return { modo, sols, ids, bps };
+}
+const ROT_RECORTE = { tudo: "tudo, com boas práticas a validar", mvp: "só MVP", fases: "todas as fases" };
+function grafoRockMall() {
+  const { modo, sols, ids, bps } = recorteGrafo();
+  // Árvore radial: centro → partes → (módulos do Admin) → soluções → boas práticas. As folhas ficam num anel, com o nome para fora.
+  const bpDe = (cid) => bps.filter((b) => b.liga.find((id) => ids.has(id)) === cid);
+  const folhas = [], grupos = [];
+  const somar = (k, lista) => {
+    const ini = folhas.length;
+    for (const c of lista) { folhas.push({ tipo: "sol", c, grupo: k }); for (const b of bpDe(c.id)) folhas.push({ tipo: "bp", b, pai: c.id, grupo: k }); }
+    if (folhas.length > ini) { grupos.push({ k, ini, fim: folhas.length - 1 }); folhas.push({ tipo: "vao" }, { tipo: "vao" }); }
+  };
+  somar("admin", sols.filter((c) => pilarDe(c) === "admin").sort((a, b) => ordGrupo(a) - ordGrupo(b) || a.titulo.localeCompare(b.titulo)));
+  somar("miniapp", sols.filter((c) => pilarDe(c) === "miniapp").sort((a, b) => ordGrupo(a) - ordGrupo(b) || a.titulo.localeCompare(b.titulo)));
+  somar("integracoes", sols.filter((c) => pilarDe(c) === "integracoes").sort((a, b) => ordGrupo(a) - ordGrupo(b) || a.titulo.localeCompare(b.titulo)));
+  const soltas = bps.filter((b) => !b.liga.some((id) => ids.has(id)));
+  if (soltas.length) { const ini = folhas.length; for (const b of soltas) folhas.push({ tipo: "bp", b, pai: null, grupo: "soltas" }); grupos.push({ k: "soltas", ini, fim: folhas.length - 1 }); folhas.push({ tipo: "vao" }, { tipo: "vao" }); }
+  const N = Math.max(folhas.length, 12), passo = 360 / N;
+  const adm = grupos.find((g) => g.k === "admin"), giro = adm ? 180 - ((adm.ini + adm.fim) / 2) * passo : 180;
+  const angDe = (i) => giro + i * passo, rad = (g) => (g * Math.PI) / 180;
+  const R = { pilar: 165, mod: 280, folha: 475, bp: 475 };
+  const pt = (ang, r) => ({ x: r * Math.cos(rad(ang)), y: r * Math.sin(rad(ang)) });
+  const f2 = (n) => n.toFixed(1), arestas = [], nos = [];
+  const medio = (is) => is.reduce((s, i) => s + angDe(i), 0) / is.length;
+  const corta = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+  const rotulo = (ang, r, txt, cls) => { const a = ((ang % 360) + 360) % 360, esq = a > 90 && a < 270, p = pt(ang, r);
+    return `<text class="${cls}" x="${f2(p.x)}" y="${f2(p.y)}" dy="0.35em" text-anchor="${esq ? "end" : "start"}" transform="rotate(${f2(esq ? ang + 180 : ang)} ${f2(p.x)} ${f2(p.y)})">${esc(txt)}</text>`; };
+  const posSol = {};
+  folhas.forEach((f, i) => { if (f.tipo === "sol") posSol[f.c.id] = { ang: angDe(i), ...pt(angDe(i), R.folha) }; });
+  // Partes, módulos e ligações.
+  const pilSvg = [], modSvg = [];
+  for (const g of grupos) {
+    const idx = []; for (let i = g.ini; i <= g.fim; i++) if (folhas[i].tipo === "sol" || g.k === "soltas") idx.push(i);
+    const a = medio(idx);
+    if (g.k === "soltas") { // boas práticas ainda sem solução ligada: saem direto do centro, tracejadas
+      for (const i of idx) { const p = pt(angDe(i), R.bp); arestas.push(`<line class="ar bp" x1="0" y1="0" x2="${f2(p.x)}" y2="${f2(p.y)}"/>`); }
+      pilSvg.push(rotulo(a, 86, "boas práticas sem solução ligada", "rot-grupo"));
+      continue;
+    }
+    const P = PILARES[g.k], pp = pt(a, R.pilar), n = idx.length;
+    arestas.push(`<line class="ar forte" x1="0" y1="0" x2="${f2(pp.x)}" y2="${f2(pp.y)}"/>`);
+    pilSvg.push(`<a class="no-pilar" href="#roadmap" data-grupo-grafo="${esc(g.k)}|" aria-label="${esc(`Abrir a lista de ${P.nome}`)}"><title>${esc(`${P.nome}: ${P.dica}. ${n} ${n === 1 ? "solução" : "soluções"} neste recorte.`)}</title><circle cx="${f2(pp.x)}" cy="${f2(pp.y)}" r="${g.k === "admin" ? 54 : 52}"/><text x="${f2(pp.x)}" y="${f2(pp.y - 3)}" text-anchor="middle">${esc(P.nome)}</text><text x="${f2(pp.x)}" y="${f2(pp.y + 14)}" text-anchor="middle" class="sub">${n} ${n === 1 ? "solução" : "soluções"}</text></a>`);
+    {
+      const porMod = {}; for (const i of idx) (porMod[grupoDe(folhas[i].c)] ??= []).push(i);
+      for (const [m, is] of Object.entries(porMod)) {
+        const am = medio(is), pm = pt(am, R.mod), r = 9 + Math.min(is.length, 9) * 1.4;
+        arestas.push(`<line class="ar" x1="${f2(pp.x)}" y1="${f2(pp.y)}" x2="${f2(pm.x)}" y2="${f2(pm.y)}"/>`);
+        for (const i of is) { const s = posSol[folhas[i].c.id]; arestas.push(`<line class="ar fino" x1="${f2(pm.x)}" y1="${f2(pm.y)}" x2="${f2(s.x)}" y2="${f2(s.y)}"/>`); }
+        modSvg.push(`<a class="no-mod" href="#roadmap" data-grupo-grafo="${esc(g.k)}|${esc(m)}" aria-label="${esc(`Abrir a lista de ${m}`)}"><title>${esc(`${m}: ${is.length} ${is.length === 1 ? "solução" : "soluções"}`)}</title><circle cx="${f2(pm.x)}" cy="${f2(pm.y)}" r="${f2(r)}"/>${rotulo(am, R.mod + r + 5, corta(m, 21), "rot-mod")}</a>`);
+      }
+    }
+  }
+  // Folhas: soluções (círculo) e boas práticas (losango).
+  folhas.forEach((f, i) => {
+    const ang = angDe(i);
+    if (f.tipo === "sol") {
+      const c = f.c, p = posSol[c.id], fase = faseGrafo(c), cls = fase === "mvp" ? "mvp" : fase === NAO || fase === "fora" ? "fora" : "outra";
+      const desc = `${c.titulo} · ${c.modulo} · ${nomeFase(fase)}${faseDe(c.id) === NAO ? " (recomendada)" : ""} · ${ROT_ESTADO[estado("cap", c.id)][0]}${c.lado === "ambos" ? " · afeta também o admin" : ""}`;
+      nos.push(`<a class="sol ${cls}" href="#roadmap" data-cap="${esc(c.id)}" aria-label="${esc(desc)}"><title>${esc(desc)}</title><circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="${fase === "mvp" ? 7 : 5.5}"/>${rotulo(ang, R.folha + 12, corta(c.titulo, 34), "rot-no")}</a>`);
+    } else if (f.tipo === "bp") {
+      const b = f.b, p = pt(ang, R.bp);
+      if (f.pai) { const s = posSol[f.pai]; arestas.push(`<path class="ar bp" d="M${f2(s.x)},${f2(s.y)} Q${f2(pt((ang + s.ang) / 2, R.folha - 26).x)},${f2(pt((ang + s.ang) / 2, R.folha - 26).y)} ${f2(p.x)},${f2(p.y)}"/>`); }
+      const desc = `Boa prática ${b.ok ? "aprovada" : "a validar, ainda sem os três votos"}: ${b.texto}`;
+      const alvo = b.ok ? 'href="#benchmarks"' : `href="#votar" data-ir-votar="bp|${esc(b.id)}"`;
+      nos.push(`<a class="bp-no ${b.ok ? "" : "proposta"}" ${alvo} aria-label="${esc(desc)}"><title>${esc(desc)}</title><rect x="${f2(p.x - 5.5)}" y="${f2(p.y - 5.5)}" width="11" height="11" rx="1.5" transform="rotate(45 ${f2(p.x)} ${f2(p.y)})"/>${rotulo(ang, R.bp + 12, corta(b.texto, 34), `rot-no ${b.ok ? "" : "rot-bp"}`)}</a>`);
+    }
+  });
+  const chips = [["tudo", "Tudo, com boas práticas a validar"], ["mvp", "Só MVP"], ["fases", "Todas as fases"]]
+    .map(([v, n]) => `<button type="button" class="chip ${modo === v ? "on" : ""}" data-grafo="${v}" aria-pressed="${modo === v}">${n}</button>`).join("");
+  const lista = Object.entries(PILARES).map(([k, p]) => { const l = sols.filter((c) => pilarDe(c) === k);
+    return `<li><b>${esc(p.nome)}</b> (${l.length})<ul>${l.map((c) => `<li><a href="#roadmap" data-cap="${esc(c.id)}">${esc(c.titulo)}</a> <span class="meta">${esc(c.modulo)} · ${esc(nomeFase(faseGrafo(c)))}</span>${bpDe(c.id).map((b) => `<br><span class="meta">${b.ok ? "Boa prática aprovada" : "Boa prática a validar"}: ${esc(b.texto)}</span>`).join("")}</li>`).join("")}</ul></li>`; }).join("")
+    + (soltas.length ? `<li><b>Boas práticas sem solução ligada</b> (${soltas.length})<ul>${soltas.map((b) => `<li>${esc(b.texto)} <span class="meta">${b.ok ? "aprovada" : "a validar"}</span></li>`).join("")}</ul></li>` : "");
+  const L = R.folha + 250;
+  return `<section class="cartao grafo" aria-labelledby="grafo-t"><h2 id="grafo-t">O Rock Mall em um mapa</h2>
+    <p class="grafo-leia"><b>Como ler:</b> no centro, o Rock Mall. Em volta, as três partes do produto: o <b>Admin</b> (dividido pelos módulos), o <b>Mini App</b>, que é o front do cliente (dividido pela jornada: acesso e ativação, vitrine, produto, carrinho e pagamento, pós-venda, benefícios e comunicação), e as <b>Integrações</b> (divididas por com quem integramos: canais, catálogo e sellers do LL, checkout e pagamento, dados). Na borda, as soluções de cada parte e, logo ao lado, as boas práticas dos estudos ligadas a elas. Losango tracejado é boa prática que vocês ainda não validaram. Clique numa parte (Admin, Mini App, Integrações) ou num grupo para abrir a lista em texto. Clique numa solução para ver os detalhes, ou numa boa prática tracejada para votar.</p>
+    <p class="meta">A fase de cada solução é a escolhida no quadro acima; sem escolha, vale a recomendada pelos estudos. Soluções do lado "ambos" aparecem no Mini App. "Só MVP" e "Todas as fases" mostram só as boas práticas já aprovadas por vocês três.</p>
+    <div class="filtros"><div class="grupo-filtro" role="group" aria-label="Recorte do mapa">${chips}</div><span class="meta">${sols.length} ${sols.length === 1 ? "solução" : "soluções"} · ${bps.length} ${bps.length === 1 ? "boa prática" : "boas práticas"}</span></div>
+    <div class="g-legenda meta"><span><i class="g-leg-sol"></i>solução no MVP</span><span><i class="g-leg-outra"></i>solução em outra fase</span><span><i class="g-leg-bp"></i>boa prática aprovada</span><span><i class="g-leg-bpp"></i>boa prática a validar</span></div>
+    <div class="rolagem grafo-rol"><svg class="grafo-svg" viewBox="${-L} ${-L} ${2 * L} ${2 * L}" role="img" aria-label="Mapa do Rock Mall: ${sols.length} soluções e ${bps.length} boas práticas neste recorte">
+      ${arestas.join("")}${modSvg.join("")}${pilSvg.join("")}
+      <g class="no-centro"><circle cx="0" cy="0" r="64"/><text x="0" y="6" text-anchor="middle">Rock Mall</text></g>
+      ${nos.join("")}</svg></div>
+    <details class="g-tabela"><summary>Ver como lista</summary><ul class="doc-lista">${lista}</ul></details></section>`;
+}
+/** Card do grafo: a lista de uma parte inteira ou de um grupo, no recorte atual do mapa. */
+function gavetaGrupoGrafo(g) {
+  const { k, grupo } = S.gaveta, P = PILARES[k]; if (!P) return fecharGaveta();
+  const { modo, sols, bps } = recorteGrafo();
+  const doPilar = sols.filter((c) => pilarDe(c) === k).sort((a, b) => ordGrupo(a) - ordGrupo(b) || a.titulo.localeCompare(b.titulo));
+  const lista = grupo ? doPilar.filter((c) => grupoDe(c) === grupo) : doPilar;
+  const grupos = [...new Set(lista.map(grupoDe))];
+  const mvp = lista.filter((c) => faseGrafo(c) === "mvp").length;
+  const bpsDe = (c) => bps.filter((b) => b.liga.includes(c.id));
+  const nBps = new Set(lista.flatMap((c) => bpsDe(c).map((b) => b.id))).size;
+  const item = (c) => { const f = faseGrafo(c), ps = (c.problemas ?? []).map((p) => S.col.problemas[p]?.titulo).filter(Boolean);
+    return `<li class="gg-item">
+      <div class="gg-cab"><a href="#roadmap" data-cap="${esc(c.id)}"><b>${esc(c.titulo)}</b></a><span class="tag ${f === "mvp" ? "roxo" : ""}">${esc(nomeFase(f))}${faseDe(c.id) === NAO ? " · recomendada" : ""}</span>${tagEstado("cap", c.id)}</div>
+      <p class="meta">${esc(c.descricao)}</p>
+      ${ps.length ? `<p class="meta"><b>${c.habilitador ? "Habilita" : "Resolve"}:</b> ${esc(ps.join("; "))}</p>` : ""}
+      ${bpsDe(c).map((b) => `<p class="gg-bp ${b.ok ? "ok" : "a-validar"}"><span aria-hidden="true">◆</span> <b>${b.ok ? "Boa prática aprovada" : "Boa prática a validar"}:</b> ${esc(b.texto)}${!b.ok && meuPapel() && S.podeEscrever ? ` <button type="button" class="btn leve" data-ir-votar="bp|${esc(b.id)}">Votar</button>` : ""}</p>`).join("")}
+    </li>`; };
+  g.innerHTML = `<button type="button" class="btn leve fechar" data-acao="fechar">Fechar</button>
+    <div class="tags"><span class="tag roxo">${esc(P.nome)}</span><span class="tag">recorte: ${esc(ROT_RECORTE[modo])}</span></div>
+    <h2 id="gaveta-titulo">${esc(grupo || P.nome)}</h2>
+    <p class="meta">${grupo ? `Grupo do ${esc(P.nome)}.` : esc(P.dica) + "."} ${lista.length} ${lista.length === 1 ? "solução" : "soluções"}, ${mvp} no MVP${nBps ? `, ${nBps} ${nBps === 1 ? "boa prática ligada" : "boas práticas ligadas"}` : ""}. Clique no nome de uma solução para ver os detalhes.</p>
+    ${lista.length ? grupos.map((gr) => `${grupo ? "" : `<h3 class="gg-grupo"><a href="#roadmap" data-grupo-grafo="${esc(k)}|${esc(gr)}">${esc(gr)}</a> <span class="meta">${lista.filter((c) => grupoDe(c) === gr).length}</span></h3>`}<ul class="gg-lista">${lista.filter((c) => grupoDe(c) === gr).map(item).join("")}</ul>`).join("")
+      : '<p class="vazio">Nenhuma solução deste grupo neste recorte. Troque o recorte no mapa para ver mais.</p>'}
+    ${grupo ? `<p><button type="button" class="btn leve" data-grupo-grafo="${esc(k)}|">Ver ${esc(P.nome)} inteiro</button></p>` : ""}`;
+}
 function linhaDoTempo() {
   const temEscolha = caps().some((c) => faseDe(c.id) !== NAO && faseDe(c.id) !== "fora");
   const cen = S.cenarioGantt ?? (temEscolha ? "escolha" : "rec");
@@ -1376,7 +1585,7 @@ function linhaDoTempo() {
       ${barra(l.ini, l.fim, l.fimMax, ok ? "" : "pend", `${dur(l.sem, l.semMax)}${ok ? "" : " · falta aprovação"}`)}</div>`; }).join("")}</details>`).join("");
   return `<section class="cartao gantt" aria-labelledby="gantt-t">${cab}
     ${cen === "rec" && !temEscolha ? '<div class="em-aberto"><b>Ainda não há fase escolhida</b><p>Nenhuma solução foi classificada no quadro acima, então o cronograma usa a fase que os estudos recomendam. Quando vocês moverem soluções, troque para "Fases escolhidas".</p></div>' : ""}
-    <div class="g-legenda meta"><span><i class="lg-bar"></i>duração provável</span><span><i class="lg-max"></i>até o pior caso</span><span><i class="lg-pend"></i>solução ainda sem os dois votos</span><span><i class="lg-folga"></i>feriado ou recesso</span></div>
+    <div class="g-legenda meta"><span><i class="lg-bar"></i>duração provável</span><span><i class="lg-max"></i>até o pior caso</span><span><i class="lg-pend"></i>solução ainda sem os três votos</span><span><i class="lg-folga"></i>feriado ou recesso</span></div>
     <div class="g-rolagem" tabindex="0" aria-label="Cronograma; role para o lado"><div class="g-grade"><div class="g-linha g-topo"><div class="g-nome meta">Solução e problema</div>${eixo}</div>${linhas}</div></div></section>`;
 }
 
@@ -1417,14 +1626,14 @@ function vDecisoes() {
   $("#vista").innerHTML = `${abertas ? `<p class="aviso-leve"><a href="#votar">${abertas} ${abertas === 1 ? "pergunta aberta espera" : "perguntas abertas esperam"} resposta em Esperando vocês</a>.</p>` : ""}
   ${hsTodas.length ? `<section class="herdadas" aria-labelledby="her-t"><h2 id="her-t">Herdadas do estudo de 24/11, a confirmar <span class="meta">${hs.length}</span></h2>
     <div class="filtros">${filtroTags("herdadas", hsTodas.map((h) => h.id))}</div>
-    <p class="meta" style="max-width:80ch">O estudo já tinha decidido isto antes do painel. Passa a valer como decisão do projeto quando vocês dois votarem <b>Manter</b>. <b>Rever</b> pede o que mudar e vira conversa.</p>
+    <p class="meta" style="max-width:80ch">O estudo já tinha decidido isto antes do painel. Passa a valer como decisão do projeto quando vocês três votarem <b>Manter</b>. <b>Rever</b> pede o que mudar e vira conversa.</p>
     ${Object.entries(AREA_HER).map(([k, rot]) => { const l = hs.filter((h) => (h.area || "produto") === k); if (!l.length) return "";
       const falta = eu ? l.filter((h) => !votos("her", h.id)[eu]?.valido).length : 0;
       return `<details class="her-grupo" ${S.herAberto?.[k] ? "open" : ""} data-her-grupo="${k}"><summary><b>${rot}</b> <span class="meta">${l.length} decisões${eu ? ` · ${falta ? `faltam ${falta} votos seus` : "você já votou em todas"}` : ""}</span></summary><div class="her-lista">${l.map(herCartao).join("")}</div></details>`; }).join("")}
     </section><h2>Decisões do projeto</h2>` : ""}
   <div class="filtros"><input class="campo" id="busca-dec" placeholder="Buscar decisão" value="${esc(S.filtros.buscaDec ?? "")}" data-filtro="buscaDec" aria-label="Buscar decisão"><span class="meta">${vis.length} de ${decs.length} decisões, da mais recente para a mais antiga</span></div>
   <dl class="registro">${vis.map((d) => `<div class="reg-item"><dt><span class="cod">${esc(d.id)}</span> ${esc(d.tema)} <span class="meta">· ${esc(d.data)}${d.por ? ` · ${esc(nome(d.por))}` : ""}</span></dt>
-    <dd>${d.herdada ? '<span class="tag">herdada do estudo, confirmada pelos dois</span>' : ""}<p>${esc(d.texto)}</p>${d.motivo ? `<p class="meta"><b>Por quê:</b> ${esc(d.motivo)}</p>` : ""}${d.proposta ? `<p class="meta">Resposta à pergunta ${esc(d.proposta)}.</p>` : ""}</dd></div>`).join("") || '<p class="vazio">Nenhuma decisão com esse termo.</p>'}</dl>`;
+    <dd>${d.herdada ? '<span class="tag">herdada do estudo, confirmada pelos três</span>' : ""}<p>${esc(d.texto)}</p>${d.motivo ? `<p class="meta"><b>Por quê:</b> ${esc(d.motivo)}</p>` : ""}${d.proposta ? `<p class="meta">Resposta à pergunta ${esc(d.proposta)}.</p>` : ""}</dd></div>`).join("") || '<p class="vazio">Nenhuma decisão com esse termo.</p>'}</dl>`;
 }
 function vPendencias() {
   const ps = lista("pendencias");
@@ -1437,9 +1646,9 @@ function vPendencias() {
 }
 
 async function responder(id) {
-  // Pergunta aberta: cada papel escolhe uma opção. Só vira decisão quando os dois escolhem a mesma.
+  // Pergunta aberta: cada papel escolhe uma opção. Só vira decisão quando os três escolhem a mesma.
   const p = S.col.propostas[id], papel = meuPapel();
-  if (!p || !papel) return toast("Só quem tem papel de aprovação (negócio ou técnica) responde.");
+  if (!p || !papel) return toast("Só quem tem papel de aprovação (negócio, técnica ou design) responde.");
   const escolha = Number(document.querySelector(`input[name="op-${CSS.escape(id)}"]:checked`)?.value);
   if (!Number.isInteger(escolha)) return toast("Escolha uma opção.");
   const obs = $(`#obs-${CSS.escape(id)}`)?.value.trim() ?? "";
@@ -1449,16 +1658,17 @@ async function responder(id) {
   });
   if (!ok) return;
   S.votos[`${S.eu}/prop--${id}`] = { tipo: "prop", id, voto: "opcao", escolha, comentario: obs, papel, marca: marca(p), ...carimbo() };
-  const outro = Object.keys(PAPEIS).find((k) => k !== papel), vo = votos("prop", id)[outro];
-  if (!vo?.valido) return toast(`Resposta registrada. Vira decisão quando ${NOME_PAPEL[outro]} escolher a mesma opção.`);
-  if (vo.escolha !== escolha) return toast(`Vocês escolheram opções diferentes (${NOME_PAPEL[outro]}: “${p.opcoes[vo.escolha]}”). Conversem; quem mudar de ideia responde de novo.`);
+  const outros = Object.keys(PAPEIS).filter((k) => k !== papel), vs = votos("prop", id);
+  const faltam = outros.filter((k) => !vs[k]?.valido), diferentes = outros.filter((k) => vs[k]?.valido && vs[k].escolha !== escolha);
+  if (diferentes.length) return toast(`Vocês escolheram opções diferentes (${diferentes.map((k) => `${NOME_PAPEL[k]}: “${p.opcoes[vs[k].escolha]}”`).join("; ")}). Conversem; quem mudar de ideia responde de novo.`);
+  if (faltam.length) return toast(`Resposta registrada. Vira decisão quando ${faltam.map((k) => NOME_PAPEL[k]).join(" e ")} escolher${faltam.length > 1 ? "em" : ""} a mesma opção.`);
   const did = `D-${id}`;
   return aplicar(async () => {
-    await S.db.doc(`decisoes/${did}`).set({ id: did, data: new Date().toISOString().slice(0, 10), tema: p.pergunta, texto: p.opcoes[escolha], motivo: [obs, vo.comentario].filter(Boolean).join(" · ") || p.motivo,
+    await S.db.doc(`decisoes/${did}`).set({ id: did, data: new Date().toISOString().slice(0, 10), tema: p.pergunta, texto: p.opcoes[escolha], motivo: [obs, ...outros.map((k) => vs[k].comentario)].filter(Boolean).join(" · ") || p.motivo,
       proposta: id, escopo: "produto", aprovadoPor: Object.values(papeis()), ordem: Date.now(), ...carimbo() });
     await S.db.doc(`propostas/${id}`).update({ status: "respondida", escolha, ...carimbo() });
   }, [{ area: ["decisoes"], alvo: { colecao: "propostas", id, titulo: `${id} · ${p.pergunta}` }, campo: "decisão", de: "aberta", para: p.opcoes[escolha],
-    evidencia: `Leonardo e Matheus escolheram a mesma opção.${obs ? ` ${obs}` : ""}` }], "Decisão registrada: vocês dois concordaram.");
+    evidencia: `Leonardo, Matheus e Guilherme escolheram a mesma opção.${obs ? ` ${obs}` : ""}` }], "Decisão registrada: vocês três concordaram.");
 }
 
 // ---------- estudos ----------
@@ -1472,7 +1682,7 @@ const ST_ESTUDO = {
   feito: { rot: "Feito", ic: "✓", cls: "feito" },
 };
 const pillEstudo = (st) => { const x = ST_ESTUDO[st] ?? ST_ESTUDO.ideia; return `<span class="pill-st ${x.cls}"><span aria-hidden="true">${x.ic}</span>${x.rot}</span>`; };
-/** Markdown simples → HTML seguro: títulos, listas, tabelas, negrito, código e links https. */
+/** Markdown simples → HTML seguro: títulos, listas (com e sem número), tabelas, blocos de código, linha divisória, negrito, código e links https. */
 function mdHtml(md) {
   const inl = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/(https:\/\/[^\s<|)]+)/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)}</a>`);
@@ -1481,6 +1691,15 @@ function mdHtml(md) {
     const l = L[i];
     if (!l.trim()) continue;
     let m;
+    if (/^\s*```/.test(l)) {
+      const cod = []; i++; while (i < L.length && !/^\s*```/.test(L[i])) cod.push(L[i++]);
+      out.push(`<pre><code>${esc(cod.join("\n"))}</code></pre>`); continue;
+    }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { out.push("<hr>"); continue; }
+    if (/^\s*\d+\.\s+/.test(l)) {
+      const it = []; while (i < L.length && /^\s*\d+\.\s+/.test(L[i])) it.push(L[i++].replace(/^\s*\d+\.\s+/, "")); i--;
+      out.push(`<ol>${it.map((x) => `<li>${inl(x)}</li>`).join("")}</ol>`); continue;
+    }
     if ((m = l.match(/^(#{1,4})\s+(.*)/))) { const n = Math.min(4, m[1].length + 1); out.push(`<h${n}>${inl(m[2])}</h${n}>`); continue; }
     if (l.startsWith("|")) {
       const rows = []; while (i < L.length && L[i].startsWith("|")) rows.push(L[i++]); i--;
@@ -1493,7 +1712,7 @@ function mdHtml(md) {
       const it = []; while (i < L.length && /^\s*[-*]\s+/.test(L[i])) it.push(L[i++].replace(/^\s*[-*]\s+/, "")); i--;
       out.push(`<ul>${it.map((x) => `<li>${inl(x)}</li>`).join("")}</ul>`); continue;
     }
-    const par = [l]; while (i + 1 < L.length && L[i + 1].trim() && !/^(#|\||\s*[-*]\s)/.test(L[i + 1])) par.push(L[++i]);
+    const par = [l]; while (i + 1 < L.length && L[i + 1].trim() && !/^(#|\||\s*[-*]\s|\s*\d+\.\s|\s*```|\s*(-{3,}|\*{3,})\s*$)/.test(L[i + 1])) par.push(L[++i]);
     out.push(`<p>${inl(par.join(" "))}</p>`);
   }
   return out.join("");
@@ -1554,9 +1773,9 @@ function vMudancas() {
 // ---------- aprovação dupla ----------
 // Cada voto fica em aprovacoes/<id da pessoa>/itens/<tipo>:<id>: só a própria pessoa grava ali (regra do banco).
 // O estado do item é calculado dos votos válidos; nada de estado gravado no item, então votos e estado nunca divergem.
-const PAPEIS = { negocio: "Negócio", tecnica: "Técnica" };
+const PAPEIS = { negocio: "Negócio", tecnica: "Técnica", design: "Design" };
 const ROT_VOTO = { aprovar: "aprovou", ajuste: "pediu ajuste", descartar: "propôs descartar" };
-const papeis = () => ({ negocio: null, tecnica: null, ...(S.col.config.papeis ?? {}) });
+const papeis = () => ({ negocio: null, tecnica: null, design: null, ...(S.col.config.papeis ?? {}) });
 const meuPapel = () => Object.keys(PAPEIS).find((k) => papeis()[k] && papeis()[k] === S.eu) ?? null;
 /** Marca do texto votado: se o título ou a descrição mudarem, o voto deixa de valer. */
 function marca(item) {
@@ -1576,11 +1795,11 @@ const tagHtml = (h) => (!h.tocaTela ? '<p class="meta">Não mexe em tela: sem ev
   : (h.tagueamento ?? []).length ? `<div class="rolagem"><table><tr><th>Evento</th><th>id_da_tag</th><th>Parâmetros</th><th>Página</th></tr>${h.tagueamento.map((t) => `<tr><td class="mono">${esc(t.evento)}</td><td class="mono">${esc(t.id_da_tag)}</td><td>${esc(t.parametros)}</td><td>${esc(t.pagina)}</td></tr>`).join("")}</table></div>`
   : '<p class="aviso">Mexe em tela, mas ainda sem eventos do tagbook GA4. Peça ajuste.</p>');
 const azureHtml = (id) => (id ? `<span class="tag ok">no Azure #${esc(id)}</span>` : '<span class="tag">ainda não está no Azure</span>');
-/** Decisões que valem: as aprovadas aqui e as herdadas do estudo que vocês dois confirmaram. */
+/** Decisões que valem: as aprovadas aqui e as herdadas do estudo que vocês três confirmaram. */
 function decisoesProduto() {
   const proprias = lista("decisoes").filter((d) => d.escopo === "produto");
   const herdadas = lista("herdadas").filter((h) => estado("her", h.id) === "aprovada").map((h) => ({ id: `H${String(h.ordem ?? 0).padStart(2, "0")}`, tema: h.titulo, texto: h.texto, data: h.data || "2026-11-24",
-    motivo: `Herdada do estudo de 24/11 (${h.onde || "estudo"}); confirmada por Leonardo e Matheus.`, herdada: true, escopo: "produto" }));
+    motivo: `Herdada do estudo de 24/11 (${h.onde || "estudo"}); confirmada por Leonardo, Matheus e Guilherme.`, herdada: true, escopo: "produto" }));
   return [...proprias, ...herdadas];
 }
 const AREA_HER = { negocio: "Regra de negócio", produto: "Produto e UX", operacao: "Operação e Admin", tecnica: "Arquitetura" };
@@ -1607,10 +1826,10 @@ const fechado = (e) => ["aprovado", "aprovada", "descartado", "descartada"].incl
 const ROT_ESTADO = { proposto: ["em votação", ""], rascunho: ["em votação", ""], ajuste: ["ajuste pedido", "alerta"], "descarte-proposto": ["descarte proposto", "alerta"],
   aprovado: ["aprovado", "ok"], aprovada: ["aprovada", "ok"], descartado: ["descartado", "crit"], descartada: ["descartada", "crit"] };
 const tagEstado = (tipo, id) => { const [n, c] = ROT_ESTADO[estado(tipo, id)]; return `<span class="tag ${c}">${n}</span>`; };
-// Fotos escolhidas pelo time para cada papel (Leonardo = negócio, Matheus = técnica).
-const AVATAR = { negocio: "data:image/jpeg;base64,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", tecnica: "data:image/jpeg;base64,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" };
-const NOME_PAPEL = { negocio: "Leonardo", tecnica: "Matheus" };
-const papelDe = (uid) => Object.keys(PAPEIS).find((k) => papeis()[k] === uid) ?? (/matheus/i.test(nome(uid)) ? "tecnica" : /leonardo/i.test(nome(uid)) ? "negocio" : null);
+// Fotos escolhidas pelo time para cada papel (Leonardo = negócio, Matheus = técnica, Guilherme = design).
+const AVATAR = { negocio: "data:image/jpeg;base64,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", tecnica: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAgKADAAQAAAABAAAAgAAAAAD/wAARCACAAIADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwACAgICAgIDAgIDBQMDAwUGBQUFBQYIBgYGBgYICggICAgICAoKCgoKCgoKDAwMDAwMDg4ODg4PDw8PDw8PDw8P/9sAQwECAgIEBAQHBAQHEAsJCxAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ/90ABAAI/9oADAMBAAIRAxEAPwCvr3jjw1dXd5oeqwM8I4EqYbDeoH+yeK82jMSRN5J3x7jtbGNw9ce9cMsrby7LvJJY575Ndg8xjtolQY//AFV/PtDBww/uwP7d4by32MnJdT1P4NeIf7J8dJbSkRw6kvkE9t3Va+2soBxwfSvzIhvpdOuoNQhcCWB1kX6rzX6I6NrsesaPaatDgpdRLID7kc/rX6fwpjXKLpN7H4d45ZGqeIhi4L4t/kdvGwZUUdRVrKfMM5bBqpaNHLArNxinSMi5Ydq+klP3rH4VTp2V2UjcOhyTVWaZC2Qfu9frTLo7sjHJFZyAAsPXn61rF3OVmqsqEZBqVWGQV6GsoqqYx1qbzsIoHDDrVCZckfH51e0tsXkbZ2896yN6lQxOCf51HPI6QPIjbWVSQayqzsmaUKfNNI1r9St/MdwKk9axXHzqGGO/PcVm6Tcyy2ELyHcSOST1wauh8rycYqqTXKmKtC02izwZQvWno3yOGHU4FU0ZdwJqaRiVwOK0bT2OdwP/0Pnq1RZ5lVsjJAOO1dWrqR1+Xn5vSsmO2Fvrd1GOVilkH5Ma27u0uIbaKaWIpHMCUYj5W2nBwfY1+F41WqNdj+8slrxlQjNvc5+4cM+3g9+e9fW/wK8Rf2j4Vm0uY5k0yQoB32OMj9c18gXSyGYMccD+des/BLWxpvi/+zpn2RanG0XP/PTqv616/DuNcMRFPqfM+KWSxxeVyklrHU+9LB91uGBAyKstK0a445rjrW+8uNYxkMOvpmtBb9p1WQ/Kfev0icXc/jCc1sWLi4uPPcqRkDjiqJldsyqQW9KgvbqaCXDDaSMjOOQay98rDhxhucVvQfunNWibLyyu/mHAz2qQTLuA6k1hw7t+S2SPU09vOdyFI+o5q5yS6kRpSZtmbJAIG09CKbPuMEqKCSyHAHWsh1ureIMVZyfQdB3NXNN1W3W9DyyhFQEFjziuKrVTizXD05KoiPTfOtdPjinXYy5BB6jmnyXOchcHDYH0rnfEPiVB5lxasJkkYc4wMVgWHiMXTGOYhGzxj1rqw2sE0TjFaq0zvHunBVABWoLom1AHDKa5lA8KeZMCo65p5vSYyQee1S9XZGFj/9HzHR9Puda1S4GmWsl3NNIfljUsSWJPQV9f6V8Im1v4b2Gh+JYTYX9tO0yNgGRVZskceor4y8KeINa8M3C3uh3klnMSCWQ4z7EdCK+07L4ypo/w40/xJ4lzeX15K0YSLEbsqtgtzxwK/lHjDG4uUr4VdT+vs6wWNpUKNOj0+8+W/ilpvhTw7qS+F/DqGe4tebi6dyzNIf4MdBjvXmFpqD6ZqltfQNhraVJB9VNej/FbUvB/iLUh4p8KzNHJcHFzbOu1w/8Af9DnvivILiF1beo6EfrXq5XWrKMJSvzH3WWYf2mCdPEbtWdz9S9Fm0vVNNsr4qjR3USSKx6ncM1p6Xpr6bfifV4M2TZKEDI5PGfTFeLfBea51fwFo8soZW06doWJB2lTyvOAOM19cabcxXOhaggAPlJjkegr9nlipOKn3P4xzXAU8Pi6lHs2eb+JdE8IXVw95cawIWA+VBjhR6V59arpdzJcQ2l2JfIBI7E49K1fEkcDLbEqM+X1x71yumMo1KRgMjyz+fSuzDVpctj5/FUlzCzTFIgysSTS6TrP2W/hhlHmi4IQegri7zxHF9omtupQkcDpW34e1qDTb6wvLyFZYLmTy9rEBh8wwy596qqp9R03Hl0Zu/F7W9Q8N3semaNYNuCLI0iydQe2K+cdY+IWraXL9q1C1dYZh05PI+lfV3jTwzqetave3ySRiFioUyOAAAOn4V4Z470UeHrm2s9Ulhk3JvBBBGCPWvj6Gb1vb+xktD6Spl1GNFVov3jy/S/ilPq89ppEOnkGV9iu2eS3Y/SvVGt5rG8RLobHBBYA9K87tTpr3ESW8sYkZ12ngYJPrXtcZsBBd/2pBvey2Bnzz9a+2w1dxjynw2Khzzc29T0PDS6eIrg5MqgqfT0rhFv5Ddz2EpxJbttz6iur1HV7OCSIRBjD5SkewI4rk/Dl5FcapqZMImEp4yOmPenh6srts0mou0T/0vKrS0IABOMD0/xrrbHwV418arb6fodjcX4hykYSM7FB55PCj6k1+iXw7/ZV8I6Akd14pmbW7tSGEZGyBD16dW/GvpWLTLDR7RbTTrWK2t0GAkSBFH4AV+aYDgxt89Z/I/pTiDxhowfLg48z7s/L7wn+x34t1ORD4q1GDSkODsT97L9McL+tfU3hf9mL4W+FZYJri0bWbhCMvdHK5H+wOOvrmvcpH8i8KnrV67ZlKhfQH9a+qwuR0KO0bn5LmniHmmLvGVRpPtoc9478LRyeBLm00KBLQ2oYosShQvHG0DHNeL/CieS98MX5mYtMcqd33i44I/OvTPiJ8d/hX8P9Jls/EuuQi7uMhbaE+dMT7opOB9a8G+EGqtc+NtV1XSQ02gzwrdIpGATNygHoepqMfUpwpSfRHysfaTrJvVs9c1P4Zrd2kHmNtm2fNWIPhPZ2cstyZm8wphB1HI4/Wsrx78YddsLs29rp+xNy4Z3x0PPA7YrsLLxuNc0Y6hmO3KqBtLcjA5JB/Svj48T043UOh9BiOH6sUpTW54LbfCKW18UibxJKkOnBsuYvmLE8/hWJ4p8P6HceKLbR/CF8LuMMGQNkmJuuMn35r0eTxZDqTT7XO+WTYhHRtvcZ7ep7V8VePfEHirwB8Q5NT0CfzFuWMoAXeFwcYNexluazxKckeDjMuVHQ7Hx58UrqxS/8I6rc3AkgfY7JGCocccHrj1rJ8QfETQvHIsbqezNsbGFIHyv3mVcE496+a/EfijXPEl7dXGoOzSTuZXAG3k/Suo8B6tNaLK7wPdBjnGMnGOK68Tl0HyztqclDFzfNBvQ7rVNU0GGzeW2gKyqPkIjIAIOQc1e0P4m3cBH9oaeL6Erh03Ab8dDWFr+vy32i3SRafMqsjLnjAOK8Zgi19kWOFZQcYA4yOK9GirRscCtex9M2XxOunvltotNMTXJEa+ZICEUnj8q90uoovBGgHXby4hkn2KzYcbQzdVZevfGa+D9E0bxR/aNldbDLmZdo3csQele/fGDxZ4A0ye7s2STUtS1OBVaDcVjhYD0BHzA96+W4hzGpSq06dJ77n2fC2SRqwlVxCulsf//T/ZDcAp55ryvx38X/AId/D21kPivXILWVRkW4bzJ29giZNfmF8VP2z/iV4peXTvDDL4c09gcGBt1wyn+9Iehx6V8itrGoahcXF3fzyXMsrBmmdi7knrknmvFeMb0SPVp4FPVn6L+Pf24NMW6ePwRoLT46T3jlB9Qi5P518e+P/wBpn4vePHaK+1t7C1YMfs9mPIQj0Yj5j+dfOl7q08tzKidFOAc9qt21lfX5iitYmllZcBUBZjn2FXHna1MbwiyeO7mvAJp3MskpIZicsc+pPNfsj+zHcRaL8DtJutYmiV7gMQzsoPlqxEYOT6dK/Oz4c/sm/G3x7bRT2WhvYWjkgT3h8lCP7wB+Y/lXSeKPgH4n+HvhiT4e+J9WaDWdRuVmtyJi8McMfCk4PCuxP+FfL8T0v3DUpWR7+SwVSqlFXaPqf4z+ONN0/VFORMJMMQrBl4PGCPpXig+MFldMbSWM6fLMQHIy6yqOQp/u896+b7r4aeNPh68umeMLqOWSHEkSwzeau0jPWswXDzXchaUxzBQQc8Bc85r4PAYGnyvklzI+9qqc4R542PqE/Edry6+xWcwckgMU+UKvTaO+P51zfjzUr54d0EO8xqRk8EAjrXD+B1fWdVke2RQu8KhxgY/nVvxZ/bkt/d2MTJHDbAjJGcnvj2r63JaHLU0PgOIJbnGQy6mhlmXTNwdMFjnDDtiuv8J3GpujLBp4gfgYb5cjFY8MnjeezNuFC28aAhwB82OldLocXii7kZNRk+yzDhflBJUD619VVvfc+Pw8X71ixevrUej3LeRCFycjJJJPXivOpNd1zR9PfUJ1SCJW/eM3UA9AAe/0rsdZS9sNBvL641TyYYcklsDocV8b+JPGeqeI5J1eYvZQMVVSeC4/iNOM7KxzwTTTZ7joPxP1PRtV0/xXsFzFYT7zbscKVyQQcd8c/Wud8f8AjOTxL4kvPE1ujRRSsHiVyGIc9uMcA14r4O1+3fTLvT735pSxKEnnIOT7V6H4M+Hfj/x5qy3en6dJHoZzGLmX5YiR1IJ618xSy+pOtNz1tsfrOeZ7gvqeGVB2vGzXmf/U+KmMlxcyLjIAAz/Ovf8A4Z/s6/Ej4lWc2oaVZiw01OWu7nKREZ/h4yx+lfo78HP2Vvhl4QuJLnV7Ia/qET/665GY0I67Yun55r6W8XX+h6BpEFvcXFvpcUxMcYdlii+UE45wAABXnRwsYq53/WptWR+cHgT9iPwbp8i3Hi7VZtUmVsvDCBFFn0JOWI/KvuHwN8MPh94ItUh8M6DaWjKuBL5atLj3dsmvPfh78QrTxdqmo6TEY3ktGYRyRZMcqIcEgnvn0r2W51rSPD9r9r1y9hsIFGS88ixr+bEVr7eKVkcbpT+0tT0XTtsdqcHG2vlD9pd79r/RZNNsINSmWEnyvJEk6lWG1gRyEOeTUXif9sv4M+FUaGxv5NdvkyBFZpuUkernAxX5z+Lv2kPG2p+MtW8d2935Bu4nhSJlBWK3z8qAdiPWvz7jDMafsvYrWTP1fgDhDFYhSxlrQgt31Njx3qsqXst5r3yztERtPUMDwp+lfNE8pvGmlA4cnn0r6n134T2Wt+F7bx2+sTXovbRbogJuG9hnaCp4wc5zXzx4tsLXQdBs5CCl1c7mJJ4C9hX5/kmPpUYum97n3H1WpirTitEbfwU8daPYeLodF8TRyW1pJKYjcIwG1j90keme9dX4zgum8T6p5V4yQKzKOc5C+/vXzVbXWmBRGkgMi9ScgsfWvUtJvYda065vJXP2uKJjI24hfkHBbJweO1fbZVmEY1HKemh8VxRwlOMVGlJSb7HWRWHiZ7aSaXU1+xqmY1D8+wI+tbejWGqyzLaalfmWSQblMTc4Az19Bivk5PiPqRuZ4PLSW15EZJIJ98DtX1H4T8FRXnhew1G+uGub/UFSV40k2NFbyZTaMYPOR17V9U26kU4bn5xh8DThUlGs9EfLfxQ8dSX12dB012NtFKVAZsh2zjcR/KvHNe1VdKtRZW5DOw4wenqag8XSPpPiCa2uIyklqzqysCG3qcYOfTFcZp9pqvifU2itI2mnbgAc7QT39BXXSg7e8eJiakdUtj2r4GeCh428XWD6yxXTUuIUfbjMgLgFF+o61+02vafY6VI+m6bCtraW42RxoMKiqMAACvzp+Dfh7SvC11omkozz332uBnkxhAxcZ/wr9J/EYEmsXW/ld3Hp0pxtGpZHA17iuf/V/USz8TaF4T8Pz+IvE2oQ2FmzMTLKwAx6D1PsK+HPj1+1n8L/ABLpb+E9FsLjVXkbEdw6KkaSHo6hjkkduK+CvEnxj8cfFXU7ZvFF55lrpwIit0GyFCRklVHUk9Sea8slIm1lH3EgPkfhzXhzxUpKx61KgoR5mem6X+0J4t8OxXMPgm4fTPtTN5lxJiS5PzcgH7qgnsBXn2u+MfGPi+Y3Ot6jdapMxJHmyNJ78L0Arh9PtWuYYWQEuSTgc8Ma+/f2bvh5pGr/AAl+Kmui0E3iTTbBorZZF5iR1JYqD0Y4o9m3CwqdV+1Tlqj5N8HeHNZ1zUbfR9JtnvtRugSkMfLkAZJx7CvYL/8AZ7+JF/o8KjTXtLnU7n7HbJcMqCZ9m4quTycCuv8A2FFs2/aB0y3vPvXFtdxr6hjGcdehr7u/b2mvPCfwx8JatpEptr3StZjlhlT5cOiEg8fhXza4Ypym6lV3Z+o4rxNqrCrA4aChDrbqfFPgzXtd0vwNH4Buy8M9g7IXVsEKpIMZHsa4H4veGI7v+yby9vnKXVs3lgBRtaN8MCe9fb3gzwx4S/aZ8ADx54QK6T4qswUvrdCPLmmAySV6/P2NeGePPAc9/wCOvDng/UoDbyaTZrLdIecSTPuIPuABXlS4PX1hOC3NcNxRTeDunZpbHzzoP7NN3q1jpt/rGuWGkf2sPNSG4l2SCEHkgNwTjnGa6Dx7+zp4g8P+A9Q8deHL+PU/DEZEUc4BjeVWG1ZPLYevQisD9vTU9M0mbwxoOnXOby0g/wBXFIpSOIDqyjkMe3Na/wCz9rl14k/Z88Taf4g1C8vJwVmMMxfyktbZCIxGT8vLHkD0r6PFcPUYRtHdHyWScYVqmJVF/Cz4CntbvQLu+tLwMj23G1hjgjOfxBr6k+G/xc+HCaDCnjXVLnR9b0eEx2k8UTTRTxDkRyKD1GSAfT6V5r+0ALSOy8L3sEQF7facElccB9j7VLD1A4rxzwD4C1T4heKVtoImazs8NcupwAvoD6noK3w9JxVrnyea11CvUUe7PoSSHw78WPM8Watowvp4TJHPNakxG4C/cZiTjcR94gZPeu18L6f4V0CxhtbHw55Tucj5skNju3U13mmWLeFvDE2j6NpaR2dsDtUMc8evqa56HXdeiAa205f37AZK52n39K7qCPnq1RyNLQ7w6d4h0/U7uyESrcxuTnjCuDivuLVtTt9UvHvbJ1dJPnG05xnHH4V8F3VzrWXt7tFMKsCW29z2Br7K+A9/8ODpt3B43nljvZcGFkYnaMYPA71NRcvvkxpudoo//9byv4Pfsw/FLxxpi39hpX2W1n6XN23kpz7H5m49BXtPiz9i/T/h98P9a8Za/r5udR02AypFAm2LfuAwWbk9fQV+uN+tpp9rvwtvBAn+6iKo/QAV+dX7RPxu8PeLvAmqeHfBmo292bvbFOzuqnZux8m4juOuK8qMYxR3yhJ+ht/A/wCHfw58E/BTS/iBc6HafbI9NN3cXM0YkdmUE8bsgZr5O/ZR+MKQ/GrUtP8AEEm+08cfaLeVScr5khLR57e1TeOP2kHtfghb/Ci30iWxf7DBarelvMjnCPmTaVyBxx+Nfm9ofjiTw34sstagZoptPu1m+XPWJwQfXpXPWr+9psaWUFdn6L/ssadb6d+1xZWX+rSC9vY48dPlVwB/Svub/goxDJefAqAwjElpqMLnj+8GX+tfnp+zH4v03Vf2o9A8RWTbrfUdRldCTj/XoxP/AI8a/R39saWDxD8DPFlyW50+S3kQeySYP862i+ZNmE3rY+OP+CdGpahYeK/F1taEF5NLaREfhGkRvlyP0zXOfFfxR8c7vxhrni3wh4bj1aa/jYO0TFnt5VyoIyeQoHHFS/8ABPq4W38YeLdTkJ3QaJcP144au6/Z3+Ofhaw8UDSfHLiy8yX93cuP3TDJO2Q9jz1rN46jSklVdj1sPlmIq4afsVc/EjxNN4j1HXru78QvLNfvI3nmXO4NnkEHpjpiv0r8K/ETU9J/ZYs9P1KcS3t+0llaLtCGK2DZbp97gYBPrX3b8cvhz+zHo/hrWviKdC0671nVvkDRyZUGY/6wRqcbu+QOtfmP4zudPu4rew0vC6dYKBbKD8wX0I7ZPPNeTnma06cPclds9rhfg/EKTxVdWS0XqeJ/tBzg23gS3hBZjpp4HUnzCB+Jr6E+Evh2/wDDPhu20+2tBZzSASyvIuWkdxnk+1fO3xPin17xT4Gsbfl/s6oAO22ZsV9faPD4nmHl6jcfZn2gqVAOABjFdsNacWux8ZmCUcRUg99R92viIWV8wnjUJ0Cr948cVxUQ8WzbVgcL5pzIeMLXXz6XeSabdj+0W43EZwASK4a30a7ZgZtWWMo3zjd95R0rppM8SW5rCzVoovtF88x85FMYPBG4fpX03r/gqz0XQxqGmkRzrCHBjfDbiBXyPHZxnVbb+z7rzpPNXZHkZd88AfjX2H4lZ7LQ1tvFei3EWqOilHMoEQGB0AP9K87MarjUikepgqcXTbZ//9k=", design: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAFBgAEAgMHAQj/xAA8EAACAQMDAgMFBQYFBQEAAAABAgMABBEFEiExQQYTUSJhcYGRFDKhsfAjQlLB0eEHFSRickOCkqLxNP/EABkBAAMBAQEAAAAAAAAAAAAAAAECAwAEBf/EACARAAICAgIDAQEAAAAAAAAAAAABAhEhMQMSIkFRYRP/2gAMAwEAAhEDEQA/AOa+JLT7PqM20YDYYUZ0QPd6XFGuN2duateJNNlvbL7XAm7y/ZfHatXhVk0+JbedsF/a9ocZwSK5nLxLRjchm0zRxbWkcMrySFcnkHHPwovYaVbzSLGiIrNyF4557UMTUINwXaWIGOOcYx+vpRfTLtBKoD5QPnLBtyEc8YGDXPn2dKSWi/aaTbyj7qKobGGXGSD6VS1TwZYXgZliUS4yJIhgj+vTvREahDFvWYK0JYqzBQTu7A8n6Yz0rbc6oHwsLbyBkgEZGfUDLfLZRV1gEv0Q47SXRFmjurpnfBaPdGAOO4/Ck7VNTvp9RVmlB8wjbx2rqPiCI39pJDOgjEmdjFWDA+vIrkSh11COG5Ta1tu8xT2Iq3FJSJcsOtUOunTx6q0gUYdBtI+VCVjKyMCOhI/GsNAnksbm0nyMXEm1lPoaJTxATy4I++fzot0yeytEmWoF4nWeO7d45HVQoOM9qZoVwTxQ3xdGkuoJFgACAYPyzWTyBoUfts8pwGcEehq9pj3F3ewxRvJlfvAHqKqWFnLezNHboxmQ9F9KbrPQ73R51eDTL25uH+9tt3wv4U8mkCMW8lbxSn2JGMPmIzDAyepoJcG5t9JhkM0iyOw5zRXxGus306+ZpGohE9og2z4H4VV8SE+Rp1vs2MVBweD9K0QsDpdXMkZk8yRiOpzXourgywr5z4Zh3rdaxultPtx7LYwapBt17D6BgPxpqEOgXiiObbx0H5VK36nH/q24zwPyqVKigQs9Y063hktJ5mHmcOpiJxSNHetJcspJO1iE47g8U4bmDAgZIpbns0GtXEJZYN0m/wAxhxsbnd8uePdWjQc2Ek1IFkAld5Cm54oMBc+vJGff3GDRCx1IQOkbiXzFXBkUZ9kjjoenJHuz0ODirHpVleWLPaX0kEkUZkWO/ttnmjGdyspPOccHnv0qjp8qpMURnVWAYxnjDdwM9vQ/Ks0kiydsfrLUWlgCXmMJwWZw4IA6A7R9SM881Za51qK1MgttNSwJJhgnlBcj1bdwM+gxjig1hZzaraRi1uGVkYlAzkA/Hrjtz1H537fRbm01KN9ajgkiVDu2W7yMeMYEhBwOnp0790grY3I0jzRtdtr9DFd2iW8ir7X2cYXOe49flSn4oi0zUNbuLixi2xx4imkU8Sv+sCnzw74KtkdL66uJy0mcx8LhegOAOOmf7cBZ8RaAvh9xYpbYhMK/6rGDMQfvHHG7nnv0rRiotsSck1SF7Uwn+YadHCMESgDHxoxcx4kOR360C1yeNdZ0xIQQQVJPvJpguAd2eetOyKNMajJJoZqn2ZPEv+tVng8pc47cUUX71bhaNNqYkhkVW8kb1dchhQWA7LfgjRNOt1utXeQw2zABSRg5OenyH5096F5s8k0hCeUGODnmlHTpU1Pw1qNhBJHBJaFjNGyZDjqCvOexxx1FKWj+L9Rtrl1gmQROCSJW+fHqetJJNsvFYOzXlxZwKzu29xydpyR8hQf7dpOpZjubISqW2ft41OW9Oc80nXPixI4AzMFPcKcA/H1/vQ/TvEqXF7ui3FJJT5ansSAPqAPq1LUtoeo6Zp/xC8KR6aJr3Rottlt3ywL/ANI/xD3c8jtjPTpzWI5uYv8AmPzr6FkC6hM8Sgs0lsQ+BkJkDknpnrXAGtza3wgkGHimMbfEHH8q6OKXZHNzQ6s6RdAmXOOw7VK2XuBOcN2FSlsBtbCv070H1q0R9WtL3Lx+Uq5kK7oywJIV/QEZGaPmNS4zVC6kEOrFW85FaBQZI1Lgct95P3h9D7xSxdDJZCcdrpmpx2F5FLm4spY28ickIwjI3ITgjLDHPTnFYapottJfyT26tHtZzs24UpuJ5z04J/GoNDs9YWKfTZzaahgmKS2fiYDrtPGcHqDhh3HeqFhP5kAEMrI0OR7efYIPQ5+Yxmi0ysazYS0bVjpsjWbRhQWzGwGBgk5/nTAniiO4KpdRknI2qVyD7/hSrFqdtNGIbxdp7Moznnr69fxq9bajFbzDcA6g7h1GPr8v0KnJNaK4YfvvEEmkvFqGoQym0kJVti5CnjHHvxx8PeKBap47XXjNB/l7x20ZAHnEBgOxxk+lE9V8UQeXFYrFI+/mbyomkfA7BRznPy55963rFlcR2s1zD4Wmtowu8XDyDK+pOW57ZwB8KeKwRlsTb+VpfE1mW4y49n05p0uDyc0heaZvEdoxOfbH5063MuCfjTv0c6M48E1qnml/zJo4H8tjABuNYQy5brQzWb6O21RW8wbhFgg0FsbQb0yaGygM1levHe25Y+Z1356hh3H64pV1zU7TV9Rik03T1hvpMrOCAE3eoxXsd5EsjThiFKcY6ZoZZPObprm3CLmTKlu+KdI3d6Rcn0O9tfa1GXCDHspJk/HOK90GGJru3uFkfyUuSm0nPYHP1P4UQ8RXct3pi7iEl43KtUvCC/s1ExO3ziyj34A/p9aWb8XY/HmaR2fSI5o44HgjjW0mwzybsu7emOwrkf8Ailo503xa1xGmILpg49A/G4fkfnXUY5m0vT7fUISPKwFlgK5EnHUHse9VP8Q9HXW9PG0oJHUSwt6OOnX1GR86jxT6spyx7aFW5O6XJ9B+VSqhuc47cDg9alVOejM6/BNqFtAMwWrybZblhkoPh069Seg5r3UHlsvFCoxLR+XsO4duox+NA7cKkrLsP3ecDqfcatQXSgny7lMx8KlwpJQe4YINP/NNYDHkofLfT1vxvs5hFcEqxWRSyOV5GcEEMOzjle1KnigPpmp/apNi3MpzdRRyq3mEdXBHf1GBnrgHIqtLe3NwnlzXMsqHjagwp920cCvVUNGEYsqY4VgAMfD60YxpU2GU7dpFE6uiSYL5Rl9luOmfh76sJrbwsqxFdvI3ADp26jH0qpc6BayD2dy/8aGXejXFtiSzuDJtIODgEfOt1Rv6MdtP1C5DyGK0QpMBlz049M55of4jm16ztZnm1Gb7PIAjQlw3DHHJPPc0I0m714QLDbxyyeY20IDg5HYU3W/grV9WhWXXNTgtCekCL5jcepyB9M1OurtvBVzUo0tnO7PA1y1IB4cGmy7ufaIzRMf4cBL2Oe01Xzypzj7PhfhndWOpeE9WiLMkKTDrhG5/H+tZzi3skoSW0C4J/azQbxI0T6ghKc7B361fCSQymKaN45F+8jjBHyoRrqtLqipGCzbBtUDJJox2LIwnAjtW9nAxjisbKxm22ssbeyX6E8VfuNA159NMkekXjo3UrEScfDrVdkkggtopGZJVOSjDBU+8dqa/gEvpYu5JJtTNrAuWkO0D9dqfvC3hK2SzWMXDpdty82wEdewI6e+kHQCbzWZJAdzKoGR15P8Aauw+HFMexWwNuAxJ6/y/+VDleUjp4ljsW30+e302SGUPMU9kdCrL34+Hw61oiguW0LZNGUeBsJv/AHlHQ/T86M6vNtjHlNhgPvHsMf8AygT6jINFKyMGfewPPOPeDzUmOreTnXiRHg1aUwKxik9tQB09fxBqUZJWYBplUuODtzjrUqylgm4KxI1NpbW6iu4/aEZwwA6rkVbugs8CXcAB3Yzt7CtMN19swsiDbIMHv3rTo07WOoPp9yR5EpIQkZANdJy+yxDOCMKxDA5wf124q5GwwN/T4df1xVGd1tp3hdSrp6jnHY5/XSshPvUBccnsMD+nrWNYSWRGA5OOg285Pu9/SnvRPAcs1kk2pyyWxdc+RAAHX/kWBA+GDS34BtUn1v7TOqvDZoHUMTgysSF+gBPxxXTLnWvIixj9pjPPX41Hk5OuCsYOQtw+FLbQ/tk1vfyPNMConvBukhjxyqkcY69OvFUbKOZ50SSTf12hjgtjvj6UYufO1OUTOzYT9z31ct7VUj8x1XzMYJHYVyyk5s6klBFqxspCRtJVvvcGjC2rY9rbnsBVOC4hRWkjYnPr1FevqUaphpCuMkjk5p0opEm5Ng3xJ4btdYg2umJAMJKvDL8Pw4NLGgeGktdSngZSt1EBvuB1KkdvQfD8aav85UOR5ZycH2m6foVWhuGmu5Z4pFWZ4sg545IAH50O3pDKPthN5NNsYUgYIzbRtRfaY/LrSt4r8LN4lgcrbLFKoxDcPxKh9CRkFfd+VMET2tgGMud4bkk5LfH1/vVO78Sp5qxQsBuOCT2Heim1kzjeDmVl4dvfDrZuUQuCA7xZIJzxyQKdtAmiVVeR2G7gMqEqD6E9uvf1otc3Vu6nzwG8wBSjDhx6fOgM+pWtuwjRim7Gx92MH+FvXpwfXjJoyleRoxpUGNQvxgmRLhFUZClAAT8QTn8aVNY1FjYTDz1lIYjaCdynA4xRKWaT7OFLsoIy0Z/P3Um6zcTSTQRwgSSNIRgR4LDOMED5fShVjaRsVQERST7Ix1zmpRy3sY0hQX8ZSbHSM8YryiChAs/Zs5Rk7o34yev41lewfaU3c+0AwPofX8KwRvJlcDO1u/vr2KUIwRhgg+vT3V2nnluyuF1i1+y3YxeQZw+OWFarYNHI8DZDqCBz+s9Kr30D2kseo2hyoI3YopMY720h1G2A9nCyDjr3oGqx2/w/tC+m3NxuKES4Ug9goP8AOrpuJJLwpJ0Ujv0of4WupLLQLaTbthlnkVjnoeOD9K9vpFjuncMAD9MfrNcXIrkz0eLEEN1oPLVs8ZIPB/XrUnudrqAw3EDIB4Px/GlCLW5VTaJBlcEHtj9frmpLrG5CxZcnrgdKFMPWwpd6nJZNiIMy55cHiqUmuI8wBPssucZ5YDr/ACobJqcMgIEm1uSxJyDz+jVKWWMjd5oHUgHp/b9fPUw4QZutZRrd3D7CeA7HgnoK9shqWpwiXTULBPYMu7HIIOR7uMUqaWLjxBqqWkkg+zQ/eIOMDnv610KTU7S3hS200JZzQLt2NxuHHfv/AHrOKRrb0ZDQtav4U+031rGCuCOWZfh61iPAd7bZmGppcz9Qrx7QfmOlC4vEZLiKSQJJnjPIPr/Oilr4ifywqTKwPHuPwo3+C9ZfQPqmjeI7cP8A6QThhhGhbp8jSyZJra4xrELQqTwH9k5/X5Uza34xmt0Z7aRllBAUZ6+7P5Cl288a3eo2jWuo6ULgH7wcAfPPanim/QrdbYRbVbadFERCMf3hyff8fpW/wTpMl3e3WsXVsfs8LFIWf17nFI0dkwlMkbzW8J52KC7fAGm+bx9LbaWun6fYtFtUKHdgO3UjrRcPgva9lzX9Wto9RZShb2R0NShWi2pvraS4lJctKefkKlboK+QVrwkMoC+yygg5yPSq7YAJ2AgdfTFWphvhidcZyAB+utQIXhb2faxXUcZqtb420xt5uYm6Ejse9XrIrYz+ZZftLafiWAnnHqP13oIUE9s6AYlgyRnuta4Lltgw20jvjJ7VgnW/CxR/CUsMuBCly+Wz9zIUg/jQHVbHUxOqCPeB9yQMOlavAer3UIltVZWB9po+z44P4bfxp1V7RFAEY8sjIGeFNcnJ4ybO7izA561hrkTblg3DHTNULqTUIcia1mU+gU4H0rqJvESSP2dyHK56EfH1/vWu6ls3HLYBODleK3f6gvj+M5Ibu8ZCVjZl9e1EdK0O41CRHmu1jjJ9oA5OO9N2q22nSRORGd6gnzo02svzPHyPFJGn2moy6jcQWc+yWNDLGJBgSAEDjGcHke6qryWCT8H5DzdeF2sLBbrw/KWmVf2kO4fth8T35pWl1P7RIUu0MF0jcljjB79q2WHiy90u7MF/G0TrwVK84olqN3ofiGENcIEusYWZDhvn2pEmn5IrakriwO2pPFF5NyolQgbWbrx6d/nVWTVQOYJ5Np4KPk1jc6DJFzHfxNDjHJwf5/nWgWVohLXNxkdzxiqJRJNyMJtQaaUM4ZtoIzjisJNUmB3BiMjk4ovp2ivqoxZW8vlZ/wD0SsUjHw/i+VNuj+GdM0vZJsFxcD/rSjof9q9B+J99HCJuT+iLp9jrerBZLSCXyiT+1kIVPfyevyzRyDwYykPf6gzDvHAmB/5H+lOM8xzycmtJwwOe9DsJbNNkIbS2SC2XZEnCjP6zUrAqwPBGKlA1iBauzWabfT9GrNvgTKj/AHXGDu6Zodpsn7HaT8D6davsv7EbSN68g89v0KsTKV3EbbUzjAV/kORVGa3McpZcYzg0c1hBPaLcoPaXBPqePzoVccMrJ9yVN3zrWNgueHr0WGoRsWADcZzjHb+/ypzOoMSo3MCMjazff+eef16VzlwcEqcEdOaZtAvYb2EW043Sr9z2sE47A88493T4Uk43krwzrAWm1F4+Y5HB/wB6/wBKpyXmo3L4hgO4cbmJH581Za1VCDHbTKM8qq8j6cfTNZx3c0S7FL+yDz5QOPngfzqLR1ZM7KyEUgn1Sd5GUblRMOqe/wBocfWsbKWO68QT3cQk2JCVZpDySSPTp92qN3qTyqRJI6kHtyv04Aqpo935Gk6vfBiwEgjXB6nH96yTZHkaSo03wXUb29uZVDxqRGm4elGdN8GaZqWmx3cU93C54ZUYEZ+YoTCQmmxjyJSx9pj6k02eAZTPps8TZUo/APaqJs52VIfA1iGHmahfuF/d3Iv8jV6DQNJsJ2EdhE8i4KvN+0b/ANqPmIhulU9RUrPE2MblINHJjwSO3Un0rw5z1rBSVPSoWOf70lBMZlyea1PkLWxjnv8AjWDdOeaIDDI715W4CLHUfUVKxjlFu3lhh33H86JQyZjAOCevWhVyBHdZJBRsHjvW3cUcxseh+tWED2nftbSWFh90EqO5GP7UFYH7NJGMkwSZXjPsGs7DUGtLxJHB25ww9FOKs6zbLbXyyoQbO8TaHHQE9qwQYechgfeK8V3icFGIIPBXPBrYgIUFh7anY499Y5KMRjIPHurGG3StcS8QwXsqJOAF3OoAb/uHQ/Uc9qs3cM+OfZGODuJz9TzSKcbvZ9k/Gt9rqF1b4hWaTZjoD0HwPSpvjvReHM1sI6vcC2gYswaRgQpx0PrVXSbqRdKuLNYw6ySK/XnnA/l+NCZXkuJC8rl26ZNE7HmXyN+zzQE3fwk45o1SolKVsKNcTwQbd0TMcKsS+0xNGPBFxqDXc8MCrDIw9pZK0WHhW+0e/gvWdJmhfOD3FE9RF2utNqWlgRl0wyHHBoezPQcvZ9esB57xRTwry6p97HurfPdQanp8dzbMPvcr3X3GgUeoa9KwRpoySORkVog0nW7e/wDPtV3ROcyxGQAH4VmAOyvHBF5kzbVA5pV1XxjDHJGlgFfD7ZCw6UX1q01i9t2hgt1jOO8i/wBaUI/BWrLuMoiVjz98GgkvYWMEni/SfL9mQs4HTHetNp4x06SLNyTHJnoKAL4H1JjkSQ8/7x/WvH8E6mhwXg/8xTVEFsl9qMkt1JJbTP5THK81KuReFb1Y1XzIeB/GKlDxNbAWojNpA3cZFYze1a2kp++QVJ9QOleVKoAwnJ9geuM/OjWjj7fo2oWdz7UVuC0XqpHTmvalEyBNm5a5CnpIntfLNWgiSKVZAcLkH61KlD2YomNfOMfYDj161qnBTCBiRnvXlSsBm2BBtPw/nVkD2x/zr2pSyN6GW6jjj0a3mVT5ki+0xdifxNKdxqF0riNZWA3dc81KlaJjoWkafby6bBJIhZyMkljWGq2kMVsrIpB3j941KlJ7GMbuytxHkR/u56n0pDtp5mupwZXwM4G7pzUqU0dsMinJczh2AmkHP8RrWZ5j1lkP/ealSnFDVmM20ZLNnH8RqVKlIY//2Q==" };
+const NOME_PAPEL = { negocio: "Leonardo", tecnica: "Matheus", design: "Guilherme" };
+const papelDe = (uid) => Object.keys(PAPEIS).find((k) => papeis()[k] === uid) ?? (/matheus/i.test(nome(uid)) ? "tecnica" : /leonardo/i.test(nome(uid)) ? "negocio" : /guilherme/i.test(nome(uid)) ? "design" : null);
 const avatar = (uid, tam = 28, papel = papelDe(uid)) => papel && AVATAR[papel] ? `<img class="avatar" src="${AVATAR[papel]}" width="${tam}" height="${tam}" alt="">` : "";
 /** Itens que esperam o voto de uma pessoa: problemas primeiro, depois soluções cujo problema já foi aprovado. */
 function pendentesDe(uid) {
@@ -1627,7 +1846,7 @@ function pendentesPapel(papel) {
   const cs = caps().filter((c) => okProb(c) && falta("cap", c.id)).map((c) => ({ tipo: "cap", id: c.id }));
   const prs = lista("propostas").filter((x) => x.status === "aberta" && !votos("prop", x.id)[papel]?.valido).map((x) => ({ tipo: "prop", id: x.id }));
   const bps = (catalogo().boasPraticas ?? []).filter((b) => b.id && falta("bp", b.id)).map((b) => ({ tipo: "bp", id: b.id }));
-  // História só entra em votação depois que a solução dela é aprovada pelos dois (mesmo funil).
+  // História só entra em votação depois que a solução dela é aprovada pelos três (mesmo funil).
   const his = lista("historias").filter((h) => estado("cap", h.solucao) === "aprovada" && falta("his", h.id)).map((h) => ({ tipo: "his", id: h.id }));
   return [...prs, ...ps, ...cs, ...his, ...bps];
 }
@@ -1641,15 +1860,28 @@ function faixaDecisao(tipo, id) {
   const coment = Object.keys(PAPEIS).map((k) => vs[k]?.valido && vs[k].comentario ? `<p class="meta">${PAPEIS[k]}: “${esc(vs[k].comentario)}”</p>` : "").join("");
   const meuVoto = eu ? vs[eu] : null;
   const botoes = eu && S.podeEscrever && !fechado(e) ? `<div class="votar"><button type="button" class="btn ${meuVoto?.valido ? "" : "prim"}" data-ir-votar="${tipo}|${esc(id)}">${meuVoto?.valido ? "Mudar meu voto" : "Votar com o contexto"}</button></div>` : "";
-  return `<div class="decisao"><span class="rot-dec">Aprovação</span>${tagEstado(tipo, id)}${chip("negocio")}${chip("tecnica")}${coment}${botoes}</div>`;
+  return `<div class="decisao"><span class="rot-dec">Aprovação</span>${tagEstado(tipo, id)}${Object.keys(PAPEIS).map(chip).join("")}${coment}${botoes}</div>`;
+}
+/** O voto do outro aprovador em destaque, com o motivo: quem vota depois vê o que o outro decidiu e por quê. */
+function blocoOutro(k, tipo, id) {
+  const ps = papeis(), uid = ps[k], v = votos(tipo, id)[k];
+  const quem = `${AVATAR[k] ? `<img class="avatar" src="${AVATAR[k]}" width="26" height="26" alt="">` : ""}<b>${esc(uid ? nome(uid).split(" ")[0] : NOME_PAPEL[k])}</b> <span class="meta">${PAPEIS[k].toLowerCase()}</span>`;
+  if (!uid) return `<div class="outro-voto"><div class="ov-cab">${quem}</div><p class="meta">Este papel ainda não tem titular.</p></div>`;
+  if (!v) return `<div class="outro-voto"><div class="ov-cab">${quem}<span class="ov-rot">ainda não votou</span></div></div>`;
+  const p = tipo === "prop" ? S.col.propostas[id] : null;
+  const base = tipo === "prop" ? `Escolheu “${esc(p?.opcoes?.[v.escolha] ?? "?")}”` : ({ aprovar: "Aprovou", ajuste: "Pediu ajuste", descartar: "Propôs descartar" }[v.voto] ?? esc(v.voto));
+  const rot = v.valido ? base : `Votou antes: ${base.charAt(0).toLowerCase()}${base.slice(1)}`;
+  const motivo = v.comentario ? `<p class="ov-motivo">${tipo === "prop" || v.voto === "aprovar" ? "" : "<b>Por quê:</b> "}“${esc(v.comentario)}”</p>` : "";
+  const velho = v.valido ? "" : '<p class="meta">Este voto foi dado numa versão anterior do texto e não conta mais.</p>';
+  return `<div class="outro-voto ${v.valido ? esc(v.voto) : "velho"}"><div class="ov-cab">${quem}<span class="ov-rot">${rot}</span>${v.em ? `<span class="meta">${esc(dataHora(v.em))}</span>` : ""}</div>${motivo}${velho}</div>`;
 }
 async function votar(tipo, id, voto) {
   const it = itemDe(tipo, id), papel = meuPapel();
-  if (!it || !papel) return toast("Só quem tem papel de aprovação (negócio ou técnica) vota.");
+  if (!it || !papel) return toast("Só quem tem papel de aprovação (negócio, técnica ou design) vota.");
   let comentario = "";
   if (voto !== "aprovar") {
     const v = await dialogo({ titulo: voto === "ajuste" ? `Pedir ajuste em “${it.titulo}”` : `Descartar “${it.titulo}”`,
-      texto: voto === "ajuste" ? "O item volta para revisão. Quando o texto mudar, os votos são pedidos de novo." : "Só sai do funil se os dois votarem descartar.",
+      texto: voto === "ajuste" ? "O item volta para revisão. Quando o texto mudar, os votos são pedidos de novo." : "Só sai do funil se os três votarem descartar.",
       campos: [{ nome: "c", rotulo: voto === "ajuste" ? "O que precisa mudar?" : "Por que descartar?", tipo: "area", obrigatorio: true }], ok: voto === "ajuste" ? "Pedir ajuste" : "Votar descartar", perigo: voto === "descartar" });
     if (!v) return;
     comentario = v.c.trim();
@@ -1674,17 +1906,17 @@ function contextoVoto(tipo, id) {
   const bloco = (t, corpo) => (corpo ? `<section class="vb"><h3>${t}</h3>${corpo}</section>` : "");
   if (tipo === "his") {
     const sol = capPorId(it.solucao);
-    return { decidindo: `Se esta história <b>está pronta para virar User Story</b> da solução “${esc(sol?.titulo ?? it.solucao)}”: escopo claro, critérios de aceite testáveis e tagueamento certo. Aprovada por vocês dois, ela fica pronta para ir ao Azure DevOps quando o Leonardo pedir.`,
+    return { decidindo: `Se esta história <b>está pronta para virar User Story</b> da solução “${esc(sol?.titulo ?? it.solucao)}”: escopo claro, critérios de aceite testáveis e tagueamento certo. Aprovada por vocês três, ela fica pronta para ir ao Azure DevOps quando o Leonardo pedir.`,
       corpo: bloco("Solução (Feature no Azure)", `<p><a href="#votar" data-cap="${esc(it.solucao)}"><b>${esc(sol?.titulo ?? it.solucao)}</b></a> · ${esc(sol?.modulo ?? "")}</p>`)
         + bloco("Critérios de aceite", criteriosHtml(it))
         + bloco("Tagueamento GA4", tagHtml(it)) };
   }
   const probsDaCap = (it.problemas ?? []).map((pid) => S.col.problemas[pid]).filter(Boolean);
   const decidindo = ehBp
-    ? `Se esta prática <b>vale como regra para construir o Rock Mall</b>. Ela veio de um estudo de referência: não é uma decisão de adotar a plataforma, só de copiar o jeito de resolver. Aprovada por vocês dois, ela passa a valer nos próximos estudos e no refino das soluções.`
+    ? `Se esta prática <b>vale como regra para construir o Rock Mall</b>. Ela veio de um estudo de referência: não é uma decisão de adotar a plataforma, só de copiar o jeito de resolver. Aprovada por vocês três, ela passa a valer nos próximos estudos e no refino das soluções.`
     : ehProb
-    ? `Se este problema <b>é real e vale o time resolver</b>. Aprovado por vocês dois, ele vira base para soluções. Não é hora de julgar a solução, só o problema.`
-    : `Se esta é <b>uma boa forma de ${it.habilitador ? "destravar" : "resolver"} ${probsDaCap.map((x) => `“${esc(x.titulo)}”`).join(" e ") || "o problema ligado"}</b>, com um custo que faz sentido. Aprovada por vocês dois, ela passa a valer no roadmap e no prazo do MVP.`;
+    ? `Se este problema <b>é real e vale o time resolver</b>. Aprovado por vocês três, ele vira base para soluções. Não é hora de julgar a solução, só o problema.`
+    : `Se esta é <b>uma boa forma de ${it.habilitador ? "destravar" : "resolver"} ${probsDaCap.map((x) => `“${esc(x.titulo)}”`).join(" e ") || "o problema ligado"}</b>, com um custo que faz sentido. Aprovada por vocês três, ela passa a valer no roadmap e no prazo do MVP.`;
   let corpo = "";
   if (ehBp) {
     const refsBp = (it.refs ?? []).map((r) => S.col.referencias[r]?.nome ?? r);
@@ -1711,58 +1943,60 @@ function contextoVoto(tipo, id) {
   }
   return { decidindo, corpo };
 }
-function cardVoto(x, outro, ps) {
+function cardVoto(x, outros, ps) {
   const it = itemDe(x.tipo, x.id); if (!it) return "";
   if (x.tipo === "prop") return cardPergunta(it);
   const { decidindo, corpo } = contextoVoto(x.tipo, x.id), ehProb = x.tipo === "prob", ehBp = x.tipo === "bp";
-  const nomeOutro = outro && ps[outro] ? nome(ps[outro]) : `o titular de ${PAPEIS[outro ?? "tecnica"].toLowerCase()}`;
-  const vOutro = outro ? votos(x.tipo, x.id)[outro] : null, meu = votos(x.tipo, x.id)[meuPapel()];
+  const meu = votos(x.tipo, x.id)[meuPapel()];
   const chave = `${x.tipo}|${esc(x.id)}`, dis = S.podeEscrever ? "" : "disabled", k = `${x.tipo}:${x.id}`;
-  const situ = !outro || !ps[outro] ? `${PAPEIS[outro ?? "tecnica"]} ainda sem titular.` : !vOutro ? `${esc(nomeOutro)} ainda não votou.` : !vOutro.valido ? `${esc(nomeOutro)} votou numa versão anterior do texto.` : `${esc(nomeOutro)} ${ROT_VOTO[vOutro.voto]}${vOutro.comentario ? `: “${esc(vOutro.comentario)}”` : "."}`;
   return `<article class="cartao voto-card" id="voto-${esc(x.tipo)}-${esc(x.id)}" aria-labelledby="vt-${esc(x.tipo)}-${esc(x.id)}">
     <div class="tags"><span class="tag ${ehProb ? "" : "roxo"}">${ehBp ? "Boa prática" : ehProb ? "Problema" : x.tipo === "his" ? "História" : it.habilitador ? "Solução habilitadora" : "Solução"}</span>${it.lado ? tagLado(it.lado) : ""}${tagEstado(x.tipo, x.id)}${meu && !meu.valido ? '<span class="tag alerta">texto mudou desde o seu voto</span>' : ""}</div>
     <h3 id="vt-${esc(x.tipo)}-${esc(x.id)}">${esc(it.titulo)}</h3>
     ${ehBp ? "" : `<p class="voto-desc">${esc(it.descricao)}</p>`}
+    ${outros.map((k) => blocoOutro(k, x.tipo, x.id)).join("")}
     ${x.tipo === "cap" || x.tipo === "his" ? `<p class="meta"><b>Você decide:</b> ${decidindo}</p>` : ""}
     <details class="voto-ctx" data-voto-ctx="${esc(k)}" ${S.votoAberto?.[k] ? "open" : ""}><summary>Ver contexto e evidência</summary>${corpo}</details>
-    <p class="meta situ">${situ}</p>
+    
     <div class="votar">
-      <button type="button" class="btn prim" data-votar="${chave}|aprovar" ${dis} title="Vale quando os dois aprovam.">Aprovar</button>
+      <button type="button" class="btn prim" data-votar="${chave}|aprovar" ${dis} title="Vale quando os três aprovam.">Aprovar</button>
       <button type="button" class="btn" data-votar="${chave}|ajuste" ${dis} title="Você escreve o que mudar; com o texto novo, vocês votam de novo.">Pedir ajuste</button>
-      <button type="button" class="btn perigo" data-votar="${chave}|descartar" ${dis} title="Você escreve o motivo; só sai do funil se os dois descartarem.">Descartar</button>
+      <button type="button" class="btn perigo" data-votar="${chave}|descartar" ${dis} title="Você escreve o motivo; só sai do funil se os três descartarem.">Descartar</button>
     </div>
   </article>`;
 }
 function vVotar() {
   const ps = papeis(), eu = meuPapel();
-  const outro = Object.keys(PAPEIS).find((k) => k !== eu);
+  const outros = Object.keys(PAPEIS).filter((k) => k !== eu);
   const papeisHtml = `<div class="papeis">${Object.keys(PAPEIS).map((k) => `<span><b>${PAPEIS[k]}:</b> ${ps[k] ? esc(nome(ps[k])) : '<span class="tag alerta">sem titular</span>'}</span>`).join("")}
     ${S.souDono ? '<button type="button" class="btn leve" data-acao="papeis">Definir papéis</button>' : ""}</div>${S.escolherPapel ? seletorPapel() : ""}`;
   if (!eu) {
-    $("#vista").innerHTML = `${papeisHtml}<div class="estado"><h2>Você não tem papel de aprovação</h2><p class="meta">Quem vota é o titular de Negócio e o de Técnica. ${S.souDono ? "Defina os papéis acima." : "Peça ao dono do painel para definir os papéis."}</p></div>`;
+    $("#vista").innerHTML = `${papeisHtml}<div class="estado"><h2>Você não tem papel de aprovação</h2><p class="meta">Quem vota são os titulares de Negócio, Técnica e Design. ${S.souDono ? "Defina os papéis acima." : "Peça ao dono do painel para definir os papéis."}</p></div>`;
     return;
   }
-  const meus = pendentesDe(S.eu), dele = outro && ps[outro] ? pendentesDe(ps[outro]) : [];
-  const meusK = new Set(meus.map((x) => `${x.tipo}:${x.id}`)), soDele = dele.filter((x) => !meusK.has(`${x.tipo}:${x.id}`));
-  const GRUPOS = [["prop", "Perguntas abertas", "Escolhas que valem para o produto todo. Cada uma só vira decisão quando vocês dois escolhem a mesma opção."],
-    ["prob", "Problemas", "Em cada um, você decide se o problema é real e vale o time resolver. Aprovado por vocês dois, ele vira base para soluções. Não é hora de julgar a solução."],
+  const meus = pendentesDe(S.eu), meusK = new Set(meus.map((x) => `${x.tipo}:${x.id}`));
+  // Itens em que você já votou e que ainda esperam alguém: cada um mostra quem falta.
+  const soDeles = new Map();
+  for (const k of outros) for (const x of ps[k] ? pendentesDe(ps[k]) : []) { const kk = `${x.tipo}:${x.id}`; if (meusK.has(kk)) continue;
+    if (!soDeles.has(kk)) soDeles.set(kk, { ...x, faltam: [] }); soDeles.get(kk).faltam.push(nome(ps[k]).split(" ")[0]); }
+  const soDele = [...soDeles.values()];
+  const GRUPOS = [["prop", "Perguntas abertas", "Escolhas que valem para o produto todo. Cada uma só vira decisão quando vocês três escolhem a mesma opção."],
+    ["prob", "Problemas", "Em cada um, você decide se o problema é real e vale o time resolver. Aprovado por vocês três, ele vira base para soluções. Não é hora de julgar a solução."],
     ["cap", "Soluções", "Só aparecem as de problemas já aprovados. Em cada uma, você decide se é uma boa forma de resolver, com um custo que faz sentido."],
     ["his", "Histórias", "Só aparecem as de soluções já aprovadas. Em cada uma, você decide se está pronta para virar User Story: escopo claro, critérios de aceite testáveis e tagueamento certo. Nada é criado no Azure por aqui."],
-    ["bp", "Boas práticas", "Jeitos de resolver aprendidos nos estudos de referência. Em cada uma, você decide se vale como regra para construir o Rock Mall; não é decisão de adotar a plataforma. Aprovada por vocês dois, passa a valer nos próximos estudos e no refino das soluções."]];
+    ["bp", "Boas práticas", "Jeitos de resolver aprendidos nos estudos de referência. Em cada uma, você decide se vale como regra para construir o Rock Mall; não é decisão de adotar a plataforma. Aprovada por vocês três, passa a valer nos próximos estudos e no refino das soluções."]];
   const filtro = S.votoFiltro ?? "todos";
   const chips = `<div class="filtros" role="group" aria-label="Mostrar">${[["todos", "Tudo", meus.length], ...GRUPOS.map(([t, n]) => [t, n, meus.filter((x) => x.tipo === t).length]).filter(([, , c]) => c)].map(([t, n, c]) => `<button type="button" class="chip ${filtro === t ? "on" : ""}" data-voto-filtro="${t}" aria-pressed="${filtro === t}">${esc(n)} <span class="meta">${c}</span></button>`).join("")}</div>`;
   const espera = solucoesEsperandoProblema().length;
   const grupos = GRUPOS.filter(([t]) => filtro === "todos" || filtro === t).map(([t, n, sub]) => { const l = meus.filter((x) => x.tipo === t); if (!l.length) return "";
-    return `<section class="voto-grupo"><h2>${esc(n)} <span class="meta">${l.length}</span></h2><p class="meta grupo-sub">${esc(sub)}</p><div class="voto-lista">${l.map((x) => cardVoto(x, outro, ps)).join("")}</div></section>`; }).join("");
-  const nomeO = outro && ps[outro] ? nome(ps[outro]) : null;
+    return `<section class="voto-grupo"><h2>${esc(n)} <span class="meta">${l.length}</span></h2><p class="meta grupo-sub">${esc(sub)}</p><div class="voto-lista">${l.map((x) => cardVoto(x, outros, ps)).join("")}</div></section>`; }).join("");
   const titulo = (x) => { const it = itemDe(x.tipo, x.id); return it?.titulo ?? it?.pergunta ?? x.id; };
   const ROT = { prop: "Pergunta", prob: "Problema", cap: "Solução", his: "História", bp: "Boa prática" };
   $("#vista").innerHTML = `${papeisHtml}
-  <p class="meta fila-pos"><b>${meus.length}</b> ${meus.length === 1 ? "item espera" : "itens esperam"} o seu voto (${esc(PAPEIS[eu].toLowerCase())}). Vote na ordem que quiser: cada item vale sozinho e só fecha com os votos de vocês dois.</p>
+  <p class="meta fila-pos"><b>${meus.length}</b> ${meus.length === 1 ? "item espera" : "itens esperam"} o seu voto (${esc(PAPEIS[eu].toLowerCase())}). Vote na ordem que quiser: cada item vale sozinho e só fecha com os votos de vocês três.</p>
   ${meus.length ? chips : ""}
   ${grupos || `<div class="estado"><h2>Nada esperando o seu voto</h2><p class="meta">Tudo o que dependia de você foi votado.</p></div>`}
   ${espera ? `<p class="meta">Mais ${espera} soluções aparecem aqui quando o problema delas for aprovado.</p>` : ""}
-  ${soDele.length ? `<details class="fila-toda"><summary><b>Você já votou; falta ${esc(nomeO)}</b> <span class="meta">${soDele.length}</span></summary><ul class="fila-lista">${soDele.map((x) => `<li><span class="tag">${ROT[x.tipo]}</span> ${esc(titulo(x))}</li>`).join("")}</ul></details>` : ""}`;
+  ${soDele.length ? `<details class="fila-toda"><summary><b>Você já votou; faltam os outros</b> <span class="meta">${soDele.length}</span></summary><ul class="fila-lista">${soDele.map((x) => `<li><span class="tag">${ROT[x.tipo]}</span> ${esc(titulo(x))} <span class="meta">falta ${esc(x.faltam.join(" e "))}</span></li>`).join("")}</ul></details>` : ""}`;
   if (S.foco) { const el = document.getElementById(`voto-${S.foco.tipo}-${S.foco.id}`); S.foco = null;
     if (el) { el.querySelector("details")?.setAttribute("open", ""); el.scrollIntoView({ block: "start" }); el.classList.add("realce"); } }
 }
@@ -1788,15 +2022,16 @@ async function definirPapel(uid) {
 
 /** Pergunta aberta: uma escolha que vale para o produto todo. */
 function cardPergunta(p) {
-  const dis = S.podeEscrever ? "" : "disabled", o = Object.keys(PAPEIS).find((k) => k !== meuPapel()), v = votos("prop", p.id)[o];
+  const dis = S.podeEscrever ? "" : "disabled", os = Object.keys(PAPEIS).filter((k) => k !== meuPapel());
   return `<article class="cartao voto-card" id="voto-prop-${esc(p.id)}" aria-labelledby="vt-prop-${esc(p.id)}">
     <div class="tags"><span class="tag alerta">Pergunta aberta</span><span class="tag">${esc(p.id)}</span></div>
     <h3 id="vt-prop-${esc(p.id)}">${esc(p.pergunta)}</h3>
-    <p class="meta"><b>Você decide:</b> uma escolha que vale para o produto todo. Só vira decisão no <a href="#decisoes">Registro</a> quando você e ${NOME_PAPEL[o]} escolherem a mesma opção.</p>
+    <p class="meta"><b>Você decide:</b> uma escolha que vale para o produto todo. Só vira decisão no <a href="#decisoes">Registro</a> quando você, ${os.map((k) => NOME_PAPEL[k]).join(" e ")} escolherem a mesma opção.</p>
     <p>${esc(p.motivo)}</p>
+    ${os.map((k) => blocoOutro(k, "prop", p.id)).join("")}
     <div class="escolhas" role="radiogroup" aria-labelledby="vt-prop-${esc(p.id)}">${(p.opcoes ?? []).map((op, i) => `<label class="escolha ${i === p.recomendacao ? "recomendada" : ""}"><input type="radio" name="op-${esc(p.id)}" value="${i}" ${i === p.recomendacao ? "checked" : ""} ${dis}>
       <span>${esc(op)}${i === p.recomendacao ? ' <span class="tag roxo">recomendado</span>' : ""}</span></label>`).join("")}</div>
-    <p class="meta situ">${v?.valido ? `<b>${NOME_PAPEL[o]} já escolheu:</b> “${esc(p.opcoes[v.escolha])}”${v.comentario ? ` (${esc(v.comentario)})` : ""}` : `${NOME_PAPEL[o]} ainda não respondeu.`}</p>
+    
     <details class="voto-ctx"><summary>Acrescentar evidência (opcional)</summary><label class="form">Com base em qual evidência? <span class="meta">(vai para Mudanças)</span><textarea id="obs-${esc(p.id)}" ${dis} placeholder="Ex.: conversa com o time do Atlas em 02/12"></textarea></label></details>
     <div class="votar"><button type="button" class="btn prim" data-responder="${esc(p.id)}" ${dis}>Responder</button></div>
   </article>`;
@@ -1855,7 +2090,7 @@ function gavetaNovoProb(g) {
         <label>O que o diferencia dos parecidos?<textarea name="diferenca" required placeholder="Ex.: o parecido trata do cliente que não acha o produto; este trata do operador que não sabe por que o produto sumiu."></textarea></label>
         <button class="btn prim" type="submit">Criar como problema novo</button></form></div>` : "") : "";
   g.innerHTML = `<button type="button" class="btn leve fechar" data-acao="fechar">Fechar</button><h2 id="gaveta-titulo">Novo problema</h2>
-    <ol class="passos-meta"><li>Descreva a dor e a evidência.</li><li>O painel procura problemas parecidos que já existem.</li><li>Se houver, você diz se é o mesmo ou outro.</li><li>O problema entra como <b>proposto</b> e só vale com os votos de negócio e de técnica.</li></ol>${form}${res}`;
+    <ol class="passos-meta"><li>Descreva a dor e a evidência.</li><li>O painel procura problemas parecidos que já existem.</li><li>Se houver, você diz se é o mesmo ou outro.</li><li>O problema entra como <b>proposto</b> e só vale com os votos de negócio, técnica e design.</li></ol>${form}${res}`;
   $("#form-prob").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target));
@@ -1888,6 +2123,12 @@ async function somarEvidencia(pid) {
 }
 
 // ---------- o produto (contexto para IA) ----------
+/** Estudos feitos, do mais recente para o mais antigo: o aprendizado que entra no contexto (só o resumo; o relatório fica em Estudos). */
+const estudosFeitos = () => lista("estudos").filter((e) => e.status === "feito").sort((a, b) => String(b.concluidoEm ?? "").localeCompare(String(a.concluidoEm ?? "")) || (b.ordem ?? 0) - (a.ordem ?? 0));
+/** Boas práticas separadas pelo voto: aprovadas valem como regra; propostas ainda não. */
+const praticasPor = () => { const bs = (catalogo().boasPraticas ?? []).filter((b) => b.id); const e = (b) => estado("bp", b.id);
+  return { aprovadas: bs.filter((b) => e(b) === "aprovada"), propostas: bs.filter((b) => !fechado(e(b))) }; };
+const refsNomes = (b) => (b.refs ?? []).map((id) => S.col.referencias[id]?.nome ?? id).join(", ");
 function contextoMd() {
   const hoje = new Date().toLocaleDateString("pt-BR"), r = cfg(), c = r.config;
   const linhaProb = (p) => `- **${p.titulo}** (${p.status === "validado" ? "validado" : "hipótese"}; lado ${p.lado}; impacto ${p.impacto}/5, urgência ${p.urgencia}/5)\n  ${p.descricao}\n  Evidência: ${p.evidencia}${(p.evidencias ?? []).map((e) => `\n  Evidência adicional: ${e.texto}`).join("")}${p.diferenca ? `\n  Diferente de ${(p.diferenteDe ?? []).map((d) => S.col.problemas[d]?.titulo ?? d).join(", ")}: ${p.diferenca}` : ""}`;
@@ -1932,10 +2173,20 @@ ${(f.passos ?? []).map((x, i) => `  P${i + 1}["${i + 1}. ${String(x).replace(/"/
 Resultado: ${f.resultado}${f.emAberto ? `\nEm aberto: ${f.emAberto}` : ""}`).join("\n\n")}
 
 ## Decisões
-${decs.map((d) => `- ${d.id} (${d.data}) ${d.tema}: ${d.texto}`).join("\n") || "- Nenhuma decisão aprovada pelos dois ainda."}
+${decs.map((d) => `- ${d.id} (${d.data}) ${d.tema}: ${d.texto}`).join("\n") || "- Nenhuma decisão aprovada pelos três ainda."}
 
 ## Herdadas do estudo de 24/11, ainda a confirmar
 ${herdadasAbertas().map((h) => `- ${h.titulo}: ${h.texto}${h.conflitos ? ` (conflito: ${h.conflitos})` : ""}`).join("\n") || "- Nenhuma."}
+
+## Estudos feitos (${estudosFeitos().length})
+Aprendizado com fonte. Estudo não decide nada: o que ele propõe entra em votação. O relatório completo de cada um está em Estudos, no painel.
+${estudosFeitos().map((e) => `- **${e.id} · ${e.titulo}**${e.concluidoEm ? ` (${String(e.concluidoEm).slice(0, 10)})` : ""}: ${e.resultado || e.objetivo}`).join("\n") || "- Nenhum estudo feito ainda."}
+
+## Boas práticas aprovadas (valem como regra para construir)
+${praticasPor().aprovadas.map((b) => `- ${b.texto} (${refsNomes(b)})${b.aplica ? `\n  No Rock Mall: ${b.aplica}` : ""}`).join("\n") || "- Nenhuma aprovada pelos três ainda."}
+
+## Boas práticas propostas, ainda sem os três votos (não valem como regra)
+${praticasPor().propostas.map((b) => `- ${b.texto} (${refsNomes(b)})`).join("\n") || "- Nenhuma."}
 
 ## Em aberto
 ${lista("propostas").filter((p) => p.status === "aberta").map((p) => `- Proposta ${p.id}: ${p.pergunta}`).join("\n") || "- Nenhuma proposta aberta."}
@@ -1978,15 +2229,16 @@ function vProduto() {
   const noRoad = cs.filter((c) => faseDe(c.id) !== NAO).length, cal = calendario();
   const telas = lista("telas").filter((t) => t.tipo !== "backoffice"), telasBo = lista("telas").filter((t) => t.tipo === "backoffice"), fluxos = lista("fluxos").sort((a, b) => a.ordem - b.ordem), decs = decisoesProduto().sort((a, b) => String(a.id).localeCompare(String(b.id), "pt-BR", { numeric: true }));
   const nivel = (n) => ["", "muito baixo", "baixo", "médio", "alto", "muito alto"][n] ?? "—";
-  const secoes = [["p-oque", "O que é"], ["p-problemas", "Problemas"], ["p-solucoes", "Soluções"], ["p-roadmap", "Roadmap"], ["p-telas", "Telas"], ["p-backoffice", "Backoffice"], ["p-fluxos", "Fluxos"], ["p-decisoes", "Decisões"], ["p-aberto", "Em aberto"]];
+  const secoes = [["p-oque", "O que é"], ["p-problemas", "Problemas"], ["p-solucoes", "Soluções"], ["p-roadmap", "Roadmap"], ["p-telas", "Telas"], ["p-backoffice", "Backoffice"], ["p-fluxos", "Fluxos"], ["p-decisoes", "Decisões"], ["p-estudos", "Estudos e boas práticas"], ["p-aberto", "Em aberto"]];
+  const ef = estudosFeitos(), bps = praticasPor();
   const no = (rot, val, det, cls = "") => `<div class="fc-no ${cls}"><b>${rot}</b>${val != null ? `<span class="fc-val">${val}</span>` : ""}${det ? `<span>${det}</span>` : ""}</div>`;
   const funil = `<div class="fc-linha" role="img" aria-label="Funil: estudos geram problemas, problemas aprovados recebem soluções, soluções aprovadas entram no roadmap por fase.">
     ${no("Estudos", lista("estudos").length, "humanos e agentes trazem evidência", "inicio")}
-    ${no("Problemas", ps.length, `${aprovP} aprovados pelos dois`)}
-    ${no("Soluções", cs.length, `${aprovC} aprovadas pelos dois`)}
+    ${no("Problemas", ps.length, `${aprovP} aprovados pelos três`)}
+    ${no("Soluções", cs.length, `${aprovC} aprovadas pelos três`)}
     ${no("Roadmap", noRoad, "com fase escolhida")}
     ${no("Entrega", null, `MVP a partir de ${dataBR(new Date(cfg().config.inicio + "T12:00:00"))}`, "fim")}</div>
-    <p class="meta">Em cada passagem, negócio e técnica votam. O que um agente muda vira linha em Mudanças, com evidência.</p>`;
+    <p class="meta">Em cada passagem, negócio, técnica e design votam. O que um agente muda vira linha em Mudanças, com evidência.</p>`;
   const wire = (t) => `<figure class="tela"><div class="fone"><div class="fone-barra">${esc(t.barra)}</div><div class="fone-corpo">${(t.elementos ?? []).map((e) => `<div class="w w-${esc(e.tipo)}">${esc(e.texto)}</div>`).join("")}</div>
       ${(t.abas ?? []).length ? `<div class="fone-abas">${t.abas.map((a) => `<span>${esc(a)}</span>`).join("")}</div>` : ""}</div><figcaption>${esc(t.legenda)}</figcaption></figure>`;
   const fluxo = (f) => `<details class="fluxo" id="fl-${esc(f.id)}"><summary><span class="cod">${esc(f.codigo)}</span><span class="ft">${esc(f.titulo)}</span><span class="tag ${/decidido/.test(f.status) ? "ok" : /lacuna|bloq/.test(f.status) ? "crit" : "alerta"}">${esc(f.status || "—")}</span><span class="meta">${(f.passos ?? []).length} passos</span></summary>
@@ -2027,6 +2279,13 @@ function vProduto() {
       ${fluxos.map(fluxo).join("") || '<p class="vazio">Nenhum fluxo registrado.</p>'}</section>
     <section><h2 id="p-decisoes" tabindex="-1">Decisões</h2>
       <dl class="doc-dec">${decs.map((d) => `<dt><span class="cod">${esc(d.id)}</span> ${esc(d.tema)}</dt><dd>${esc(d.texto)}${d.motivo ? `<br><span class="meta">Por quê: ${esc(d.motivo)}</span>` : ""}</dd>`).join("")}</dl></section>
+    <section><h2 id="p-estudos" tabindex="-1">Estudos e boas práticas</h2>
+      <p class="meta">O que os estudos ensinaram, com fonte. Estudo não decide: boa prática só vale como regra quando vocês três aprovam. O relatório completo de cada estudo está em <a href="#estudos">Estudos</a>.</p>
+      <h3 style="margin-top:var(--s4)">Estudos feitos <span class="meta">${ef.length}</span></h3>
+      ${ef.length ? `<ul class="doc-lista">${ef.map((e) => `<li><b><a href="#produto" data-ler-estudo="${esc(e.id)}">${esc(e.id)} · ${esc(e.titulo)}</a></b>${e.concluidoEm ? ` <span class="meta">${esc(new Date(e.concluidoEm).toLocaleDateString("pt-BR"))}</span>` : ""}<br>${esc(e.resultado || e.objetivo)}</li>`).join("")}</ul>` : '<p class="vazio">Nenhum estudo feito ainda.</p>'}
+      <h3 style="margin-top:var(--s4)">Boas práticas aprovadas <span class="meta">${bps.aprovadas.length}</span></h3>
+      ${bps.aprovadas.length ? `<ul class="doc-lista">${bps.aprovadas.map((b) => `<li>${esc(b.texto)} <span class="meta">(${esc(refsNomes(b))})</span>${b.aplica ? `<br><span class="meta">No Rock Mall: ${esc(b.aplica)}</span>` : ""}</li>`).join("")}</ul>` : '<p class="vazio">Nenhuma aprovada pelos três ainda.</p>'}
+      ${bps.propostas.length ? `<details class="doc-grupo"><summary>Boas práticas propostas, ainda sem os três votos <span class="meta">${bps.propostas.length}</span></summary><ul class="doc-lista">${bps.propostas.map((b) => `<li>${esc(b.texto)} <span class="meta">(${esc(refsNomes(b))})</span></li>`).join("")}</ul><p class="meta">Vote em <a href="#votar">Esperando vocês</a>.</p></details>` : ""}</section>
     <section><h2 id="p-aberto" tabindex="-1">Em aberto</h2>
       <ul class="doc-lista">${lista("propostas").filter((p) => p.status === "aberta").map((p) => `<li><b>Proposta:</b> ${esc(p.pergunta)}</li>`).join("")}${lista("pendencias").map((p) => `<li><b>${esc(p.id)}:</b> ${esc(p.pergunta ?? p.titulo ?? "")}</li>`).join("")}</ul></section>
   </article></div>`;
@@ -2077,8 +2336,8 @@ function partesPrompt(e, extra = "") {
   const abertas = lista("propostas").filter((p) => p.status === "aberta");
   return [
     ["Pedido", `# Estudo ${e.id} · ${e.titulo}\n\n## Objetivo\n\n${e.objetivo}\n\n## Entrega\n\n${e.entrega}\n\nModelo sugerido: ${e.modelo}.${extra ? `\n\n## O que ${nome(S.eu).split(" ")[0]} também quer que este estudo olhe\n\n${extra}` : ""}`],
-    ["Regras", `## Regras\n\n- Estudo serve para aprender e tirar boas práticas. O Rock Mall é construído pela Rock; não avaliamos adotar plataformas.\n- Cada fato com fonte (URL, ou caminho e commit). Sem fonte, marque como hipótese.\n- Nada é decidido pelo estudo. Tudo o que ele sugerir para o produto entra como proposta para Leonardo e Matheus aprovarem: problema novo (em votação), pergunta aberta com opções e recomendação, ou boa prática a aprovar.\n- Respeite as decisões abaixo; se a evidência contrariar uma delas, diga isso como proposta de revisão.\n- Responda todos os temas da rubrica para cada referência que tocar. Se achar um assunto que a rubrica não cobre, proponha um tema novo com a pergunta.\n- Nada de dado real de cliente, CPF, credencial ou detalhe de falha de segurança do LL.`],
-    ["Decisões e perguntas abertas", `## Decisões de produto (aprovadas por Leonardo e Matheus)\n\n${decs.length ? decs.map((d) => `- **${d.id} · ${d.tema}:** ${d.texto}`).join("\n") : "Nenhuma ainda."}\n\n## Herdadas do estudo de 24/11, ainda a confirmar\n\n${herdadasAbertas().map((h) => `- **${h.titulo}:** ${h.texto}`).join("\n") || "Nenhuma."}\n\n## Perguntas em aberto (ainda sem decisão)\n\n${abertas.length ? abertas.map((p) => `- **${p.id} · ${p.pergunta}** Opções: ${p.opcoes.join(" / ")}.`).join("\n") : "Nenhuma."}`],
+    ["Regras", `## Regras\n\n- Estudo serve para aprender e tirar boas práticas. O Rock Mall é construído pela Rock; não avaliamos adotar plataformas.\n- Cada fato com fonte (URL, ou caminho e commit). Sem fonte, marque como hipótese.\n- Nada é decidido pelo estudo. Tudo o que ele sugerir para o produto entra como proposta para Leonardo, Matheus e Guilherme aprovarem: problema novo (em votação), pergunta aberta com opções e recomendação, ou boa prática a aprovar.\n- Respeite as decisões abaixo; se a evidência contrariar uma delas, diga isso como proposta de revisão.\n- Responda todos os temas da rubrica para cada referência que tocar. Se achar um assunto que a rubrica não cobre, proponha um tema novo com a pergunta.\n- Nada de dado real de cliente, CPF, credencial ou detalhe de falha de segurança do LL.`],
+    ["Decisões e perguntas abertas", `## Decisões de produto (aprovadas por Leonardo, Matheus e Guilherme)\n\n${decs.length ? decs.map((d) => `- **${d.id} · ${d.tema}:** ${d.texto}`).join("\n") : "Nenhuma ainda."}\n\n## Herdadas do estudo de 24/11, ainda a confirmar\n\n${herdadasAbertas().map((h) => `- **${h.titulo}:** ${h.texto}`).join("\n") || "Nenhuma."}\n\n## Perguntas em aberto (ainda sem decisão)\n\n${abertas.length ? abertas.map((p) => `- **${p.id} · ${p.pergunta}** Opções: ${p.opcoes.join(" / ")}.`).join("\n") : "Nenhuma."}`],
     ["Rubrica de Benchmarks", `## Rubrica de Benchmarks (responder todos os temas)\n\n${(cat.temas ?? []).map((t) => `- **${t.nome}** (${t.id}): ${t.pergunta}`).join("\n")}\n\n## Boas práticas já registradas\n\n${(cat.boasPraticas ?? []).map((b) => `- ${b.texto} (${(b.refs ?? []).join(", ")}; ${b.id && estado("bp", b.id) === "aprovada" ? "aprovada" : "proposta, ainda não aprovada"})`).join("\n")}\n\n## Referências já estudadas\n\n${lista("referencias").map((r) => `- ${r.nome}: ${Object.keys(r.notas ?? {}).length} de ${(cat.temas ?? []).length} temas com nota`).join("\n")}`],
     ["Contexto do produto", contextoMd()],
   ];
@@ -2131,7 +2390,7 @@ async function cancelarPedido(id) {
 const ROT_PED = { "na-fila": "na fila", rodando: "rodando", cancelar: "parando…", feito: "feito", erro: "deu erro", cancelado: "cancelado" };
 function renderDock() {
   const d = $("#dock"); if (!d || !S.db) return;
-  const ps = papeis(), uids = [...new Set([S.eu, ps.negocio, ps.tecnica, ...Object.keys(S.col.orquestradores ?? {}), ...Object.keys(S.pedidos)].filter(Boolean))];
+  const ps = papeis(), uids = [...new Set([S.eu, ps.negocio, ps.tecnica, ps.design, ...Object.keys(S.col.orquestradores ?? {}), ...Object.keys(S.pedidos)].filter(Boolean))];
   const orqs = uids.map((uid) => ({ uid, o: S.col.orquestradores?.[uid], peds: pedidosDe(uid) }));
   const ativos = orqs.filter((x) => online(x.o)), nAg = ativos.reduce((t, x) => t + (x.o.agentes ?? []).filter((a) => a.status === "trabalhando").length, 0);
   const fila = orqs.reduce((t, x) => t + x.peds.filter((p) => p.status === "na-fila").length, 0);
@@ -2140,7 +2399,7 @@ function renderDock() {
   const cartao = ({ uid, o, peds }) => {
     const on = online(o), meu = uid === S.eu, ags = on ? o.agentes ?? [] : [];
     const st = on ? `ligado · sinal ${ha(o.visto)}` : o?.visto ? `desligado · último sinal ${ha(o.visto)}` : "nunca conectado";
-    const abertos = peds.filter(abertoP), recentes = peds.filter((p) => !abertoP(p)).slice(0, 2);
+    const abertos = peds.filter(abertoP);
     return `<section class="orq ${on ? "on" : "off"}" aria-label="Orquestrador de ${esc(nome(uid))}">
       <header>${sprite("orquestrador", on ? (ags.some((a) => a.status === "trabalhando") ? "trabalhando" : "parado") : "desligado", 4)}
         <div><b>${avatar(uid, 20)}${meu ? "Seu orquestrador" : `Orquestrador de ${esc(nome(uid))}`}</b><span class="meta">${st}${on && o.pedido ? ` · ${esc(o.pedidoTitulo ?? o.pedido)}` : ""}</span></div></header>
@@ -2148,7 +2407,6 @@ function renderDock() {
         <div><b>${esc(a.nome)}</b> <span class="tag">${esc(a.modelo ?? "")}</span><span class="meta">${esc(a.passo ?? "")}${a.desde ? ` · ${ha(a.desde)}` : ""}${a.status === "feito" ? " · terminou" : a.status === "erro" ? " · deu erro" : ""}</span></div></li>`).join("")}</ul>`
         : on ? '<p class="meta">Sem agentes agora. Esperando pedidos.</p>' : ""}
       ${abertos.length ? `<ul class="pedidos">${abertos.map((p) => `<li><span class="tag ${p.status === "rodando" ? "roxo" : ""}">${ROT_PED[p.status]}</span> ${esc(p.titulo)}${meu && p.status !== "cancelar" ? ` <button type="button" class="btn leve" data-cancelar-pedido="${esc(p.id)}">${p.status === "na-fila" ? "Cancelar" : "Parar"}</button>` : ""}</li>`).join("")}</ul>` : ""}
-      ${recentes.length ? `<ul class="pedidos feitos">${recentes.map((p) => `<li><span class="tag ${p.status === "feito" ? "ok" : p.status === "erro" ? "crit" : ""}">${ROT_PED[p.status] ?? p.status}</span> ${esc(p.titulo)}${p.resumo ? `<span class="meta">${esc(p.resumo)}</span>` : ""}</li>`).join("")}</ul>` : ""}
       ${meu && !on ? `<div class="ligar"><p><b>Para ligar o seu:</b> abra o Claude Code na pasta do repositório <code>painel-marketplace-rock-mall</code> e rode</p>
         <div class="cmd"><code id="cmd-orq">/loop /orquestrador-painel ${esc(S.eu)}</code><button type="button" class="btn leve" data-acao="copiar-cmd">Copiar</button></div>
         <p class="meta">Ele fica escutando os seus pedidos enquanto o Claude Code estiver aberto. Feche com Esc.</p></div>` : ""}
@@ -2188,6 +2446,7 @@ function renderGaveta() {
   if (S.gaveta.tipo === "estudo") return gavetaEstudo(g);
   if (S.gaveta.tipo === "preparar") return gavetaPreparar(g);
   if (S.gaveta.tipo === "historia") return gavetaHistoria(g);
+  if (S.gaveta.tipo === "grupo-grafo") return gavetaGrupoGrafo(g);
   const c = capPorId(S.gaveta.id);
   if (!c) return fecharGaveta();
   const aloc = S.col.alocacao[c.id], f = faseDe(c.id), rec = c.recomendacao ?? {}, quebradas = depsQuebradas(c);
@@ -2230,7 +2489,7 @@ function secaoHistorias(c) {
     </div>`;
   return `<div class="sec"><h3>Histórias <span class="meta">${hs.length}</span></h3>
     <p class="meta">No Azure DevOps esta solução vira a <b>Feature</b>, filha do Épico “${esc(c.modulo)}”. ${azureHtml(c.azureId)} Cada história vira uma User Story. Nada é criado no Azure por aqui: quando o Leonardo pedir, o Claude dele lê as histórias aprovadas e cria só o que ainda não tem id.</p>
-    ${ok ? "" : '<p class="meta">As histórias só entram em votação depois que a solução for aprovada pelos dois. Dá para escrever antes.</p>'}
+    ${ok ? "" : '<p class="meta">As histórias só entram em votação depois que a solução for aprovada pelos três. Dá para escrever antes.</p>'}
     ${hs.map(card).join("") || '<p class="vazio">Nenhuma história ainda.</p>'}
     ${S.podeEscrever ? `<button type="button" class="btn" data-nova-hist="${esc(c.id)}">+ História</button>` : ""}</div>`;
 }
@@ -2240,7 +2499,7 @@ function gavetaHistoria(g) {
   const tags = (h?.tagueamento ?? []).map((t) => [t.evento, t.id_da_tag, t.parametros, t.pagina].join(" | ")).join("\n");
   g.innerHTML = `<button type="button" class="btn leve fechar" data-acao="fechar">Fechar</button>
     <h2 id="gaveta-titulo">${h ? "Editar história" : "Nova história"}</h2>
-    <p class="meta">Da solução “${esc(c.titulo)}”. ${h ? "Se o texto, os critérios ou o tagueamento mudarem, os votos já dados deixam de valer e vocês votam de novo." : "Ela entra como rascunho e é votada por vocês dois depois que a solução for aprovada."}</p>
+    <p class="meta">Da solução “${esc(c.titulo)}”. ${h ? "Se o texto, os critérios ou o tagueamento mudarem, os votos já dados deixam de valer e vocês votam de novo." : "Ela entra como rascunho e é votada por vocês três depois que a solução for aprovada."}</p>
     <form class="form" id="form-hist">
       <label>Título<input id="hist-titulo" name="titulo" required value="${esc(h?.titulo)}" placeholder="Ex.: Ver o preço e o seller no card do produto"></label>
       <label>História (como, quero, para)<textarea id="hist-desc" name="descricao" required placeholder="Como cliente do Shop, quero ver o preço final e quem vende no card, para decidir sem abrir o produto.">${esc(h?.descricao)}</textarea></label>
@@ -2279,7 +2538,7 @@ function gavetaBench(g) {
     <div class="sec"><h3>Histórico de mudanças</h3>${historico((m) => m.alvo?.id === `${r.id}:${t.id}` || (m.alvo?.id === r.id && m.campo === t.id))}</div>`;
 }
 function gavetaNova(g) {
-  g.innerHTML = `<button type="button" class="btn leve fechar" data-acao="fechar">Fechar</button><h2 id="gaveta-titulo">${S.proporPara ? "Propor solução" : "Nova solução"}</h2>${S.proporPara ? `<p class="meta">Para o problema “${esc(S.col.problemas[S.proporPara]?.titulo ?? "")}”. Ela entra em votação para vocês dois.</p>` : ""}
+  g.innerHTML = `<button type="button" class="btn leve fechar" data-acao="fechar">Fechar</button><h2 id="gaveta-titulo">${S.proporPara ? "Propor solução" : "Nova solução"}</h2>${S.proporPara ? `<p class="meta">Para o problema “${esc(S.col.problemas[S.proporPara]?.titulo ?? "")}”. Ela entra em votação para vocês três.</p>` : ""}
     <form class="form" id="form-nova">
       <label>Título<input id="nova-titulo" name="titulo" required></label>
       <label>Descrição<textarea id="nova-desc" name="descricao"></textarea></label>
@@ -2319,6 +2578,10 @@ const alvoFase = (f) => ({ colecao: "config", id: `fase:${f.id}`, titulo: `Fase 
 document.addEventListener("click", async (e) => {
   const hi = e.target.closest("[data-nova-hist],[data-editar-hist]");
   if (hi) { e.preventDefault(); return abrirGaveta(hi.dataset.novaHist ? { tipo: "historia", solucao: hi.dataset.novaHist } : { tipo: "historia", id: hi.dataset.editarHist }); }
+  const gg = e.target.closest("[data-grupo-grafo]");
+  if (gg) { e.preventDefault(); const [k, grupo] = gg.dataset.grupoGrafo.split("|"); return abrirGaveta({ tipo: "grupo-grafo", k, grupo }); }
+  const gf = e.target.closest("[data-grafo]");
+  if (gf) { S.grafoFiltro = gf.dataset.grafo; return render(); }
   const vf = e.target.closest("[data-voto-filtro]");
   if (vf) { S.votoFiltro = vf.dataset.votoFiltro; return render(); }
   const ler = e.target.closest("[data-ler-estudo]");
