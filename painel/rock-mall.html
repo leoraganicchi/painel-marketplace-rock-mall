@@ -178,14 +178,15 @@ tr:last-child td{border-bottom:0}
 body{padding-bottom:72px}
 @media (max-width:700px){.dock{right:8px;bottom:8px}.dock-pill span{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .avatar{border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;margin-right:6px;background:var(--line-soft)}
-.hero-pessoas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin:var(--s2) 0}
-.hero-p{display:flex;gap:var(--s3);align-items:center;color:inherit;text-decoration:none;padding:var(--s2);border-radius:var(--radius-md)}
+.hero-pessoas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:var(--s2) 0}
+.hero-p{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);min-width:0;color:inherit;text-decoration:none;padding:var(--s2);border-radius:var(--radius-md)}
 .hero-p:hover,.hero-p:focus-visible{background:var(--accent-soft)}
-.hero-p .avatar{width:56px;height:56px;margin:0}
-.hero-p .val{font-size:64px}
+.hero-p .avatar{width:48px;height:48px;margin:0}
+.hero-p .val{font-size:52px}
+.hero-p .det{line-height:1.35;overflow-wrap:anywhere}
 .bn.hero .hero-p:not(.eu) .val{color:var(--ink)}
 .hero-p .det{font-size:13px}
-@media (max-width:700px){.hero-p .val{font-size:44px}.hero-p .avatar{width:40px;height:40px}}
+@media (max-width:700px){.bn.hero .hero-p .val{font-size:36px}.hero-p .avatar{width:36px;height:36px}}
 .grupo-est{margin-bottom:var(--s6)}
 .grupo-est h2{display:flex;gap:8px;align-items:baseline;font-size:15px;margin:0 0 var(--s3)}
 .grade-est{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -1174,8 +1175,8 @@ function vVisao() {
   <div class="bns">
     <section class="cartao bn hero" aria-labelledby="hero-t"><div class="rot" id="hero-t">Esperando voto</div>
       <div class="hero-pessoas">${Object.keys(PAPEIS).map((k) => { const uid = ps[k], n = pendentesPapel(k).length, eu = uid && uid === S.eu;
-        return `<a href="#votar" class="hero-p${eu ? " eu" : ""}">${AVATAR[k] ? `<img class="avatar" src="${AVATAR[k]}" width="56" height="56" alt="">` : ""}
-          <div><div class="val">${n}</div><div class="det"><b>${esc(uid ? nome(uid).split(" ")[0] : NOME_PAPEL[k])}</b>${eu ? " (você)" : ""} · ${PAPEIS[k].toLowerCase()}${!uid ? "<br>papel ainda sem titular" : ""}</div></div></a>`; }).join("")}</div>
+        return `<a href="#votar" class="hero-p${eu ? " eu" : ""}">${AVATAR[k] ? `<img class="avatar" src="${AVATAR[k]}" width="48" height="48" alt="">` : ""}
+          <div><div class="val">${n}</div><div class="det"><b>${esc(uid ? nome(uid).split(" ")[0] : NOME_PAPEL[k])}</b>${eu ? " (você)" : ""}<br>${PAPEIS[k]}${!uid ? "<br>papel ainda sem titular" : ""}</div></div></a>`; }).join("")}</div>
       <div class="det">${meuPapel() ? (meus ? `<a href="#votar">Ver o que espera você →</a> Tudo numa página, com o contexto de cada item.` : "Você está em dia.") : "Você ainda não tem papel de aprovação."}</div>
       ${extra.length ? `<ul class="hero-extra">${extra.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</section>
 
